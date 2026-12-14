@@ -2,6 +2,7 @@
 import * as Notifications from 'expo-notifications';
 import { router, type Href } from 'expo-router';
 import { useEffect } from 'react';
+import { confirmFeedback } from '../feedback/confirm';
 import { payLatestDue } from '../domain/usecase/ledger';
 import type { UseCaseDeps } from '../domain/usecase/ports';
 import { snooze } from '../domain/usecase/reminders';
@@ -22,7 +23,7 @@ export async function routeResponse(d: UseCaseDeps, action: string, data: Data):
   }
   if (action === 'SNOOZE_MORE') return { pathname: '/alarm/[id]', params: { id: String(id), snooze: '1' } };
   if (action === 'PAID') {
-    await payLatestDue(d, id);
+    if (await payLatestDue(d, id)) void confirmFeedback(d); // FD05: no dialog; the finished card waits on Home
     return HOME;
   }
   return action === Notifications.DEFAULT_ACTION_IDENTIFIER && ringing(data) ? alarm(id) : HOME;

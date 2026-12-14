@@ -7,13 +7,15 @@ import Svg, { Path } from 'react-native-svg';
 import { group } from '../../src/core/format/amountText';
 import { isRowPayable } from '../../src/domain/finance/payability';
 import type { Reminder } from '../../src/domain/model/reminder';
-import { payLatestDue } from '../../src/domain/usecase/ledger';
+import { completeInstallments, payLatestDue } from '../../src/domain/usecase/ledger';
 import type { UseCaseDeps } from '../../src/domain/usecase/ports';
 import { dismiss, snooze } from '../../src/domain/usecase/reminders';
 import { getLanguage, t } from '../../src/i18n/t';
+import { confirmFeedback } from '../../src/feedback/confirm';
 import { appDeps } from '../../src/notify/runtime';
 import { when } from '../../src/notify/texts';
 import { useAlarmLoop } from '../../src/ui/alarm/useAlarmLoop';
+import { LoanFinishedDialog } from '../../src/ui/components/LoanFinishedDialog';
 import { LongPressButton } from '../../src/ui/components/LongPressButton';
 import { SnoozeSheet } from '../../src/ui/snooze/SnoozeSheet';
 import { contextFor } from '../../src/ui/snooze/snoozeRows';
@@ -68,6 +70,7 @@ export default function AlarmScreen() {
   const { colors } = useTheme();
   const [l, setL] = useState<Loaded | null>(null);
   const [, tick] = useState(0);
+  const [loan, setLoan] = useState(false); // finished-loan dialog (FD06)
   const [sheet, setSheet] = useState(openSheet === '1'); // SNOOZE_MORE opens it at once
   const stop = useAlarmLoop(l ? l.r.soundEnabled : null);
   useEffect(() => {
@@ -89,6 +92,20 @@ export default function AlarmScreen() {
     stop();
     await work().catch((e: unknown) => console.warn('alarm action failed', e));
     leave(to);
+  };
+  /** Loop stopped → chime + haptic → dialog on the last installment (FD06) → close. */
+  const onPay = async () => {
+    stop();
+    const paid = await payLatestDue(d, r.id).catch((e: unknown) => void console.warn('alarm pay failed', e));
+    if (!paid) return leave('/');
+    await confirmFeedback(d);
+    if (paid.finishedLoan) setLoan(true);
+    else leave('/');
+  };
+  const closeLoan = (end: boolean) => async () => {
+    setLoan(false);
+    if (end) await completeInstallments(d, r.id).catch((e: unknown) => console.warn('complete failed', e));
+    leave('/');
   };
   const onDismiss = act(() => dismiss(d), '/');
   const [date, time] = when(d.clock.now(), d.clock.zone);
@@ -125,11 +142,12 @@ export default function AlarmScreen() {
           onCancel={() => setSheet(false)} onConfirm={(at) => void act(() => snooze(d, r.id, at), '/')()}
         />
       )}
+      {loan && <LoanFinishedDialog loan={{ id: r.id, title: r.title, total: f?.installmentTotal ?? 0 }} onEnd={() => void closeLoan(true)()} onLater={() => void closeLoan(false)()} />}
       {f ? (
         <View style={{ gap: 12 }}>
           {l.payable && (
             <Pressable
-              onPress={act(() => payLatestDue(d, r.id), '/')}
+              onPress={() => void onPay()}
               accessibilityRole="button"
               style={{
                 height: spacing.primaryButtonHeight, borderRadius: shapes.pill, backgroundColor: colors.primary,

@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import * as Audio from 'expo-audio';
 import { Vibration } from 'react-native';
 import AlarmScreen from '../../../app/alarm/[id]';
@@ -6,7 +6,9 @@ import { finance, payment, reminder } from '../../../test/helpers/builders';
 import { at, jd, useCaseDeps as makeDeps } from '../../../test/helpers/useCaseDeps';
 import type { Reminder } from '../../domain/model/reminder';
 import type { UseCaseDeps } from '../../domain/usecase/ports';
-import { payLatestDue } from '../../domain/usecase/ledger';
+import { completeInstallments, payLatestDue } from '../../domain/usecase/ledger';
+import { router } from 'expo-router';
+import { t } from '../../i18n/t';
 import { ThemeProvider } from '../theme';
 import { RING_MS } from './useAlarmLoop';
 
@@ -14,14 +16,21 @@ const mockPlayer = { play: jest.fn(), pause: jest.fn(), loop: false };
 let mockDeps: UseCaseDeps;
 let mockId = 0;
 
-jest.mock('expo-audio', () => ({ useAudioPlayer: jest.fn(() => mockPlayer), setAudioModeAsync: jest.fn(async () => {}) }));
+const mockChime = { play: jest.fn(), seekTo: jest.fn(async () => {}) };
+jest.mock('expo-audio', () => ({
+  useAudioPlayer: jest.fn(() => mockPlayer), createAudioPlayer: jest.fn(() => mockChime), setAudioModeAsync: jest.fn(async () => {}),
+}));
+jest.mock('expo-haptics', () => ({
+  notificationAsync: jest.fn(async () => {}), impactAsync: jest.fn(async () => {}),
+  NotificationFeedbackType: { Success: 'success' }, ImpactFeedbackStyle: { Medium: 'medium' },
+}));
 jest.mock('expo-router', () => ({
   Stack: { Screen: () => null },
   useLocalSearchParams: () => ({ id: String(mockId) }),
   router: { canGoBack: () => true, dismissTo: jest.fn(), replace: jest.fn() },
 }));
 jest.mock('../../notify/runtime', () => ({ appDeps: async () => mockDeps }));
-jest.mock('../../domain/usecase/ledger', () => ({ payLatestDue: jest.fn(async () => null) }));
+jest.mock('../../domain/usecase/ledger', () => ({ payLatestDue: jest.fn(async () => null), completeInstallments: jest.fn(async () => true) }));
 jest.mock('../../domain/usecase/reminders', () => ({ dismiss: jest.fn(async () => {}) }));
 
 const vibrate = jest.spyOn(Vibration, 'vibrate').mockImplementation(() => {});
@@ -79,5 +88,38 @@ describe('alarm screen (TECHNICAL-iOS §8)', () => {
     await open(rent, '1405-08-02 09:00');
     expect(screen.queryByText('پرداخت شد')).toBeNull();
     expect(screen.getByText('برای بستن زنگ، دکمه را ۱ ثانیه نگه دارید')).toBeTruthy();
+  });
+
+  const finalLoan = { ...rent, finance: finance({ category: 'INSTALLMENT', amount: 1, installmentTotal: 12 }) };
+  const lastPaid = () => (payLatestDue as jest.Mock).mockResolvedValueOnce({ paymentId: 1, path: 'ROW', finishedLoan: true });
+
+  it('CF-iOS3: the chime plays only after the alarm loop stopped, with the silent switch respected', async () => {
+    await open({ ...rent, soundEnabled: true }, '1405-08-01 09:00');
+    (payLatestDue as jest.Mock).mockResolvedValueOnce({ paymentId: 1, path: 'ROW', finishedLoan: false });
+    await fireEvent.press(screen.getByText('پرداخت شد'));
+    await waitFor(() => expect(mockChime.play).toHaveBeenCalled());
+    expect(mockPlayer.pause.mock.invocationCallOrder[0]).toBeLessThan(mockChime.play.mock.invocationCallOrder[0]!);
+    expect((Audio.setAudioModeAsync as jest.Mock).mock.calls.map((c) => c[0])).toEqual([{ playsInSilentMode: true }, { playsInSilentMode: false }]);
+  });
+
+  it('FD06: final installment → chime, then the dialog; «بعداً» closes the screen without completing', async () => {
+    await open(finalLoan, '1405-08-01 09:00');
+    lastPaid();
+    await fireEvent.press(screen.getByText('پرداخت شد'));
+    await screen.findByText(t('loan_done_title'));
+    expect(mockChime.play).toHaveBeenCalled();
+    expect(router.dismissTo).not.toHaveBeenCalled();
+    await fireEvent.press(screen.getByText('بعداً'));
+    expect(completeInstallments).not.toHaveBeenCalled();
+    await waitFor(() => expect(router.dismissTo).toHaveBeenCalledWith('/'));
+  });
+
+  it('FD06: «پایان یادآور» completes the loan, then closes the screen', async () => {
+    await open(finalLoan, '1405-08-01 09:00');
+    lastPaid();
+    await fireEvent.press(screen.getByText('پرداخت شد'));
+    await fireEvent.press(await screen.findByText('پایان یادآور'));
+    await waitFor(() => expect(router.dismissTo).toHaveBeenCalledWith('/'));
+    expect(completeInstallments).toHaveBeenCalledWith(mockDeps, mockId);
   });
 });

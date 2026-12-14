@@ -527,6 +527,7 @@ Expo Go on the test iPhone: **SDK 58**. All Expo/RN packages installed with `npx
 | expo-crypto | 58.0.9 | Phase iOS-21 (`randomUUID` for photo file names) |
 | expo-sharing | 58.0.24 | Phase iOS-22b (viewer share; the config plugin `npx expo install` added to app.json was removed — Expo Go needs none) |
 | react-native-gesture-handler | 3.3.0 | Phase iOS-22b (viewer pinch/pan/double-tap; no config plugin) |
+| expo-haptics | 58.0.8 | Phase iOS-27 (confirm + dismiss haptics; no config plugin — works in Expo Go) |
 | react-native-reanimated | 4.7.1 | Phase iOS-22b (viewer zoom; babel-preset-expo adds the worklets plugin by itself, no babel.config.js) |
 | react-native-worklets | 0.13.0 | Phase iOS-22b — required peer of reanimated 4 (in Expo Go; BACKLOG) |
 

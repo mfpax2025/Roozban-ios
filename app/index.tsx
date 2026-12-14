@@ -10,6 +10,7 @@ import { when } from '../src/notify/texts';
 import { Icon } from '../src/ui/icons/Icon';
 import { HomeCard } from '../src/ui/home/HomeCard';
 import { SummaryPager } from '../src/ui/home/SummaryPager';
+import { LoanFinishedDialog } from '../src/ui/components/LoanFinishedDialog';
 import { Snackbar } from '../src/ui/home/Snackbar';
 import { snoozedText } from '../src/ui/home/cardText';
 import { useHome } from '../src/ui/home/useHome';
@@ -110,6 +111,7 @@ export default function Home() {
         </Pressable>
       )}
       <Snackbar snack={h.snack} onDismiss={h.dismissSnack} />
+      {h.loan && <LoanFinishedDialog loan={h.loan} onLater={h.closeLoan} onEnd={() => { h.closeLoan(); h.finish(h.loan!.id); }} />}
       {h.sheet && data && (
         <SnoozeSheet
           ctx={h.sheet.ctx} title={h.sheet.r.title} defaultMinutes={data.d.settings.read().snoozeMinutes}

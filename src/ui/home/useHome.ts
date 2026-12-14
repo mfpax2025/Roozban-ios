@@ -16,6 +16,8 @@ import type { SnoozeContext } from '../../domain/schedule/snoozeOptions';
 import { t } from '../../i18n/t';
 import { activate, appDeps } from '../../notify/runtime';
 import { takeDeleted } from '../editor/pendingDelete';
+import { confirmFeedback } from '../../feedback/confirm';
+import type { LoanFinished } from '../components/LoanFinishedDialog';
 import { contextFor } from '../snooze/snoozeRows';
 import { snoozedText } from './cardText';
 
@@ -30,6 +32,7 @@ export interface HomeData {
 export function useHome() {
   const [data, setData] = useState<HomeData | null>(null);
   const [snack, setSnack] = useState<Snack | null>(null);
+  const [loan, setLoan] = useState<LoanFinished | null>(null);
   const [sheet, setSheet] = useState<{ r: Reminder; ctx: SnoozeContext } | null>(null);
   const load = useCallback(async () => {
     await activate(); // catch-up first, then read (rule 13)
@@ -55,7 +58,19 @@ export function useHome() {
     setSnack(next?.(result) ?? null);
     await refresh();
   };
-  const paid = (d: UseCaseDeps) => (r: PayResult | null) => r && undoable(t('home_payment_undo_message'), () => undoPaid(d, r));
+  /** Chime + haptic; the last installment shows the finished dialog instead of the undo snackbar (FD01). */
+  const announce = async (d: UseCaseDeps, paymentId: number) => {
+    const p = await d.repos.payments.get(paymentId);
+    const r = p && (await d.repos.reminders.get(p.reminderId));
+    if (r) setLoan({ id: r.id, title: r.title, total: r.finance?.installmentTotal ?? 0 });
+  };
+  const paid = (d: UseCaseDeps) => (r: PayResult | null) => {
+    if (!r) return null;
+    void confirmFeedback(d);
+    if (!r.finishedLoan) return undoable(t('home_payment_undo_message'), () => undoPaid(d, r));
+    void announce(d, r.paymentId);
+    return null;
+  };
   const openSnooze = async (id: number) => {
     const d = await appDeps();
     const r = await d.repos.reminders.get(id);
@@ -65,7 +80,7 @@ export function useHome() {
     setSheet({ r, ctx: { ...ctx, originalAt: due.length ? Math.max(...due) : ctx.originalAt } });
   };
   return {
-    data, snack, sheet, openSnooze, dismissSnack: () => setSnack(null), say: (message: string) => setSnack({ message }), closeSnooze: () => setSheet(null),
+    data, snack, sheet, loan, closeLoan: () => setLoan(null), openSnooze, dismissSnack: () => setSnack(null), say: (message: string) => setSnack({ message }), closeSnooze: () => setSheet(null),
     confirmSnooze: async (at: number) => {
       const ok = await snooze(data!.d, sheet!.r.id, at);
       setSheet(null);

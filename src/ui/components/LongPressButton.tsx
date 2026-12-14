@@ -1,6 +1,7 @@
 /** Hold 1 s to confirm (Android v1.0 §10.3, C1, Y5): fill from the start edge; tap → hint; a11y action. */
 import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Pressable, Text, View } from 'react-native';
+import { dismissHaptic } from '../../feedback/confirm';
 import { t } from '../../i18n/t';
 import { motion, shapes, spacing, typography, useTheme } from '../theme';
 
@@ -23,6 +24,7 @@ export function LongPressButton({ label, onConfirm, outlined = false, tapHint = 
   const confirm = () => {
     if (done.current) return;
     done.current = true;
+    dismissHaptic();
     onConfirm();
   };
   const pressIn = () => {

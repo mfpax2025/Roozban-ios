@@ -23,7 +23,8 @@ jest.mock('./runtime', () => ({
   activate: jest.fn(async () => void order.push('catchUp')),
   appDeps: jest.fn(async () => deps),
 }));
-jest.mock('../domain/usecase/ledger', () => ({ payLatestDue: jest.fn(async () => void order.push('paid')) }));
+jest.mock('../feedback/confirm', () => ({ confirmFeedback: jest.fn(async () => void order.push('chime')) }));
+jest.mock('../domain/usecase/ledger', () => ({ payLatestDue: jest.fn(async () => { order.push('paid'); return { paymentId: 1, path: 'ROW', finishedLoan: true }; }) }));
 jest.mock('../domain/usecase/reminders', () => ({ snooze: jest.fn(async () => true) }));
 
 const TAP = Notifications.DEFAULT_ACTION_IDENTIFIER;
@@ -65,7 +66,7 @@ describe('response table (§7.5)', () => {
 describe('handling', () => {
   it('runs catch-up before the use case and the navigation', async () => {
     await handleResponse(response('PAID', { kind: 'due', reminderId: 3 }));
-    expect(order).toEqual(['catchUp', 'paid', 'push:"/"']);
+    expect(order).toEqual(['catchUp', 'paid', 'chime', 'push:"/"']); // FD05: chime, no dialog, Home
   });
 
   it('handles the same response only once', async () => {
