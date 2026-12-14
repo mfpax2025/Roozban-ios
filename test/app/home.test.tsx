@@ -31,7 +31,7 @@ const show = async (params = {}) => {
 beforeEach(() => setLanguage('fa'));
 
 describe('Home screen (boards 10, 50–55)', () => {
-  it('fixture F: header, section order, late badges, Paid → snackbar → undo', async () => {
+  it('fixture F: header, section order, late badges, Paid → snackbar → undo (AN03: the card returns to «معوق»)', async () => {
     const { d } = await makeDeps(NOW_F);
     await seedFixtureF(d);
     (appDeps as jest.Mock).mockResolvedValue(d);
