@@ -1,6 +1,7 @@
 /** Catch-up (TECHNICAL-iOS §7.6): Android "Alarm fires" + L01–L04, L13, and the zone change of
  *  RescheduleAll (v1.3 ALIGNMENT #3). iOS runs no code at fire time. */
 import { fromLocal, toLocal } from '../../core/zone';
+import { noticeTime } from '../finance/preNoticeRule';
 import type { Reminder } from '../model/reminder';
 import type { Repositories } from '../repositories';
 import { nextOccurrence } from '../schedule/nextOccurrence';
@@ -36,7 +37,15 @@ function rezone(r: Reminder, from: string, to: string, now: number): Reminder {
   if (r.nextTriggerAt === null) return r;
   if (!r.finance) return { ...r, nextTriggerAt: nextOccurrence(r.recurrence, r.time, now, to) };
   const local = toLocal(r.nextTriggerAt, from);
-  return { ...r, nextTriggerAt: fromLocal(local.epochDay, local.hour, local.minute, to) };
+  const next = fromLocal(local.epochDay, local.hour, local.minute, to);
+  const sent = r.preNoticeSentFor === r.nextTriggerAt ? next : r.preNoticeSentFor;
+  return { ...r, nextTriggerAt: next, preNoticeSentFor: sent }; // a sent notice stays sent (ALIGNMENT #3)
+}
+
+/** iOS showed the scheduled notice at its time: the pending occurrence's notice counts as sent. */
+function noticeSent(r: Reminder, now: number, zone: string): Reminder {
+  const due = r.nextTriggerAt;
+  return r.finance && due !== null && noticeTime(due, zone) <= now ? { ...r, preNoticeSentFor: due } : r;
 }
 
 export async function catchUp(d: UseCaseDeps): Promise<void> {
@@ -47,9 +56,10 @@ export async function catchUp(d: UseCaseDeps): Promise<void> {
   for (const r of await d.repos.reminders.all()) {
     if (!r.enabled) continue;
     await d.repos.transaction(async () => {
-      let next = await fireMissed(d.repos, r, now, from);
-      if (from !== zone) next = await fireMissed(d.repos, rezone(next, from, zone, now), now, zone);
-      const same = next.nextTriggerAt === r.nextTriggerAt && next.snoozedUntil === r.snoozedUntil;
+      let next = noticeSent(await fireMissed(d.repos, r, now, from), now, from);
+      if (from !== zone) next = noticeSent(await fireMissed(d.repos, rezone(next, from, zone, now), now, zone), now, zone);
+      const same = next.nextTriggerAt === r.nextTriggerAt && next.snoozedUntil === r.snoozedUntil
+        && next.preNoticeSentFor === r.preNoticeSentFor;
       if (!same || next.enabled !== r.enabled) await d.repos.reminders.save({ ...next, updatedAt: now });
     });
   }

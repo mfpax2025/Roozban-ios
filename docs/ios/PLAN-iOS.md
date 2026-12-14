@@ -1,6 +1,6 @@
 # روزبان for iPhone — Implementation Plan, Track A (iOS 1.0.0 debug in Expo Go)
 
-30 phases in 6 groups (IA–IF). Every phase runs in a **new session**. A gate closes every group;
+31 phases in 6 groups (IA–IF). Every phase runs in a **new session**. A gate closes every group;
 gates are checked **on your iPhone in Expo Go**.
 
 `docs/ios/TECHNICAL-iOS.md` = what to build · `.claude/skills/roozban-ios/SKILL.md` = how to work ·
@@ -55,7 +55,8 @@ Commits: `Phase iOS-NN — <title>`. Every phase ≤ 200 production lines and en
 | iOS-09 | Month summary, notices, payability | IB | Opus | `/clear` | done |
 | iOS-10 | Archive report, share text, snooze options, photo ownership rules | IB | Opus | `/clear` | done |
 | — | **Gate IB — Domain and data** | | | `/clear` | PC checks done; device check deferred |
-| iOS-11 | Notification plan & scheduler | IC | Opus | `/compact` | todo |
+| iOS-11a | Notification plan (pure) & notice catch-up | IC | Opus | `/clear` | done |
+| iOS-11b | Scheduler, categories & wiring | IC | Opus | `/compact` | todo |
 | iOS-12 | Notification responses & in-app alarm screen | IC | Opus | `/clear` | todo |
 | iOS-13 | Snooze sheet, duration & time pickers | IC | Sonnet | `/clear` | todo |
 | iOS-14 | Onboarding & re-check | IC | Sonnet | `/clear` | todo |
@@ -292,21 +293,37 @@ Then: /clear
 
 # Group IC — Notifications and alarm
 
-## iOS-11 — Notification plan & scheduler · Opus · After: `/compact`
+## iOS-11a — Notification plan (pure) & notice catch-up · Opus · After: `/clear`
 
-**Read:** TECHNICAL-iOS §7.1–§7.4; SKILL traps (fire time, 64 limit).
-**Build:** `notify/plan.ts` (pure, NW rules), `notify/scheduler.ts` (`sync()` diff by identifier,
-DATE triggers, sounds per reminder), `notify/categories.ts` (three categories, all actions open the
-app), wiring: `sync()` on start, on `AppState` active, and through the `NotifySync` port after writes;
-catch-up runs before `sync()` on activation; a temporary `__DEV__`-only button on the
-placeholder Home «یادآور آزمایشی تا ۲ دقیقه» (removed in iOS-29) to test before the editor exists.
-**Tests:** NW01–NW08; scheduler diff test with a mocked `expo-notifications`.
+**Read:** TECHNICAL-iOS §7.1–§7.2, §7.6; SKILL traps (fire time, 64 limit); BACKLOG iOS-09 (PN09, ALIGNMENT #3).
+**Build:** `notify/plan.ts` (pure, NW rules: candidates, sort, first 59 + keep-alive, deterministic
+identifiers, sounds and categories per reminder), `notify/texts.ts` (titles/bodies, fa + en);
+catch-up marks a shown notice sent and keeps it sent across a zone change (v1.3 ALIGNMENT #3);
+install `expo-notifications` (§17 row).
+**Tests:** NW01–NW08; installment-total limit; notice sent across a zone change.
 
 **Prompt**
 ```
-Use the roozban-ios skill. Run Phase iOS-11 — Notification plan & scheduler from docs/ios/PLAN-iOS.md.
-NW01–NW08 are fixed truth; never more than 60 pending; deterministic identifiers.
-End with the Done block and "Next session: /compact".
+Use the roozban-ios skill. Run Phase iOS-11a — Notification plan (pure) & notice catch-up from
+docs/ios/PLAN-iOS.md. NW01–NW08 are fixed truth; never more than 60; deterministic identifiers.
+End with the Done block and "Next session: /clear".
+```
+
+## iOS-11b — Scheduler, categories & wiring · Opus · After: `/compact`
+
+**Read:** TECHNICAL-iOS §7.3–§7.4, §7.6; `notify/plan.ts` from iOS-11a.
+**Build:** `notify/scheduler.ts` (`sync()` diff by identifier, cancel first, DATE triggers),
+`notify/categories.ts` (three categories, all actions open the app, re-registered on language /
+default-snooze change), wiring: `sync()` through the `NotifySync` port after writes; catch-up then
+`sync()` on start and on `AppState` active; a temporary `__DEV__`-only button on the
+placeholder Home «یادآور آزمایشی تا ۲ دقیقه» (removed in iOS-29) to test before the editor exists.
+**Tests:** scheduler diff test with a mocked `expo-notifications`; categories.
+
+**Prompt**
+```
+Use the roozban-ios skill. Run Phase iOS-11b — Scheduler, categories & wiring from docs/ios/PLAN-iOS.md.
+Never more than 60 pending; notifications only through sync(). End with the Done block and
+"Next session: /compact".
 ```
 
 ## iOS-12 — Notification responses & in-app alarm screen · Opus · After: `/clear`
@@ -360,7 +377,7 @@ onboarding_done. End with the Done block and "Next session: /clear".
 
 ## Gate IC — Notifications and alarm
 
-Use a temporary debug button (added in iOS-11 under a `__DEV__` check) or the editor once it exists;
+Use a temporary debug button (added in iOS-11b under a `__DEV__` check) or the editor once it exists;
 until then Claude Code's Done block says how to create a test reminder.
 
 ```

@@ -8,6 +8,7 @@ import snooze from './strings/en/snooze';
 import sound from './strings/en/sound';
 import report from './strings/en/report';
 import summary from './strings/en/summary';
+import notify from './strings/en/notify';
 
-const en: Record<string, string> = { ...core, ...archive, ...finance, ...onboarding, ...photos, ...settings, ...snooze, ...sound, ...summary, ...report };
+const en: Record<string, string> = { ...core, ...archive, ...finance, ...onboarding, ...photos, ...settings, ...snooze, ...sound, ...summary, ...report, ...notify };
 export default en;

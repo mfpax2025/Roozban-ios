@@ -515,6 +515,7 @@ Expo Go on the test iPhone: **SDK 58**. All Expo/RN packages installed with `npx
 | eslint (dev) | 9.39.5 | flat config |
 | eslint-config-expo (dev) | 58.0.4 | |
 | @types/jest, @types/react (dev) | 30.0.0, 19.3.x | |
+| expo-notifications | 58.1.11 | Phase iOS-11 (local notifications; no config plugin — works in Expo Go) |
 
 Later phases add the other §17 packages with `npx expo install` and append them here.
 
