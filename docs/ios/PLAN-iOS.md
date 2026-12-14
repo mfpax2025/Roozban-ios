@@ -1,6 +1,6 @@
 # روزبان for iPhone — Implementation Plan, Track A (iOS 1.0.0 debug in Expo Go)
 
-31 phases in 6 groups (IA–IF). Every phase runs in a **new session**. A gate closes every group;
+32 phases in 6 groups (IA–IF). Every phase runs in a **new session**. A gate closes every group;
 gates are checked **on your iPhone in Expo Go**.
 
 `docs/ios/TECHNICAL-iOS.md` = what to build · `.claude/skills/roozban-ios/SKILL.md` = how to work ·
@@ -57,7 +57,8 @@ Commits: `Phase iOS-NN — <title>`. Every phase ≤ 200 production lines and en
 | — | **Gate IB — Domain and data** | | | `/clear` | PC checks done; device check deferred |
 | iOS-11a | Notification plan (pure) & notice catch-up | IC | Opus | `/clear` | done |
 | iOS-11b | Scheduler, categories & wiring | IC | Opus | `/compact` | done |
-| iOS-12 | Notification responses & in-app alarm screen | IC | Opus | `/clear` | todo |
+| iOS-12a | Responses, foreground handler & LongPressButton | IC | Opus | `/clear` | done |
+| iOS-12b | In-app alarm screen & alarm loop | IC | Opus | `/clear` | todo |
 | iOS-13 | Snooze sheet, duration & time pickers | IC | Sonnet | `/clear` | todo |
 | iOS-14 | Onboarding & re-check | IC | Sonnet | `/clear` | todo |
 | — | **Gate IC — Notifications and alarm** | | | `/clear` | todo |
@@ -326,22 +327,43 @@ Never more than 60 pending; notifications only through sync(). End with the Done
 "Next session: /compact".
 ```
 
-## iOS-12 — Notification responses & in-app alarm screen · Opus · After: `/clear`
+## iOS-12a — Responses, foreground handler & LongPressButton · Opus · After: `/clear`
 
-**Read:** TECHNICAL-iOS §7.5, §8; Android v1.0 §10.3 (long-press), v1.1 V3, v1.4 Y5.
-**Design:** `docs/android/design/40-alarm-light.png`, `41`; `docs/android/v1.1/design/70`, `71`;
-`docs/android/v1.4/design/230`, `231`.
+Split from iOS-12 (line cap, same rule as iOS-06/11).
+
+**Read:** TECHNICAL-iOS §7.5; Android v1.0 §10.3 (long-press), design correction C1, v1.4 Y5.
 **Build:** `notify/responses.ts` (listener + cold-start `getLastNotificationResponseAsync`, catch-up first,
-response table §7.5), foreground handler (due → open alarm screen, no banner), `app/alarm/[id].tsx`
-(alarm loop with expo-audio + vibration, 60-s stop, long-press dismiss with fill + accessibility
-action, financial Paid when payable, silent chip), `LongPressButton` component.
-**Tests:** response routing table (mocked); long-press: < 1 s nothing, ≥ 1 s once (fake timers).
+response table §7.5, each response handled once), foreground handler (due → open alarm screen, no banner),
+wiring in `app/_layout.tsx`, `LongPressButton` component (start-edge fill, tap hint, accessibility action,
+Reduce Motion).
+**Tests:** response routing table (mocked), catch-up first, cold start; long-press: < 1 s nothing,
+≥ 1 s once, accessibility action (fake timers).
 
 **Prompt**
 ```
-Use the roozban-ios skill. Run Phase iOS-12 from docs/ios/PLAN-iOS.md.
-Every response runs catch-up first. Dismiss is the 1-second long-press. Match the alarm boards in
-light and dark. End with the Done block and "Next session: /clear".
+Use the roozban-ios skill. Run Phase iOS-12a — Responses, foreground handler & LongPressButton from
+docs/ios/PLAN-iOS.md. Every response runs catch-up first. Dismiss is the 1-second long-press.
+End with the Done block and "Next session: /clear".
+```
+
+## iOS-12b — In-app alarm screen & alarm loop · Opus · After: `/clear`
+
+Split from iOS-12 (line cap, same rule as iOS-06/11).
+
+**Read:** TECHNICAL-iOS §8; Android v1.1 V3, v1.4 Y5.
+**Design:** `docs/android/design/40-alarm-light.png`, `41`; `docs/android/v1.1/design/70`, `71`;
+`docs/android/v1.4/design/230`, `231`.
+**Build:** `app/alarm/[id].tsx` (header, time, Jalali date, rings, title, amount, chips, silent chip,
+financial Paid when payable, «تعویق…», long-press dismiss), `ui/alarm/useAlarmLoop.ts` (expo-audio loop
+`playsInSilentMode: true` + vibration, 60-s stop); expo-audio in §17.
+**Tests:** alarm screen render (mocked expo-audio): loop starts, stops after 60 s (fake timers), Paid only
+when payable.
+
+**Prompt**
+```
+Use the roozban-ios skill. Run Phase iOS-12b — In-app alarm screen & alarm loop from
+docs/ios/PLAN-iOS.md. Match the alarm boards in light and dark.
+End with the Done block and "Next session: /clear".
 ```
 
 ## iOS-13 — Snooze sheet, duration & time pickers · Sonnet · After: `/clear`
