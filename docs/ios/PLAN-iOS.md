@@ -63,7 +63,7 @@ Commits: `Phase iOS-NN — <title>`. Every phase ≤ 200 production lines and en
 | iOS-14 | Onboarding & re-check | IC | Sonnet | `/clear` | done |
 | — | **Gate IC — Notifications and alarm** | | | `/clear` | PC checks done; device check deferred |
 | iOS-15a | Reminder card, chips & icons | ID | Sonnet | `/clear` | done |
-| iOS-15b | Financial card & Paid button | ID | Sonnet | `/compact` | todo |
+| iOS-15b | Financial card & Paid button | ID | Sonnet | `/compact` | done |
 | iOS-16 | Home screen & sections | ID | Sonnet | `/clear` | todo |
 | iOS-17 | Month pager | ID | Sonnet | `/clear` | todo |
 | iOS-18 | Jalali date picker & 24-hour time picker | ID | Sonnet | `/clear` | todo |
