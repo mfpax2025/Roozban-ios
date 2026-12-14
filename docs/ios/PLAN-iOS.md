@@ -58,7 +58,7 @@ Commits: `Phase iOS-NN — <title>`. Every phase ≤ 200 production lines and en
 | iOS-11a | Notification plan (pure) & notice catch-up | IC | Opus | `/clear` | done |
 | iOS-11b | Scheduler, categories & wiring | IC | Opus | `/compact` | done |
 | iOS-12a | Responses, foreground handler & LongPressButton | IC | Opus | `/clear` | done |
-| iOS-12b | In-app alarm screen & alarm loop | IC | Opus | `/clear` | todo |
+| iOS-12b | In-app alarm screen & alarm loop | IC | Opus | `/clear` | done |
 | iOS-13 | Snooze sheet, duration & time pickers | IC | Sonnet | `/clear` | todo |
 | iOS-14 | Onboarding & re-check | IC | Sonnet | `/clear` | todo |
 | — | **Gate IC — Notifications and alarm** | | | `/clear` | todo |

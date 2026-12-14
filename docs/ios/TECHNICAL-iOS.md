@@ -516,6 +516,9 @@ Expo Go on the test iPhone: **SDK 58**. All Expo/RN packages installed with `npx
 | eslint-config-expo (dev) | 58.0.4 | |
 | @types/jest, @types/react (dev) | 30.0.0, 19.3.x | |
 | expo-notifications | 58.1.11 | Phase iOS-11 (local notifications; no config plugin — works in Expo Go) |
+| expo-audio | 58.0.12 | Phase iOS-12b (alarm loop; its config plugin is not added — microphone only) |
+| react-native-svg | 15.16.0 | Phase iOS-12b (bell icon) |
+| expo-asset | 58.0.21 | Phase iOS-12b — required peer of expo-audio (expo-doctor; in Expo Go; BACKLOG) |
 
 Later phases add the other §17 packages with `npx expo install` and append them here.
 

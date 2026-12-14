@@ -10,7 +10,7 @@ const persian = () => getLanguage() === 'fa';
 const amount = (r: Reminder) => group(r.finance!.amount, persian());
 
 /** [«شنبه ۲۵ مهر ۱۴۰۵», «۰۸:۳۰»] */
-function when(at: number, zone: string): [string, string] {
+export function when(at: number, zone: string): [string, string] {
   const names = { months: list('jalali_months', 12), weekdays: list('weekdays_long', 7), today: '', tomorrow: '' };
   const l = toLocal(at, zone);
   return [longDate(jalaliOf(l.epochDay), names, persian()), timeText(l.hour, l.minute, persian())];
