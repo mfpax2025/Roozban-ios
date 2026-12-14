@@ -1,6 +1,6 @@
 # روزبان for iPhone — Implementation Plan, Track A (iOS 1.0.0 debug in Expo Go)
 
-38 phases in 6 groups (IA–IF). Every phase runs in a **new session**. A gate closes every group;
+41 phases in 6 groups (IA–IF). Every phase runs in a **new session**. A gate closes every group;
 gates are checked **on your iPhone in Expo Go**.
 
 `docs/ios/TECHNICAL-iOS.md` = what to build · `.claude/skills/roozban-ios/SKILL.md` = how to work ·
@@ -77,7 +77,10 @@ Commits: `Phase iOS-NN — <title>`. Every phase ≤ 200 production lines and en
 | iOS-21 | Photo pipeline | IE | Opus | `/compact` | done |
 | iOS-22a | Photos section, add sheet & editor wiring | IE | Sonnet | `/compact` | done |
 | iOS-22b | Photo viewer: pager, zoom, share, delete | IE | Sonnet | `/clear` | done |
-| iOS-23 | Archive: tabs, rows, menu, receipts | IE | Sonnet | `/compact` | todo |
+| iOS-23a | Archive: state, range & category filters, tabs | IE | Sonnet | `/compact` | done |
+| iOS-23b | Archive: report tab & empty states | IE | Sonnet | `/compact` | todo |
+| iOS-23c | Archive: payments tab, rows, menu & unmark | IE | Sonnet | `/compact` | todo |
+| iOS-23d | Archive: receipts & share | IE | Sonnet | `/compact` | todo |
 | iOS-24 | Payment detail | IE | Sonnet | `/clear` | todo |
 | iOS-25 | Monthly summary screen | IE | Sonnet | `/clear` | todo |
 | — | **Gate IE — Archive and photos** | | | `/clear` | todo |
@@ -630,20 +633,35 @@ Use the roozban-ios skill. Run Phase iOS-22b from docs/ios/PLAN-iOS.md.
 Match 130–133. End with the Done block and "Next session: /clear".
 ```
 
-## iOS-23 — Archive: tabs, rows, menu, receipts · Sonnet · After: `/compact`
+## iOS-23a — Archive: state, range & category filters, tabs · Sonnet · After: `/compact`
 
-**Read:** TECHNICAL-iOS §12 (Archive); Android v1.4 §8–§9, §10 L1, v1.6.1 §2, v1.6.2 §2–§3.
-**Design:** `docs/android/v1.4/design/200`–`215`.
-**Build:** `app/archive/index.tsx`: range field + month-range dialog, category chips, tabs «گزارش» /
-«پرداخت‌ها», report tab (single column, bars), payments tab (month groups, rows with ✓, late badge,
-«وصول» wording, 📎, chevron, ⋮), row tap → payment detail with the **real id**, row menu
-(«افزودن رسید» via the screen's launchers, «جزئیات پرداخت», «علامت پرداخت‌نشده» with confirmation,
-hidden when the reminder is gone), share text, empty states.
-**Tests:** RX01, RX04–RX06, RX09 (component tests with mocked launchers), UM05; key/id test (RX05).
+Split of iOS-23 (line cap, user's standing decision; see BACKLOG).
+**Read:** TECHNICAL-iOS §12 (Archive); Android v1.4 §8, v1.3 §7.2. **Design:** `docs/android/v1.4/design/200`–`207` (header part).
+**Build:** `app/archive/index.tsx` shell, `useArchive` (payments, live range, category set, tab), top bar,
+range field + month-range dialog, category chips, tabs; Home header archive icon → `/archive`.
+**Tests:** range default (v1.3 §7.2), chip filter, range dialog, share disabled when empty.
+
+## iOS-23b — Archive: report tab & empty states · Sonnet · After: `/compact`
+
+**Design:** `200`–`203`. **Build:** «گزارش» tab (total card, by-month and by-category bars, collected
+checks), empty states with «نمایش همهٔ دسته‌ها». **Tests:** RX01-free report numbers from fixture G.
+
+## iOS-23c — Archive: payments tab, rows, menu & unmark · Sonnet · After: `/compact`
+
+**Design:** `204`–`211`; v1.6.1 §2, v1.6.2 §3. **Build:** «پرداخت‌ها» tab (month groups, rows with ✓,
+late badge, «وصول» wording, 📎, chevron, ⋮), row tap → `/archive/payment/<real id>`, row menu («جزئیات
+پرداخت», «علامت پرداخت‌نشده» with confirmation, hidden when the reminder is gone).
+**Tests:** RX01, RX04, RX05, UM05.
+
+## iOS-23d — Archive: receipts & share · Sonnet · After: `/compact`
+
+**Design:** `208`–`215`; v1.6.2 §2. **Build:** «افزودن رسید» (menu only requests; the archive screen
+owns the launchers and the pending payment id), add sheet header «رسید برای: …», disabled at the limit,
+snackbar. **Tests:** RX06, RX09 (mocked launchers).
 
 **Prompt**
 ```
-Use the roozban-ios skill. Run Phase iOS-23 from docs/ios/PLAN-iOS.md.
+Use the roozban-ios skill. Run Phase iOS-23d from docs/ios/PLAN-iOS.md.
 Row taps carry the payment's real id; «افزودن رسید» uses the archive screen's launchers. Match 200–215.
 End with the Done block and "Next session: /compact".
 ```

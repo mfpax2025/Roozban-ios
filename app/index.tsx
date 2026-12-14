@@ -56,9 +56,14 @@ export default function Home() {
   const today = data ? when(data.now, data.zone)[0] : '';
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
-      <View style={{ paddingHorizontal: spacing.screenPadding, paddingVertical: 12 }}>
-        <Text accessibilityRole="header" style={[typography.headlineSmall, { color: colors.onBackground }]}>{t('app_name')}</Text>
-        <Text style={[typography.bodyMedium, { color: colors.onSurfaceVariant }]}>{today}</Text>
+      <View style={{ flexDirection: 'row', alignItems: 'center', paddingStart: spacing.screenPadding, paddingEnd: 4, paddingVertical: 12 }}>
+        <View style={{ flex: 1 }}>
+          <Text accessibilityRole="header" style={[typography.headlineSmall, { color: colors.onBackground }]}>{t('app_name')}</Text>
+          <Text style={[typography.bodyMedium, { color: colors.onSurfaceVariant }]}>{today}</Text>
+        </View>
+        <Pressable onPress={() => router.push('/archive')} accessibilityRole="button" accessibilityLabel={t('home_archive_cd')} style={{ width: spacing.minTouchTarget, height: spacing.minTouchTarget, alignItems: 'center', justifyContent: 'center' }}>
+          <Icon name="archive" size={24} color={colors.onSurfaceVariant} />
+        </Pressable>
       </View>
       {data?.empty ? (
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: spacing.screenPadding * 2, rowGap: 12 }}>
