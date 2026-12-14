@@ -162,4 +162,5 @@ export default {
   "finished_card_line": "All %1$s installments paid",
   "finished_card_button": "End",
   "loan_ended": "Reminder ended",
+  "editor_monthly_helper": "Mehr to Bahman have 30 days and Esfand has 29 or 30 (leap year); in these months the reminder rings on the last day of the month.",
 } as Record<string, string>;

@@ -1,0 +1,47 @@
+/** Frequency segmented control (boards 20–27) and weekday chips (boards 24–25; Saturday first, C4). */
+import { Pressable, Text, View } from 'react-native';
+import type { WeekDay } from '../../core/jalali/jalali';
+import type { Frequency } from '../../domain/model/reminder';
+import { t } from '../../i18n/t';
+import { Icon } from '../icons/Icon';
+import { typography, useTheme } from '../theme';
+
+const ORDER: Frequency[] = ['ONCE', 'DAILY', 'WEEKLY', 'MONTHLY'];
+
+export function FrequencyTabs({ value, onChange }: { value: Frequency; onChange: (f: Frequency) => void }) {
+  const { colors } = useTheme();
+  return (
+    <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', height: 40, borderRadius: 20, borderWidth: 1, borderColor: colors.outline, overflow: 'hidden' }}>
+      {ORDER.map((f, i) => {
+        const on = f === value;
+        return (
+          <Pressable key={f} onPress={() => onChange(f)} accessibilityRole="radio" accessibilityState={{ selected: on }}
+            style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', columnGap: 6, borderStartWidth: i === 0 ? 0 : 1, borderColor: colors.outline, backgroundColor: on ? colors.secondaryContainer : 'transparent' }}>
+            {on && <Icon name="check" size={16} color={colors.onSecondaryContainer} />}
+            <Text style={[typography.labelLarge, { color: on ? colors.onSecondaryContainer : colors.onSurface }]}>{t(`frequency_${f.toLowerCase()}`)}</Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+export function WeekdayChips({ days, onToggle }: { days: ReadonlySet<WeekDay>; onToggle: (d: WeekDay) => void }) {
+  const { colors } = useTheme();
+  return (
+    <View style={{ rowGap: 12 }}>
+      <Text style={[typography.labelLarge, { color: colors.onSurface }]}>{t('editor_weekday_legend')}</Text>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+        {([0, 1, 2, 3, 4, 5, 6] as const).map((d) => {
+          const on = days.has(d);
+          return (
+            <Pressable key={d} onPress={() => onToggle(d)} accessibilityRole="checkbox" accessibilityLabel={t(`weekdays_long_${d}`)} accessibilityState={{ checked: on }} hitSlop={2}
+              style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', borderWidth: on ? 0 : 1, borderColor: colors.outline, backgroundColor: on ? colors.primary : 'transparent' }}>
+              <Text style={[typography.titleMedium, { color: on ? colors.onPrimary : colors.onSurface }]}>{t(`weekdays_short_${d}`)}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+    </View>
+  );
+}

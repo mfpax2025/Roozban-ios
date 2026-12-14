@@ -163,4 +163,5 @@ export default {
   "finished_card_line": "همهٔ %1$s قسط پرداخت شد",
   "finished_card_button": "پایان",
   "loan_ended": "یادآور به پایان رسید",
+  "editor_monthly_helper": "مهر تا بهمن ۳۰ روزه‌اند و اسفند ۲۹ یا ۳۰ روزه (سال کبیسه)؛ در این ماه‌ها یادآور روز آخر ماه زنگ می‌زند.",
 } as Record<string, string>;

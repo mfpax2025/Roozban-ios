@@ -69,7 +69,7 @@ Commits: `Phase iOS-NN — <title>`. Every phase ≤ 200 production lines and en
 | iOS-17 | Month pager | ID | Sonnet | `/clear` | done |
 | iOS-18 | Jalali date picker & 24-hour time picker | ID | Sonnet | `/clear` | done |
 | iOS-19a | Editor form logic: validation, preview, useEditor | ID | Sonnet | `/clear` | done |
-| iOS-19b | Editor parts: fields, frequency, last-day sheet, sound | ID | Sonnet | `/clear` | todo |
+| iOS-19b | Editor parts: fields, frequency, last-day sheet, sound | ID | Sonnet | `/clear` | done |
 | iOS-19c | Editor screen, routes & Home entry points, delete undo | ID | Sonnet | `/compact` | todo |
 | iOS-20 | Editor: financial section & validation | ID | Opus | `/clear` | todo |
 | — | **Gate ID — Home and editor** | | | `/clear` | todo |

@@ -1,0 +1,27 @@
+/** Outlined box with its label on the border (boards 20–33); tappable variant for date, time and day. */
+import type { ReactNode } from 'react';
+import { Pressable, Text, View } from 'react-native';
+import { Icon, type IconName } from '../icons/Icon';
+import { shapes, spacing, typography, useTheme } from '../theme';
+
+interface Props { label?: string; error?: string; icon?: IconName; onPress?: () => void; a11y?: string; note?: string; children: ReactNode; minHeight?: number }
+
+export function BoxField({ label, error, icon, onPress, a11y, note, children, minHeight = spacing.primaryButtonHeight }: Props) {
+  const { colors } = useTheme();
+  const body = (
+    <View style={{ minHeight, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, borderRadius: shapes.extraSmall, borderWidth: error ? 2 : 1, borderColor: error ? colors.error : colors.outline }}>
+      <View style={{ flex: 1 }}>{children}</View>
+      {(error || icon) && <Icon name={error ? 'alertCircle' : icon!} color={error ? colors.error : colors.onSurfaceVariant} size={22} />}
+      {label && (
+        <Text style={[typography.labelMedium, { position: 'absolute', top: -9, start: 12, paddingHorizontal: 4, backgroundColor: colors.background, color: error ? colors.error : colors.onSurfaceVariant }]}>{label}</Text>
+      )}
+    </View>
+  );
+  return (
+    <View>
+      {onPress ? <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={a11y ?? label}>{body}</Pressable> : body}
+      {error ? <Text accessibilityLiveRegion="polite" style={[typography.labelMedium, { color: colors.error, marginTop: 4, paddingHorizontal: 16 }]}>{error}</Text>
+        : note ? <Text style={[typography.labelMedium, { color: colors.onSurfaceVariant, marginTop: 4, paddingHorizontal: 16 }]}>{note}</Text> : null}
+    </View>
+  );
+}
