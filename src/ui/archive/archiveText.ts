@@ -1,4 +1,5 @@
 /** Archive texts shared by the header, the tabs and the share text (numbers come from the domain only). */
+import { Alert } from 'react-native';
 import { localize } from '../../core/format/digits';
 import type { ArchiveReport, YearMonth } from '../../domain/finance/archiveReport';
 import { reportText } from '../../domain/finance/reportText';
@@ -25,3 +26,9 @@ export const emptyReportBody = (report: ArchiveReport) =>
   report.categories.size === 0
     ? t('archive_report_empty_body_all', monthLabel(report.from), monthLabel(report.to))
     : t('archive_report_empty_body_category', CATEGORIES.filter((c) => report.categories.has(c)).map(categoryName).join(t('report_category_separator')), monthLabel(report.from), monthLabel(report.to));
+
+/** L09 confirmation shared by the archive row menu and the payment detail menu (Android v1.6.2 §3). */
+export const confirmUnmark = (onConfirm: () => void) => Alert.alert(t('unmark_confirm_title'), t('unmark_confirm_text'), [
+  { text: t('time_picker_cancel'), style: 'cancel' },
+  { text: t('unmark_confirm_ok'), onPress: onConfirm },
+]);

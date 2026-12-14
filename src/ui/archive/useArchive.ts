@@ -14,6 +14,10 @@ import type { UseCaseDeps } from '../../domain/usecase/ports';
 import { appDeps } from '../../notify/runtime';
 import { shareText } from './archiveText';
 
+/** A message for the archive from a screen that closed on top of it (payment detail unmark). */
+let flash: string | null = null;
+export const flashArchive = (message: string) => { flash = message; };
+
 export type ArchiveTab = 'report' | 'payments';
 export interface Range { from: YearMonth; to: YearMonth }
 
@@ -34,6 +38,7 @@ export function useArchive() {
     const counts = new Map<number, number>();
     for (const a of photos) if (a.ownerType === 'PAYMENT') counts.set(a.ownerId, (counts.get(a.ownerId) ?? 0) + 1);
     setPayments(rows); setPhotoCounts(counts); setLive(new Set(reminders.map((r) => r.id))); setD(deps); setStorage(deps.settings.read().photoStorage);
+    if (flash) { setSnack({ message: flash }); flash = null; }
   }, []);
   useFocusEffect(useCallback(() => void load().catch((e: unknown) => console.warn('archive load failed', e)), [load]));
   const launchers = usePhotoLaunchers<number>(async (id, uris) => {
