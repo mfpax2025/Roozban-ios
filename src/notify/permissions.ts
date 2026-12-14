@@ -1,4 +1,5 @@
 /** Permission adapter for onboarding (TECHNICAL-iOS §10): the only place that touches the OS dialogs. */
+import * as ImagePicker from 'expo-image-picker';
 import * as MediaLibrary from 'expo-media-library';
 import * as Notifications from 'expo-notifications';
 import { Linking } from 'react-native';
@@ -28,3 +29,8 @@ export async function request(step: Step): Promise<void> {
 }
 
 export const openSettings = (): Promise<void> => Linking.openSettings();
+
+/** Camera is asked just in time (§10); Settings only shows the current state. */
+export async function readCamera(): Promise<boolean> {
+  return (await ImagePicker.getCameraPermissionsAsync()).granted;
+}

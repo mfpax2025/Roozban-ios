@@ -8,7 +8,8 @@ import snooze from './strings/fa/snooze';
 import sound from './strings/fa/sound';
 import report from './strings/fa/report';
 import summary from './strings/fa/summary';
+import ios from './strings/fa/ios';
 import notify from './strings/fa/notify';
 
-const fa: Record<string, string> = { ...core, ...archive, ...finance, ...onboarding, ...photos, ...settings, ...snooze, ...sound, ...summary, ...report, ...notify };
+const fa: Record<string, string> = { ...core, ...archive, ...finance, ...onboarding, ...photos, ...settings, ...snooze, ...sound, ...summary, ...report, ...notify, ...ios };
 export default fa;

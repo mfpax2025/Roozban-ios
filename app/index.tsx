@@ -46,7 +46,7 @@ export default function Home() {
       <Text style={[typography.labelLarge, { color: colors.primary }]}>{label}</Text>
     </Pressable>
   );
-  const footer = ( // temporary until Settings and the debug tools move (BACKLOG)
+  const footer = ( // DEV-only test reminder
     <View style={{ paddingBottom: spacing.listBottomPadding }}>
       {link(t('settings_recheck_button'), () => router.push('/onboarding?mode=recheck'))}
       {__DEV__ && link(t('debug_test_reminder'), () => void addDebugReminder(), true)}
@@ -63,6 +63,9 @@ export default function Home() {
         </View>
         <Pressable onPress={() => router.push('/archive')} accessibilityRole="button" accessibilityLabel={t('home_archive_cd')} style={{ width: spacing.minTouchTarget, height: spacing.minTouchTarget, alignItems: 'center', justifyContent: 'center' }}>
           <Icon name="archive" size={24} color={colors.onSurfaceVariant} />
+        </Pressable>
+        <Pressable onPress={() => router.push('/settings')} accessibilityRole="button" accessibilityLabel={t('home_settings_cd')} style={{ width: spacing.minTouchTarget, height: spacing.minTouchTarget, alignItems: 'center', justifyContent: 'center' }}>
+          <Icon name="settings" size={24} color={colors.onSurfaceVariant} />
         </Pressable>
       </View>
       {data?.empty ? (

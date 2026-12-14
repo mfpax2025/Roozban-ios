@@ -1,6 +1,7 @@
 import { Stack } from 'expo-router';
 import { useFonts } from 'expo-font';
 import { useEffect, useState } from 'react';
+import { readSettings } from '../src/data/settings';
 import { bootstrapLanguage } from '../src/i18n/bootstrap';
 import { reloadApp } from '../src/i18n/rtl';
 import { useNotificationResponses } from '../src/notify/responses';
@@ -19,7 +20,7 @@ export default function RootLayout() {
   }, [reloading]);
   if (reloading || (!fontsLoaded && !fontError)) return null;
   return (
-    <ThemeProvider>
+    <ThemeProvider initialMode={readSettings().themeMode}>
       <Stack screenOptions={{ headerShown: false }} />
     </ThemeProvider>
   );
