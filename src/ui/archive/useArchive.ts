@@ -2,6 +2,9 @@
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Share } from 'react-native';
+import { markUnpaid } from '../../domain/usecase/ledger';
+import { t } from '../../i18n/t';
+import type { Snack } from '../home/useHome';
 import { type YearMonth, archiveReport, defaultRange } from '../../domain/finance/archiveReport';
 import type { FinCategory, Payment } from '../../domain/model/finance';
 import type { UseCaseDeps } from '../../domain/usecase/ports';
@@ -17,17 +20,31 @@ export function useArchive() {
   const [range, setRange] = useState<Range | null>(null); // null = the default range (v1.3 §7.2)
   const [categories, setCategories] = useState<ReadonlySet<FinCategory>>(new Set());
   const [tab, setTab] = useState<ArchiveTab>('report');
-  useFocusEffect(useCallback(() => {
-    void appDeps().then(async (deps) => { const rows = await deps.repos.payments.all(); setPayments(rows); setD(deps); });
-  }, []));
+  const [photoCounts, setPhotoCounts] = useState<ReadonlyMap<number, number>>(new Map()); // payment id -> receipts
+  const [live, setLive] = useState<ReadonlySet<number>>(new Set()); // reminders that still exist
+  const [snack, setSnack] = useState<Snack | null>(null);
+  const load = useCallback(async () => {
+    const deps = await appDeps();
+    const [rows, photos, reminders] = await Promise.all([deps.repos.payments.all(), deps.repos.attachments.all(), deps.repos.reminders.all()]);
+    const counts = new Map<number, number>();
+    for (const a of photos) if (a.ownerType === 'PAYMENT') counts.set(a.ownerId, (counts.get(a.ownerId) ?? 0) + 1);
+    setPayments(rows); setPhotoCounts(counts); setLive(new Set(reminders.map((r) => r.id))); setD(deps);
+  }, []);
+  useFocusEffect(useCallback(() => void load().catch((e: unknown) => console.warn('archive load failed', e)), [load]));
   if (!d) return null;
   const { from, to } = range ?? defaultRange(payments, d.clock.now(), d.clock.zone);
   const report = archiveReport(payments, from, to, categories, d.clock.zone);
   return {
-    d, report, tab, setTab, setRange, categories,
+    d, report, tab, setTab, setRange, categories, snack, dismissSnack: () => setSnack(null), photoCounts,
+    reminderGone: (p: Payment) => !live.has(p.reminderId),
     toggleCategory: (c: FinCategory) => setCategories((s) => new Set(s.has(c) ? [...s].filter((x) => x !== c) : [...s, c])),
     clearCategories: () => setCategories(new Set()),
     empty: report.months.every((m) => m.rows.length === 0),
+    /** Confirmed «علامت پرداخت‌نشده» (L09): the row leaves the archive. */
+    async unmark(paymentId: number) {
+      if ((await markUnpaid(d, paymentId)) === 'OK') setSnack({ message: t('unmark_done') });
+      await load();
+    },
     share: () => Share.share({ message: shareText(report, d.clock.zone) }),
   };
 }
