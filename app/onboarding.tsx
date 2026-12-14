@@ -9,6 +9,7 @@ import { readSettings, writeSetting } from '../src/data/settings';
 import { advance, allGranted, back, computeSteps, marksDone, start, type Flow, type Mode, type Move, type Step } from '../src/domain/onboarding/steps';
 import { getLanguage, t } from '../src/i18n/t';
 import { openSettings, readStatus, request, type Status } from '../src/notify/permissions';
+import { EnterView, Fill } from '../src/ui/components/Motion';
 import { shapes, spacing, typography, useTheme } from '../src/ui/theme';
 
 const TEXTS: Record<Step, [title: string, reason: string]> = {
@@ -85,9 +86,10 @@ export default function Onboarding() {
           </View>
           <View accessibilityRole="progressbar" accessibilityLabel={t('onboarding_progress')} style={{ flexDirection: 'row', gap: 8 }}>
             {flow.steps.map((s, i) => (
-              <View key={s} style={{ flex: 1, height: 4, borderRadius: 2, backgroundColor: i <= flow.index ? colors.primary : colors.surfaceContainerHighest }} />
+              <View key={s} style={{ flex: 1, height: 4, borderRadius: 2, backgroundColor: colors.surfaceContainerHighest, overflow: 'hidden' }}><Fill on={i <= flow.index} color={colors.primary} /></View>
             ))}
           </View>
+          <EnterView key={step} slide={persian ? -32 : 32}>
           <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
             <View style={{ width: 120, height: 120, borderRadius: 60, backgroundColor: colors.primaryContainer, alignItems: 'center', justifyContent: 'center' }}>
               <Svg width={56} height={56} viewBox="0 0 24 24" fill="none" stroke={colors.onPrimaryContainer} strokeWidth={1.5} strokeLinecap="round">
@@ -97,6 +99,7 @@ export default function Onboarding() {
             <Text style={[typography.headlineMedium, { color: colors.onBackground, marginTop: 32, textAlign: 'center' }]}>{t(title)}</Text>
             <Text style={[typography.bodyLarge, { color: colors.onSurfaceVariant, marginTop: 12, textAlign: 'center' }]}>{t(reason)}</Text>
           </View>
+          </EnterView>
           <Pressable accessibilityRole="button" onPress={() => void allow()} style={[btn, { backgroundColor: colors.primary }]}>
             <Text style={[typography.labelLarge, { color: colors.onPrimary }]}>{t(blocked ? 'onboarding_open_settings' : 'onboarding_allow')}</Text>
           </Pressable>

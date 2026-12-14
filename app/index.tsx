@@ -1,6 +1,7 @@
 /** Home (Android boards 10–17, 50–55): header, sections finished → overdue → today → upcoming → disabled, snackbars. */
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useEffect } from 'react';
+import Animated, { FadeIn, FadeOut, LinearTransition } from 'react-native-reanimated';
 import { Pressable, SectionList, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { readSettings } from '../src/data/settings';
@@ -15,11 +16,12 @@ import { Snackbar } from '../src/ui/home/Snackbar';
 import { snoozedText } from '../src/ui/home/cardText';
 import { useHome } from '../src/ui/home/useHome';
 import { SnoozeSheet } from '../src/ui/snooze/SnoozeSheet';
-import { shapes, spacing, typography, useTheme } from '../src/ui/theme';
+import { motion, shapes, spacing, typography, useReduceMotion, useTheme } from '../src/ui/theme';
 
 export default function Home() {
   const { colors } = useTheme();
   const h = useHome();
+  const reduce = useReduceMotion();
   const { snoozedUntil, snooze } = useLocalSearchParams<{ snoozedUntil?: string; snooze?: string }>();
   const { data } = h;
   useEffect(() => { // «تعویق تا …» after a notification's default snooze; ?snooze=<id> opens the sheet
@@ -95,7 +97,11 @@ export default function Home() {
               {t(section.id === 'finished' ? 'section_finished' : `home_section_${section.id}`)}
             </Text>
           )}
-          renderItem={({ item }) => <HomeCard item={item} data={data!} on={{ ...h, open: (id) => router.push(`/editor/${id}`) }} />}
+          renderItem={({ item }) => (
+            <Animated.View entering={reduce ? undefined : FadeIn.duration(motion.short4)} exiting={reduce ? undefined : FadeOut.duration(motion.short3)} layout={reduce ? undefined : LinearTransition.duration(motion.medium2)}>
+              <HomeCard item={item} data={data!} on={{ ...h, open: (id) => router.push(`/editor/${id}`) }} />
+            </Animated.View>
+          )}
           ListHeaderComponent={data?.pages ? (
             <View style={{ paddingVertical: 8 }}>
               <SummaryPager pages={data.pages} overdue={data.sections.find((s) => s.id === 'overdue')?.items.length ?? 0} onOpen={(ym) => router.push(`/summary/${ym}` as never)} />

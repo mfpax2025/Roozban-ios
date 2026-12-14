@@ -11,4 +11,8 @@ export const useSharedValue = <T,>(value: T) => ({ value });
 export const useAnimatedStyle = (f: () => object) => f();
 export const useReducedMotion = () => false;
 export const withTiming = <T,>(v: T) => v;
+const layoutAnim: object = new Proxy({}, { get: () => () => layoutAnim });
+export const FadeIn = layoutAnim;
+export const FadeOut = layoutAnim;
+export const LinearTransition = layoutAnim;
 export default { View };

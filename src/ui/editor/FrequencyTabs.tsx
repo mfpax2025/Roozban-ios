@@ -3,6 +3,7 @@ import { Pressable, Text, View } from 'react-native';
 import type { WeekDay } from '../../core/jalali/jalali';
 import type { Frequency } from '../../domain/model/reminder';
 import { t } from '../../i18n/t';
+import { Fill } from '../components/Motion';
 import { Icon } from '../icons/Icon';
 import { typography, useTheme } from '../theme';
 
@@ -20,7 +21,8 @@ export function Segmented<T extends string>({ options, value, onChange, label }:
         const on = f === value;
         return (
           <Pressable key={f} onPress={() => onChange(f)} accessibilityRole="radio" accessibilityState={{ selected: on }}
-            style={{ flexGrow: 1, flexShrink: 1, paddingHorizontal: 8, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', columnGap: 6, borderStartWidth: i === 0 ? 0 : 1, borderColor: colors.outline, backgroundColor: on ? colors.secondaryContainer : 'transparent' }}>
+            style={{ flexGrow: 1, flexShrink: 1, paddingHorizontal: 8, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', columnGap: 6, borderStartWidth: i === 0 ? 0 : 1, borderColor: colors.outline, overflow: 'hidden' }}>
+            <Fill on={on} color={colors.secondaryContainer} />
             {on && <Icon name="check" size={16} color={colors.onSecondaryContainer} />}
             <Text numberOfLines={1} style={[typography.labelLarge, { color: on ? colors.onSecondaryContainer : colors.onSurface }]}>{label(f)}</Text>
           </Pressable>

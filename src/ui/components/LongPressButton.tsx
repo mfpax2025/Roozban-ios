@@ -1,9 +1,9 @@
 /** Hold 1 s to confirm (Android v1.0 §10.3, C1, Y5): fill from the start edge; tap → hint; a11y action. */
 import { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing, Pressable, Text, View } from 'react-native';
+import { Animated, Easing, Pressable, Text, View } from 'react-native';
 import { dismissHaptic } from '../../feedback/confirm';
 import { t } from '../../i18n/t';
-import { motion, shapes, spacing, typography, useTheme } from '../theme';
+import { motion, shapes, spacing, typography, useReduceMotion, useTheme } from '../theme';
 
 export const HOLD_MS = 1000;
 
@@ -14,10 +14,9 @@ export function LongPressButton({ label, onConfirm, outlined = false, tapHint = 
   const [progress] = useState(() => new Animated.Value(0));
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const done = useRef(false);
-  const [reduce, setReduce] = useState(false);
+  const reduce = useReduceMotion();
   const [tapped, setTapped] = useState(false);
   useEffect(() => {
-    void AccessibilityInfo.isReduceMotionEnabled().then(setReduce);
     return () => void (timer.current && clearTimeout(timer.current));
   }, []);
 

@@ -87,7 +87,7 @@ Commits: `Phase iOS-NN — <title>`. Every phase ≤ 200 production lines and en
 | — | **Gate IE — Archive and photos** | | | `/clear` | PC checks done; device check deferred |
 | iOS-26 | Settings | IF | Sonnet | `/clear` | done |
 | iOS-27 | Confirmation feedback & finished-loan flows | IF | Sonnet | `/clear` | done |
-| iOS-28 | Motion & Reduce Motion | IF | Sonnet | `/clear` | todo |
+| iOS-28 | Motion & Reduce Motion | IF | Sonnet | `/clear` | done |
 | iOS-29 | iOS 1.0.0 debug: What's new, regression pass | IF | Sonnet | `/clear` | todo |
 | — | **Gate IF — iOS 1.0.0 debug sign-off** | | | — | todo |
 

@@ -16,6 +16,7 @@ import { appDeps } from '../../src/notify/runtime';
 import { when } from '../../src/notify/texts';
 import { useAlarmLoop } from '../../src/ui/alarm/useAlarmLoop';
 import { LoanFinishedDialog } from '../../src/ui/components/LoanFinishedDialog';
+import { Pulse } from '../../src/ui/components/Motion';
 import { LongPressButton } from '../../src/ui/components/LongPressButton';
 import { SnoozeSheet } from '../../src/ui/snooze/SnoozeSheet';
 import { contextFor } from '../../src/ui/snooze/snoozeRows';
@@ -62,7 +63,7 @@ function Rings() {
       {inner}
     </View>
   );
-  return ring(208, colors.surfaceContainer, ring(152, colors.primaryContainer, ring(96, colors.primary, bell)));
+  return ring(208, colors.surfaceContainer, ring(152, colors.primaryContainer, ring(96, colors.primary, <Pulse>{bell}</Pulse>)));
 }
 
 export default function AlarmScreen() {

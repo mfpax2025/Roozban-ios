@@ -3,6 +3,7 @@ import { Text, View } from 'react-native';
 import { group } from '../../core/format/amountText';
 import { getLanguage } from '../../i18n/t';
 import { Icon, type IconName } from '../icons/Icon';
+import { GrowBar } from '../components/Motion';
 import { shapes, typography, useTheme } from '../theme';
 
 export function CategoryBar({ label, value, max, icon }: { label: string; value: number; max: number; icon?: IconName }) {
@@ -15,7 +16,7 @@ export function CategoryBar({ label, value, max, icon }: { label: string; value:
           <Text style={[typography.labelMedium, { color: colors.onSurface }]}>{group(value, getLanguage() === 'fa')}</Text>
         </View>
         <View style={{ height: 4, borderRadius: shapes.pill, backgroundColor: colors.surfaceVariant }}>
-          <View style={{ height: 4, borderRadius: shapes.pill, backgroundColor: colors.primary, width: `${max > 0 ? Math.round((value / max) * 100) : 0}%` }} />
+          <GrowBar fraction={max > 0 ? value / max : 0} height={4} color={colors.primary} />
         </View>
       </View>
       {icon && (

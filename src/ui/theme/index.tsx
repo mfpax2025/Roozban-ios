@@ -29,4 +29,5 @@ export function useTheme(): ThemeValue {
 export { typography, fontFiles } from './typography';
 export { shapes, spacing } from './shapes';
 export { motion, paidDelay } from './motion';
+export { useReduceMotion } from './useReduceMotion';
 export type { Colors } from './colors';

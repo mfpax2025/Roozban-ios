@@ -1,8 +1,8 @@
 /** «پرداخت شد» / «وصول شد» (Android v1.5 §6.2, v1.6 B2): fixed width, ✓, 350 ms commit, one tap = one payment. */
-import { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Pressable, Text } from 'react-native';
+import { useRef, useState } from 'react';
+import { Pressable, Text } from 'react-native';
 import { t } from '../../i18n/t';
-import { paidDelay, shapes, typography, useTheme } from '../theme';
+import { paidDelay, shapes, typography, useReduceMotion, useTheme } from '../theme';
 import { Icon } from '../icons/Icon';
 
 export const PAID_BUTTON_WIDTH = 120;
@@ -12,11 +12,8 @@ interface Props { received?: boolean; onPaid: () => void }
 export function PaidButton({ received = false, onPaid }: Props) {
   const { colors } = useTheme();
   const [pending, setPending] = useState(false);
-  const [reduce, setReduce] = useState(false);
+  const reduce = useReduceMotion();
   const fired = useRef(false);
-  useEffect(() => {
-    void AccessibilityInfo.isReduceMotionEnabled().then(setReduce);
-  }, []);
 
   const press = () => {
     if (fired.current) return; // a second tap never pays again
