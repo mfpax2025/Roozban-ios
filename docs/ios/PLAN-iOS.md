@@ -47,7 +47,7 @@ Commits: `Phase iOS-NN — <title>`. Every phase ≤ 200 production lines and en
 | iOS-03 | Jalali engine | IA | Opus | `/clear` | done |
 | iOS-04 | Digits, Jalali text, amounts | IA | Sonnet | `/clear` | done |
 | — | **Gate IA — Foundation** | | | `/clear` | done |
-| iOS-05 | Domain model & NextOccurrence | IB | Opus | `/clear` | todo |
+| iOS-05 | Domain model & NextOccurrence | IB | Opus | `/clear` | done |
 | iOS-06 | SQLite, repositories & settings | IB | Opus | `/clear` | todo |
 | iOS-07 | Reminder use cases & catch-up | IB | Opus | `/compact` | todo |
 | iOS-08 | Ledger & finished loans | IB | Opus | `/clear` | todo |
