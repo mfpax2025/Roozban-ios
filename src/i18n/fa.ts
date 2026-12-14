@@ -6,7 +6,8 @@ import photos from './strings/fa/photos';
 import settings from './strings/fa/settings';
 import snooze from './strings/fa/snooze';
 import sound from './strings/fa/sound';
+import report from './strings/fa/report';
 import summary from './strings/fa/summary';
 
-const fa: Record<string, string> = { ...core, ...archive, ...finance, ...onboarding, ...photos, ...settings, ...snooze, ...sound, ...summary };
+const fa: Record<string, string> = { ...core, ...archive, ...finance, ...onboarding, ...photos, ...settings, ...snooze, ...sound, ...summary, ...report };
 export default fa;

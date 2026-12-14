@@ -1,7 +1,9 @@
 /** Reminder use cases (Android v1.0 §6.4 as amended by v1.1 L10/L12, v1.3 ALIGNMENT #8/#9). */
 import { DAY_MS, fromLocal } from '../../core/zone';
 import type { Payment } from '../model/finance';
+import type { Attachment } from '../model/attachment';
 import type { Reminder } from '../model/reminder';
+import { detachPhotos } from '../photos/ownership';
 import { nextOccurrence } from '../schedule/nextOccurrence';
 import { catchUp, onceRule } from './catchUp';
 import { materializeDue } from './materializeDue';
@@ -9,8 +11,10 @@ import type { UseCaseDeps } from './ports';
 
 export type SaveResult = { readonly ok: true; readonly id: number } | { readonly ok: false; readonly error: 'ONCE_IN_PAST' };
 
-/** What an undo of DeleteReminder needs (L10). */
-export interface DeletedReminder { readonly reminder: Reminder; readonly unpaid: readonly Payment[] }
+/** What an undo of DeleteReminder needs (L10); `photos` are its detached photo rows (AT07–AT08). */
+export interface DeletedReminder {
+  readonly reminder: Reminder; readonly unpaid: readonly Payment[]; readonly photos: readonly Attachment[];
+}
 
 const nextFrom = (d: UseCaseDeps, r: Reminder) => nextOccurrence(r.recurrence, r.time, d.clock.now(), d.clock.zone);
 
@@ -67,13 +71,14 @@ export async function setEnabled(d: UseCaseDeps, id: number, enabled: boolean): 
 export async function deleteReminder(d: UseCaseDeps, id: number): Promise<DeletedReminder | null> {
   const reminder = await d.repos.reminders.get(id);
   if (!reminder) return null;
-  const unpaid = await d.repos.transaction(async () => {
+  const { unpaid, photos } = await d.repos.transaction(async () => {
     const rows = await deleteUnpaid(d, id);
+    const detached = await detachPhotos(d.repos.attachments, { type: 'REMINDER', id });
     await d.repos.reminders.delete(id);
-    return rows;
+    return { unpaid: rows, photos: detached };
   });
   await d.notify.sync();
-  return { reminder, unpaid };
+  return { reminder, unpaid, photos };
 }
 
 /** Undo of delete: same id, UNPAID rows back; an enabled reminder is recomputed as in Enable. */

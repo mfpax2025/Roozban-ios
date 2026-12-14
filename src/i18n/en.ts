@@ -6,7 +6,8 @@ import photos from './strings/en/photos';
 import settings from './strings/en/settings';
 import snooze from './strings/en/snooze';
 import sound from './strings/en/sound';
+import report from './strings/en/report';
 import summary from './strings/en/summary';
 
-const en: Record<string, string> = { ...core, ...archive, ...finance, ...onboarding, ...photos, ...settings, ...snooze, ...sound, ...summary };
+const en: Record<string, string> = { ...core, ...archive, ...finance, ...onboarding, ...photos, ...settings, ...snooze, ...sound, ...summary, ...report };
 export default en;

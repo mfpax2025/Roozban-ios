@@ -9,7 +9,7 @@ export interface Attachment {
   readonly ownerType: AttachmentOwnerType;
   readonly ownerId: number;
   readonly storage: PhotoStorage;
-  readonly location: string; // INTERNAL: file name in the app's attachments folder; GALLERY: asset id.
+  readonly location: string; // File name in the app's attachments folder (GALLERY: a copy is also in Photos).
   readonly width: number; readonly height: number; readonly sizeBytes: number;
   readonly position: number; // 0..MAX_PHOTOS-1, order shown.
   readonly createdAt: number;

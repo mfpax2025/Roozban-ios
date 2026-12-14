@@ -4,6 +4,7 @@ import { completionState } from '../finance/installmentCompletion';
 import { isReminderPayable } from '../finance/payability';
 import type { Payment } from '../model/finance';
 import type { Reminder } from '../model/reminder';
+import { movePhotos } from '../photos/ownership';
 import { nextOccurrence } from '../schedule/nextOccurrence';
 import { onceRule } from './catchUp';
 import { materializeDue } from './materializeDue';
@@ -17,6 +18,13 @@ export interface PayResult {
 }
 
 export type LedgerResult = 'OK' | 'REMINDER_GONE' | 'NOT_FOUND';
+
+/** AT04/AT05: a Once reminder's photos follow its payment (pay) and come back (undo). */
+async function photosOf(d: UseCaseDeps, r: Reminder, paymentId: number, toPayment: boolean): Promise<void> {
+  if (r.recurrence.kind !== 'ONCE') return;
+  const [rem, pay] = [{ type: 'REMINDER', id: r.id }, { type: 'PAYMENT', id: paymentId }] as const;
+  await (toPayment ? movePhotos(d.repos.attachments, rem, pay) : movePhotos(d.repos.attachments, pay, rem));
+}
 
 const stateOf = async (d: UseCaseDeps, r: Reminder | null) =>
   r ? completionState(r, await d.repos.payments.forReminder(r.id)) : null;
@@ -36,6 +44,7 @@ function pay(
     const before = await stateOf(d, r);
     const paymentId = await work(r);
     if (paymentId === null) return null;
+    if (r) await photosOf(d, r, paymentId, true);
     const finishedLoan = before === 'IN_PROGRESS' && (await stateOf(d, r)) === 'AWAITING_CONFIRMATION';
     return { paymentId, path, finishedLoan };
   });
@@ -82,6 +91,7 @@ export async function undoPaid(d: UseCaseDeps, paid: PayResult): Promise<LedgerR
   const r = await d.repos.reminders.get(p.reminderId);
   if (!r) return 'REMINDER_GONE';
   await write(d, async () => {
+    await photosOf(d, r, p.id, false);
     if (paid.path === 'ROW') return d.repos.payments.save({ ...p, status: 'UNPAID', paidAt: null });
     await d.repos.payments.delete(p.id);
     return d.repos.reminders.save({ ...r, nextTriggerAt: p.dueAt, enabled: true, updatedAt: d.clock.now() });
