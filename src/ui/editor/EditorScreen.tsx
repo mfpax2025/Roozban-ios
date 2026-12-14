@@ -1,4 +1,4 @@
-/** Reminder editor (boards 20–33, 220–227): base fields, frequency, per-frequency fields, sound, live next ring, save, delete. */
+/** Reminder editor (boards 20–33, 60–69, 160–167, 220–227): base and financial fields, frequency, sound, next ring + day-before line, save, delete. */
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Alert, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
@@ -13,10 +13,11 @@ import { JalaliDatePicker } from '../pickers/JalaliDatePicker';
 import { TimePicker24 } from '../pickers/TimePicker24';
 import { shapes, spacing, typography, useTheme } from '../theme';
 import { DayOfMonthSheet } from './DayOfMonthSheet';
-import { dayOfMonthLabel, errorText, nextRingValue } from './editorText';
+import { dayOfMonthLabel, errorText, nextRingValue, noticeText } from './editorText';
 import { BoxField } from './Field';
 import { FrequencyTabs, WeekdayChips } from './FrequencyTabs';
-import { NextRingLine, SoundRow } from './InfoRows';
+import { FinanceSection } from './FinanceSection';
+import { NextRingLine, NoticeRow, SoundRow, SwitchRow } from './InfoRows';
 import { useEditor } from './useEditor';
 
 /** `id` null = new reminder. */
@@ -41,6 +42,10 @@ export function EditorScreen({ id }: { id: number | null }) {
     { text: t('time_picker_cancel'), style: 'cancel' },
     { text: t('editor_delete_dialog_confirm'), style: 'destructive', onPress: () => void e.remove().then(() => router.back()) },
   ]);
+  const toggleFin = (on: boolean) => (on || !e.offNeedsConfirm ? e.setFin({ on }) : Alert.alert(t('fin_off_title'), t('fin_off_text'), [
+    { text: t('time_picker_cancel'), style: 'cancel' },
+    { text: t('time_picker_confirm'), style: 'destructive', onPress: () => e.setFin({ on: false }) },
+  ]));
   const dateField = (label: string) => (
     <BoxField label={label} icon="calendar" onPress={() => setPicker('date')} a11y={t('editor_open_calendar_cd')} error={err('ONCE_IN_PAST')}>
       {value(longDate(jalaliOf(draft.date), dateNames(), fa))}
@@ -55,18 +60,19 @@ export function EditorScreen({ id }: { id: number | null }) {
         {!e.isNew && icon('trash', t('editor_delete_cd'), confirmDelete)}
       </View>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 20, padding: spacing.screenPadding }}>
-        {/* iOS-20: the «یادآور مالی» switch and the financial section go here */}
         <BoxField label={t('editor_field_title_label')} error={err('TITLE_REQUIRED', 'TITLE_TOO_LONG')}>
           <TextInput value={draft.title} onChangeText={(title) => e.set({ title })} placeholder={t('editor_field_title_placeholder')} placeholderTextColor={colors.onSurfaceVariant} style={input({})} />
         </BoxField>
         <BoxField label={draft.description ? t('editor_field_description_label') : undefined} minHeight={88} error={err('DESCRIPTION_TOO_LONG')}>
           <TextInput multiline value={draft.description} onChangeText={(description) => e.set({ description })} placeholder={t('editor_field_description_placeholder')} placeholderTextColor={colors.onSurfaceVariant} style={input({ minHeight: 72, textAlignVertical: 'top' })} />
         </BoxField>
+        <SwitchRow icon="wallet" title={t('fin_switch_label')} sub={t('fin_switch_sub')} on={draft.fin.on} onChange={toggleFin} />
+        {draft.fin.on && <FinanceSection fin={draft.fin} setFin={e.setFin} err={err} next={e.nextInstallment} />}
         <View style={{ gap: 8 }}>
           <Text style={[typography.labelLarge, { color: colors.onSurface }]}>{t('editor_frequency_legend')}</Text>
           <FrequencyTabs value={draft.frequency} onChange={(frequency) => e.set({ frequency })} />
         </View>
-        {draft.frequency === 'ONCE' && dateField(t('editor_field_date_label'))}
+        {draft.frequency === 'ONCE' && dateField(t(draft.fin.on ? 'fin_due_date_label' : 'editor_field_date_label'))}
         {draft.frequency === 'WEEKLY' && <WeekdayChips days={draft.days} onToggle={toggleDay} />}
         {err('WEEKLY_NO_DAY') !== undefined && <Text accessibilityLiveRegion="polite" style={[typography.labelMedium, { color: colors.error }]}>{err('WEEKLY_NO_DAY')}</Text>}
         {draft.frequency === 'MONTHLY' && (
@@ -79,7 +85,9 @@ export function EditorScreen({ id }: { id: number | null }) {
         </BoxField>
         {draft.frequency === 'DAILY' && dateField(t('editor_field_start_date_label'))}
         <SoundRow on={draft.sound} onChange={(sound) => e.set({ sound })} />
-        <NextRingLine value={nextRingValue(e.nextRingAt, e.zone)} />
+        <NextRingLine value={nextRingValue(e.nextRingAt, e.zone)}>
+          {draft.fin.on && <NoticeRow text={noticeText(e.notice, e.zone)} on={draft.fin.preNotice} enabled={'at' in e.notice} onChange={(preNotice) => e.setFin({ preNotice })} />}
+        </NextRingLine>
       </ScrollView>
       <Pressable onPress={() => void e.save().then((ok) => ok && router.back())} accessibilityRole="button"
         style={{ margin: spacing.screenPadding, height: spacing.primaryButtonHeight, borderRadius: shapes.pill, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primary }}>

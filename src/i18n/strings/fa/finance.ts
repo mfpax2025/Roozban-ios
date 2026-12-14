@@ -7,6 +7,7 @@ export default {
   "fin_check_direction_issued": "صادره",
   "fin_check_direction_received": "دریافتی",
   "fin_amount_unit": "تومان",
+  "fin_due_date_label": "تاریخ سررسید",
   "fin_amount_label": "مبلغ",
   "fin_switch_label": "یادآور مالی",
   "fin_switch_sub": "دسته، مبلغ و ثبت «پرداخت شد»",

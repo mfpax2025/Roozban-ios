@@ -7,6 +7,7 @@ export default {
   "fin_check_direction_issued": "Issued",
   "fin_check_direction_received": "Received",
   "fin_amount_unit": "Toman",
+  "fin_due_date_label": "Due date",
   "fin_amount_label": "Amount",
   "fin_switch_label": "Financial reminder",
   "fin_switch_sub": "Category, amount and marking “Paid”",

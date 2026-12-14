@@ -4,9 +4,11 @@ import { Pressable, Text, View } from 'react-native';
 import { Icon, type IconName } from '../icons/Icon';
 import { shapes, spacing, typography, useTheme } from '../theme';
 
-interface Props { label?: string; error?: string; icon?: IconName; onPress?: () => void; a11y?: string; note?: string; children: ReactNode; minHeight?: number }
+interface Props { label?: string; error?: string; icon?: IconName; onPress?: () => void; a11y?: string; note?: string; children: ReactNode; minHeight?: number;
+  /** Sayad ID «۱۶/۱۶» at the end of the helper line; `strongNote`: the «قسط بعدی» helper (board 166). */
+  counter?: string; strongNote?: boolean }
 
-export function BoxField({ label, error, icon, onPress, a11y, note, children, minHeight = spacing.primaryButtonHeight }: Props) {
+export function BoxField({ label, error, icon, onPress, a11y, note, children, minHeight = spacing.primaryButtonHeight, counter, strongNote }: Props) {
   const { colors } = useTheme();
   const body = (
     <View style={{ minHeight, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, borderRadius: shapes.extraSmall, borderWidth: error ? 2 : 1, borderColor: error ? colors.error : colors.outline }}>
@@ -20,8 +22,12 @@ export function BoxField({ label, error, icon, onPress, a11y, note, children, mi
   return (
     <View>
       {onPress ? <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={a11y ?? label}>{body}</Pressable> : body}
-      {error ? <Text accessibilityLiveRegion="polite" style={[typography.labelMedium, { color: colors.error, marginTop: 4, paddingHorizontal: 16 }]}>{error}</Text>
-        : note ? <Text style={[typography.labelMedium, { color: colors.onSurfaceVariant, marginTop: 4, paddingHorizontal: 16 }]}>{note}</Text> : null}
+      {(error || note || counter) && (
+        <View style={{ flexDirection: 'row', marginTop: 4, paddingHorizontal: 16 }}>
+          <Text accessibilityLiveRegion={error ? 'polite' : 'none'} style={[strongNote && !error ? typography.labelLarge : typography.labelMedium, { flex: 1, color: error ? colors.error : strongNote ? colors.primary : colors.onSurfaceVariant }]}>{error ?? note}</Text>
+          {counter && <Text style={[typography.labelMedium, { color: error ? colors.error : colors.onSurfaceVariant }]}>{counter}</Text>}
+        </View>
+      )}
     </View>
   );
 }

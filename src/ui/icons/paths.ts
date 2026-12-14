@@ -20,5 +20,6 @@ export const iconPaths = {
   bell: ['M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9', 'M10.3 21a1.94 1.94 0 0 0 3.4 0'],
   alertCircle: ['M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', 'M12 8v4M12 16h.01'],
   chevronDown: ['m6 9 6 6 6-6'],
+  wallet: ['M19 7V5.5A1.5 1.5 0 0 0 17.5 4H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6', 'M16.5 14h.01'],
 } as const;
 export type IconName = keyof typeof iconPaths;
