@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Alert, SectionList, Text } from 'react-native';
 import { group } from '../../core/format/amountText';
+import { MAX_PHOTOS } from '../../domain/model/attachment';
 import { getLanguage, t } from '../../i18n/t';
 import { spacing, typography, useTheme } from '../theme';
 import { PaymentRow } from './PaymentRow';
@@ -37,7 +38,7 @@ export function PaymentsTab({ a }: { a: Archive }) {
         )}
       />
       {menu && target && (
-        <RowMenu pageY={menu.pageY} canUnmark={!a.reminderGone(target)} onClose={() => setMenu(null)}
+        <RowMenu pageY={menu.pageY} full={(a.photoCounts.get(menu.id) ?? 0) >= MAX_PHOTOS} onReceipt={() => { setMenu(null); a.openReceipt(menu.id); }} canUnmark={!a.reminderGone(target)} onClose={() => setMenu(null)}
           onDetails={() => { setMenu(null); open(menu.id); }} onUnmark={() => { setMenu(null); confirmUnmark(menu.id); }} />
       )}
     </>

@@ -6,9 +6,9 @@ import { getLanguage, t } from '../../i18n/t';
 import { Icon, type IconName } from '../icons/Icon';
 import { shapes, typography, useTheme } from '../theme';
 
-interface Props { count: number; storage: PhotoStorage; onRequest: (kind: 'camera' | 'library') => void; onChangeStorage: () => void; onClose: () => void }
+interface Props { /** Context line under the title, e.g. «رسید برای: …». */ header?: string; count: number; storage: PhotoStorage; onRequest: (kind: 'camera' | 'library') => void; onChangeStorage: () => void; onClose: () => void }
 
-export function AddPhotoSheet({ count, storage, onRequest, onChangeStorage, onClose }: Props) {
+export function AddPhotoSheet({ header, count, storage, onRequest, onChangeStorage, onClose }: Props) {
   const { colors } = useTheme();
   const fa = getLanguage() === 'fa';
   const tile = (kind: 'camera' | 'library', icon: IconName, label: string) => (
@@ -28,6 +28,7 @@ export function AddPhotoSheet({ count, storage, onRequest, onChangeStorage, onCl
           <Text accessibilityRole="header" style={[typography.titleLarge, { color: colors.onSurface }]}>{t('add_photo_title')}</Text>
           <Text style={[typography.labelMedium, { color: colors.onSurfaceVariant }]}>{t('add_photo_free', localize(String(MAX_PHOTOS - count), fa), localize(String(MAX_PHOTOS), fa))}</Text>
         </View>
+        {header && <Text style={[typography.labelLarge, { color: colors.onSurface }]}>{header}</Text>}
         <View style={{ flexDirection: 'row', gap: 12 }}>
           {tile('camera', 'camera', t('add_photo_camera'))}
           {tile('library', 'image', t('add_photo_gallery'))}

@@ -80,7 +80,7 @@ Commits: `Phase iOS-NN — <title>`. Every phase ≤ 200 production lines and en
 | iOS-23a | Archive: state, range & category filters, tabs | IE | Sonnet | `/compact` | done |
 | iOS-23b | Archive: report tab & empty states | IE | Sonnet | `/compact` | done |
 | iOS-23c | Archive: payments tab, rows, menu & unmark | IE | Sonnet | `/compact` | done |
-| iOS-23d | Archive: receipts & share | IE | Sonnet | `/compact` | todo |
+| iOS-23d | Archive: receipts & share | IE | Sonnet | `/compact` | done |
 | iOS-24 | Payment detail | IE | Sonnet | `/clear` | todo |
 | iOS-25 | Monthly summary screen | IE | Sonnet | `/clear` | todo |
 | — | **Gate IE — Archive and photos** | | | `/clear` | todo |
