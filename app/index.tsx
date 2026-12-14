@@ -52,6 +52,7 @@ export default function Home() {
       {__DEV__ && link(t('debug_test_reminder'), () => void addDebugReminder(), true)}
     </View>
   );
+  const newReminder = () => router.push('/editor/new');
   const today = data ? when(data.now, data.zone)[0] : '';
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
@@ -68,6 +69,10 @@ export default function Home() {
           </View>
           <Text style={[typography.titleMedium, { color: colors.onBackground, textAlign: 'center' }]}>{t('home_empty_title')}</Text>
           <Text style={[typography.bodyMedium, { color: colors.onSurfaceVariant, textAlign: 'center' }]}>{t('home_empty_body')}</Text>
+          <Pressable onPress={newReminder} accessibilityRole="button" style={{ flexDirection: 'row', alignItems: 'center', columnGap: 8, height: spacing.primaryButtonHeight, paddingHorizontal: 24, borderRadius: shapes.pill, backgroundColor: colors.primary }}>
+            <Icon name="plus" color={colors.onPrimary} size={20} />
+            <Text style={[typography.labelLarge, { color: colors.onPrimary }]}>{t('home_empty_cta')}</Text>
+          </Pressable>
           {footer}
         </View>
       ) : (
@@ -81,7 +86,7 @@ export default function Home() {
               {t(section.id === 'finished' ? 'section_finished' : `home_section_${section.id}`)}
             </Text>
           )}
-          renderItem={({ item }) => <HomeCard item={item} data={data!} on={h} />}
+          renderItem={({ item }) => <HomeCard item={item} data={data!} on={{ ...h, open: (id) => router.push(`/editor/${id}`) }} />}
           ListHeaderComponent={data?.pages ? (
             <View style={{ paddingVertical: 8 }}>
               <SummaryPager pages={data.pages} overdue={data.sections.find((s) => s.id === 'overdue')?.items.length ?? 0} onOpen={(ym) => router.push(`/summary/${ym}` as never)} />
@@ -89,6 +94,12 @@ export default function Home() {
           ) : undefined}
           ListFooterComponent={data ? footer : undefined}
         />
+      )}
+      {data && !data.empty && (
+        <Pressable onPress={newReminder} accessibilityRole="button" style={{ position: 'absolute', end: spacing.screenPadding, bottom: h.snack ? spacing.screenPadding * 2 + spacing.minTouchTarget : spacing.screenPadding, flexDirection: 'row', alignItems: 'center', columnGap: 12, height: spacing.fabHeight, paddingHorizontal: 20, borderRadius: shapes.large, backgroundColor: colors.primaryContainer }}>
+          <Text style={[typography.labelLarge, { color: colors.onPrimaryContainer }]}>{t('home_fab')}</Text>
+          <Icon name="plus" color={colors.onPrimaryContainer} size={24} />
+        </Pressable>
       )}
       <Snackbar snack={h.snack} onDismiss={h.dismissSnack} />
       {h.sheet && data && (

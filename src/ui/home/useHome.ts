@@ -9,10 +9,11 @@ import type { Attachment } from '../../domain/model/attachment';
 import type { Reminder } from '../../domain/model/reminder';
 import { completeInstallments, markPaid, payDueToday, undoCompleteInstallments, undoPaid, type PayResult } from '../../domain/usecase/ledger';
 import type { UseCaseDeps } from '../../domain/usecase/ports';
-import { setEnabled, snooze } from '../../domain/usecase/reminders';
+import { restoreReminder, setEnabled, snooze } from '../../domain/usecase/reminders';
 import type { SnoozeContext } from '../../domain/schedule/snoozeOptions';
 import { t } from '../../i18n/t';
 import { activate, appDeps } from '../../notify/runtime';
+import { takeDeleted } from '../editor/pendingDelete';
 import { contextFor } from '../snooze/snoozeRows';
 import { snoozedText } from './cardText';
 
@@ -28,13 +29,19 @@ export function useHome() {
   const [data, setData] = useState<HomeData | null>(null);
   const [snack, setSnack] = useState<Snack | null>(null);
   const [sheet, setSheet] = useState<{ r: Reminder; ctx: SnoozeContext } | null>(null);
-  const refresh = useCallback(async () => {
+  const load = useCallback(async () => {
     await activate(); // catch-up first, then read (rule 13)
     const d = await appDeps();
     const [reminders, payments, attachments] = await Promise.all([d.repos.reminders.all(), d.repos.payments.all(), d.repos.attachments.all()]);
     const [now, zone] = [d.clock.now(), d.clock.zone];
     setData({ d, now, zone, payments, attachments, empty: reminders.length === 0, pages: reminders.some((r) => r.finance) ? summaryPages(reminders, payments, now, zone) : null, sections: buildSections(reminders, payments, now, zone) });
   }, []);
+  const undoable = useCallback((message: string, undo: () => Promise<unknown>): Snack => ({ message, action: { label: t('home_undo_action'), run: () => undo().then(load) } }), [load]);
+  const refresh = useCallback(async () => {
+    await load();
+    const gone = takeDeleted(); // the editor just deleted a reminder: «یادآور حذف شد» with undo (L10)
+    if (gone) setSnack(undoable(t('home_undo_message'), () => restoreReminder(gone.d, gone.deleted)));
+  }, [load, undoable]);
   useFocusEffect(useCallback(() => void refresh().catch((e: unknown) => console.warn('home refresh failed', e)), [refresh]));
   useEffect(() => {
     const sub = AppState.addEventListener('change', (s) => s === 'active' && void refresh());
@@ -46,7 +53,6 @@ export function useHome() {
     setSnack(next?.(result) ?? null);
     await refresh();
   };
-  const undoable = (message: string, undo: () => Promise<unknown>): Snack => ({ message, action: { label: t('home_undo_action'), run: () => undo().then(refresh) } });
   const paid = (d: UseCaseDeps) => (r: PayResult | null) => r && undoable(t('home_payment_undo_message'), () => undoPaid(d, r));
   const openSnooze = async (id: number) => {
     const d = await appDeps();

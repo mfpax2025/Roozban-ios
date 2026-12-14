@@ -6,7 +6,8 @@ import { ThemeProvider } from '../../src/ui/theme';
 import Home from '../../app/index';
 import { NOW_F, seedFixtureF } from '../fixtures/fixtureF';
 import { reminder } from '../helpers/builders';
-import { saveReminder } from '../../src/domain/usecase/reminders';
+import { stashDeleted } from '../../src/ui/editor/pendingDelete';
+import { deleteReminder, saveReminder } from '../../src/domain/usecase/reminders';
 import { at, useCaseDeps as makeDeps } from '../helpers/useCaseDeps';
 
 jest.mock('expo-router', () => {
@@ -45,7 +46,7 @@ describe('Home screen (boards 10, 50–55)', () => {
     fireEvent.press(screen.getAllByText('پرداخت شد')[2]!); // P6 (LV2)
     expect(await screen.findByText('پرداخت ثبت شد')).toBeTruthy();
     await waitFor(() => expect(screen.queryByText('۲ روز تأخیر')).toBeNull());
-    fireEvent.press(screen.getByText('بازگردانی'));
+    await fireEvent.press(screen.getByText('بازگردانی'));
     expect(await screen.findByText('۲ روز تأخیر')).toBeTruthy();
   });
 
@@ -74,6 +75,32 @@ describe('Home screen (boards 10, 50–55)', () => {
     (appDeps as jest.Mock).mockResolvedValue(d);
     await show();
     expect(await screen.findByText('هنوز یادآوری نساخته‌اید')).toBeTruthy();
+  });
+
+  it('empty button and FAB open the new-reminder editor; a card tap opens its editor', async () => {
+    const { d } = await makeDeps(NOW_F);
+    (appDeps as jest.Mock).mockResolvedValue(d);
+    const first = await show();
+    await fireEvent.press(await screen.findByText('ساخت اولین یادآور'));
+    expect(router.push).toHaveBeenLastCalledWith('/editor/new');
+    first.unmount();
+    const saved = await saveReminder(d, reminder({ id: 0, recurrence: { kind: 'DAILY', startDate: 0 } }));
+    await show();
+    await fireEvent.press(await screen.findByText('اجاره'));
+    expect(router.push).toHaveBeenLastCalledWith(`/editor/${saved.ok ? saved.id : 0}`);
+    await fireEvent.press(screen.getByText('یادآور جدید'));
+    expect(router.push).toHaveBeenLastCalledWith('/editor/new');
+  });
+
+  it('a reminder deleted in the editor shows «یادآور حذف شد»; بازگردانی restores it (L10)', async () => {
+    const { d } = await makeDeps(NOW_F);
+    const saved = await saveReminder(d, reminder({ id: 0, recurrence: { kind: 'DAILY', startDate: 0 } }));
+    (appDeps as jest.Mock).mockResolvedValue(d);
+    stashDeleted(d, (await deleteReminder(d, saved.ok ? saved.id : 0))!);
+    await show();
+    expect(await screen.findByText('یادآور حذف شد')).toBeTruthy();
+    await fireEvent.press(screen.getByText('بازگردانی'));
+    expect(await screen.findByText('اجاره')).toBeTruthy();
   });
 
   it('?snoozedUntil shows the «تعویق تا» snackbar (BACKLOG iOS-12)', async () => {

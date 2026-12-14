@@ -15,8 +15,8 @@ const ICON = { INSTALLMENT: 'bank', CHECK: 'card', RENT: 'home', GENERAL: 'recei
 export interface HomeActions {
   toggle: (reminderId: number, on: boolean) => void; markPaid: (paymentId: number) => void;
   payReminder: (reminderId: number) => void; finish: (reminderId: number) => void;
+  open: (reminderId: number) => void;
 }
-const noop = () => {}; // the editor arrives in a later phase
 
 export function HomeCard({ item, data, on }: { item: HomeItem; data: HomeData; on: HomeActions }) {
   const { now, zone } = data;
@@ -33,7 +33,7 @@ export function HomeCard({ item, data, on }: { item: HomeItem; data: HomeData; o
         id={p.reminderId} icon={ICON[p.category]} title={p.title} subtitle={subtitle(p, p.installmentNumber ?? 0, p.frequency ?? 'ONCE')}
         amountText={amount(p.amount)} whenText={whenText(p.dueAt, now, zone)} overdueDays={item.overdueDays} dueToday={item.overdueDays === 0}
         payable={isRowPayable(p, now, zone)} received={p.checkDirection === 'RECEIVED'} enabled={item.reminder?.enabled ?? true}
-        attachmentCount={count('PAYMENT', p.id)} onOpen={noop} onToggle={on.toggle} onPaid={() => on.markPaid(item.id)}
+        attachmentCount={count('PAYMENT', p.id)} onOpen={on.open} onToggle={on.toggle} onPaid={() => on.markPaid(item.id)}
       />
     );
   }
@@ -47,7 +47,7 @@ export function HomeCard({ item, data, on }: { item: HomeItem; data: HomeData; o
         id={r.id} icon={ICON[f.category]} title={r.title} subtitle={subtitle(f, number, r.recurrence.kind)} amountText={amount(f.amount)}
         whenText={when} overdueDays={0} dueToday={item.at !== null && toLocal(item.at, zone).epochDay === toLocal(now, zone).epochDay}
         payable={isReminderPayable(r, now, zone)} received={f.checkDirection === 'RECEIVED'} enabled={r.enabled}
-        attachmentCount={count('REMINDER', r.id)} onOpen={noop} onToggle={on.toggle} onPaid={on.payReminder}
+        attachmentCount={count('REMINDER', r.id)} onOpen={on.open} onToggle={on.toggle} onPaid={on.payReminder}
       />
     );
   }
@@ -57,7 +57,7 @@ export function HomeCard({ item, data, on }: { item: HomeItem; data: HomeData; o
       id={r.id} title={r.title} whenText={when} frequencyLabel={t(`frequency_${r.recurrence.kind.toLowerCase()}`)}
       description={r.description || weekdaysText(r)} enabled={r.enabled} silent={!r.soundEnabled} lastDay={false}
       monthlyNote={r.recurrence.kind === 'MONTHLY' && r.recurrence.dayOfMonth === 31 ? t('editor_monthly_short_note') : undefined}
-      snoozedFrom={original} attachmentCount={count('REMINDER', r.id)} onOpen={noop} onToggle={on.toggle}
+      snoozedFrom={original} attachmentCount={count('REMINDER', r.id)} onOpen={on.open} onToggle={on.toggle}
     />
   );
 }
