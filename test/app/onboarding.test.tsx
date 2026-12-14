@@ -30,6 +30,7 @@ describe('onboarding screen', () => {
     fireEvent.press(screen.getByText('بعداً'));
     await waitFor(() => expect(router.replace).toHaveBeenCalledWith('/'));
     expect(writeSetting).toHaveBeenCalledWith('onboardingDone', true);
+    expect(writeSetting).toHaveBeenCalledWith('lastSeenVersion', expect.any(String)); // fresh install: What's new not shown
   });
 
   it('permanently denied notifications offer «باز کردن تنظیمات»', async () => {

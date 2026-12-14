@@ -1,4 +1,5 @@
 /** Onboarding (first run) and permission re-check — boards 248–251, TECHNICAL-iOS §10. */
+import Constants from 'expo-constants';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Modal, Pressable, Text, View } from 'react-native';
@@ -27,7 +28,10 @@ export default function Onboarding() {
 
   const leave = useCallback(() => (mode === 'first' ? router.replace('/') : router.back()), [mode]);
   const go = useCallback((f: Flow, m: Move) => {
-    if (marksDone(mode, m)) writeSetting('onboardingDone', true);
+    if (marksDone(mode, m)) {
+      if (!readSettings().onboardingDone) writeSetting('lastSeenVersion', Constants.expoConfig?.version ?? '1.0.0'); // fresh install: no «تازه‌ها»
+      writeSetting('onboardingDone', true);
+    }
     if (m.kind === 'step') setFlow({ ...f, index: m.index });
     else leave();
   }, [mode, leave]);

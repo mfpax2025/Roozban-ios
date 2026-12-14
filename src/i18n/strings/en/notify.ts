@@ -2,6 +2,5 @@
 export default {
   "notify_keepalive": "Open ⁨روزبان⁩ to keep your reminders active",
   "notify_snoozed": "Snoozed · %s",
-  "notify_snooze_default": "Snooze %s",
-  "debug_test_reminder": "Test reminder within 2 minutes"
+  "notify_snooze_default": "Snooze %s"
 };

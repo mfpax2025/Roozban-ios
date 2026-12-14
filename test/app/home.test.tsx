@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { router, useLocalSearchParams } from 'expo-router';
+import { readSettings, writeSetting } from '../../src/data/settings';
 import { setLanguage } from '../../src/i18n/t';
 import { appDeps } from '../../src/notify/runtime';
 import { ThemeProvider } from '../../src/ui/theme';
@@ -21,8 +22,8 @@ jest.mock('react-native-svg', () => ({ __esModule: true, default: () => null, Pa
 jest.mock('react-native-safe-area-context', () => ({ SafeAreaView: jest.requireActual('react-native').View }));
 jest.mock('../../src/notify/runtime', () => ({ appDeps: jest.fn(), activate: jest.fn(async () => {}) }));
 jest.mock('../../src/photos/store', () => ({ photoFiles: { exists: async (name: string) => name === 'keep.jpg' } }));
-jest.mock('../../src/notify/debug', () => ({ addDebugReminder: jest.fn() }));
-jest.mock('../../src/data/settings', () => ({ readSettings: () => ({ onboardingDone: true }) }));
+jest.mock('../../src/data/settings', () => ({ readSettings: jest.fn(() => ({ onboardingDone: true, lastSeenVersion: '1.0.0' })), writeSetting: jest.fn() }));
+jest.mock('expo-constants', () => ({ expoConfig: { version: '1.0.0' } }));
 
 const show = async (params = {}) => {
   (useLocalSearchParams as jest.Mock).mockReturnValue(params);
@@ -134,5 +135,26 @@ describe('Home screen (boards 10, 50–55)', () => {
     await show();
     expect(await screen.findByText('Overdue')).toBeTruthy();
     expect(screen.getByText('Upcoming')).toBeTruthy();
+  });
+});
+
+describe("What's new (iOS-29)", () => {
+  it('shows once for a new version, in Persian, and «متوجه شدم» marks it seen', async () => {
+    const { d } = await makeDeps(NOW_F);
+    (appDeps as jest.Mock).mockResolvedValue(d);
+    (readSettings as jest.Mock).mockReturnValue({ onboardingDone: true, lastSeenVersion: '' });
+    await show();
+    expect(await screen.findByText('تازه‌های نسخه ۱٫۰٫۰')).toBeTruthy();
+    expect(screen.getByText('•  کاملاً آفلاین')).toBeTruthy();
+    fireEvent.press(screen.getByText('متوجه شدم'));
+    expect(writeSetting).toHaveBeenCalledWith('lastSeenVersion', '1.0.0');
+    await waitFor(() => expect(screen.queryByText('متوجه شدم')).toBeNull());
+  });
+  it('is not shown when the version was already seen', async () => {
+    const { d } = await makeDeps(NOW_F);
+    (appDeps as jest.Mock).mockResolvedValue(d);
+    (readSettings as jest.Mock).mockReturnValue({ onboardingDone: true, lastSeenVersion: '1.0.0' });
+    await show();
+    expect(screen.queryByText('متوجه شدم')).toBeNull();
   });
 });

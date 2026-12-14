@@ -1,17 +1,18 @@
 /** Home (Android boards 10–17, 50–55): header, sections finished → overdue → today → upcoming → disabled, snackbars. */
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
-import { useEffect } from 'react';
+import Constants from 'expo-constants';
+import { useEffect, useState } from 'react';
 import Animated, { FadeIn, FadeOut, LinearTransition } from 'react-native-reanimated';
 import { Pressable, SectionList, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { readSettings } from '../src/data/settings';
+import { readSettings, writeSetting } from '../src/data/settings';
 import { t } from '../src/i18n/t';
-import { addDebugReminder } from '../src/notify/debug';
 import { when } from '../src/notify/texts';
 import { Icon } from '../src/ui/icons/Icon';
 import { HomeCard } from '../src/ui/home/HomeCard';
 import { SummaryPager } from '../src/ui/home/SummaryPager';
 import { LoanFinishedDialog } from '../src/ui/components/LoanFinishedDialog';
+import { WhatsNewDialog } from '../src/ui/components/WhatsNewDialog';
 import { Snackbar } from '../src/ui/home/Snackbar';
 import { snoozedText } from '../src/ui/home/cardText';
 import { useHome } from '../src/ui/home/useHome';
@@ -24,6 +25,7 @@ export default function Home() {
   const reduce = useReduceMotion();
   const { snoozedUntil, snooze } = useLocalSearchParams<{ snoozedUntil?: string; snooze?: string }>();
   const { data } = h;
+  const [newSeen, setNewSeen] = useState(false);
   useEffect(() => { // «تعویق تا …» after a notification's default snooze; ?snooze=<id> opens the sheet
     if (data && snoozedUntil) {
       h.say(snoozedText(Number(snoozedUntil), data.now, data.zone));
@@ -35,24 +37,16 @@ export default function Home() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [!!data, snoozedUntil, snooze]);
-  if (!readSettings().onboardingDone) return <Redirect href="/onboarding" />;
+  const settings = readSettings();
+  if (!settings.onboardingDone) return <Redirect href="/onboarding" />;
+  const version = Constants.expoConfig?.version ?? '1.0.0';
+  const dismissNew = () => { writeSetting('lastSeenVersion', version); setNewSeen(true); };
 
-  const link = (label: string, onPress: () => void, outlined = false) => (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="button"
-      style={{
-        marginTop: 12, minHeight: spacing.minTouchTarget, justifyContent: 'center', alignItems: 'center',
-        ...(outlined && { height: spacing.primaryButtonHeight, borderRadius: shapes.pill, borderWidth: 1, borderColor: colors.outline }),
-      }}
-    >
-      <Text style={[typography.labelLarge, { color: colors.primary }]}>{label}</Text>
-    </Pressable>
-  );
-  const footer = ( // DEV-only test reminder
+  const footer = (
     <View style={{ paddingBottom: spacing.listBottomPadding }}>
-      {link(t('settings_recheck_button'), () => router.push('/onboarding?mode=recheck'))}
-      {__DEV__ && link(t('debug_test_reminder'), () => void addDebugReminder(), true)}
+      <Pressable onPress={() => router.push('/onboarding?mode=recheck')} accessibilityRole="button" style={{ marginTop: 12, minHeight: spacing.minTouchTarget, justifyContent: 'center', alignItems: 'center' }}>
+        <Text style={[typography.labelLarge, { color: colors.primary }]}>{t('settings_recheck_button')}</Text>
+      </Pressable>
     </View>
   );
   const newReminder = () => router.push('/editor/new');
@@ -117,6 +111,7 @@ export default function Home() {
         </Pressable>
       )}
       <Snackbar snack={h.snack} onDismiss={h.dismissSnack} />
+      {!newSeen && settings.lastSeenVersion !== version && <WhatsNewDialog version={version} onDismiss={dismissNew} />}
       {h.loan && <LoanFinishedDialog loan={h.loan} onLater={h.closeLoan} onEnd={() => { h.closeLoan(); h.finish(h.loan!.id); }} />}
       {h.sheet && data && (
         <SnoozeSheet
