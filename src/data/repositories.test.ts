@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  */
-import { payment } from '../../test/helpers/builders';
+import { payment, reminder } from '../../test/helpers/builders';
 import { memoryDb } from '../../test/helpers/memoryDb';
 import type { Attachment } from '../domain/model/attachment';
 import { migrate } from './migrations';
@@ -126,5 +126,46 @@ describe('repositories', () => {
     await repos.payments.save(payment({ id: 0 }));
     db.raw.exec("UPDATE payments SET status = 'LATE'");
     expect(await repos.payments.all()).toEqual([]);
+  });
+});
+
+describe('reminders repository', () => {
+  it('inserts with id 0, reads, updates and deletes reminders', async () => {
+    const { repos } = await setup();
+    const id = await repos.reminders.save(reminder({ id: 0 }));
+    expect(id).toBe(1);
+    expect(await repos.reminders.get(id)).toEqual(reminder({ id }));
+    await repos.reminders.save(reminder({ id, title: 'قبض', enabled: false }));
+    expect(await repos.reminders.all()).toEqual([reminder({ id, title: 'قبض', enabled: false })]);
+    await repos.reminders.delete(id);
+    expect(await repos.reminders.get(id)).toBeNull();
+  });
+
+  it('keeps payments when their reminder is deleted (no foreign keys)', async () => {
+    const { repos } = await setup();
+    const rid = await repos.reminders.save(reminder({ id: 0 }));
+    await repos.payments.save(payment({ id: 0, reminderId: rid, status: 'PAID', paidAt: 3 }));
+    await repos.reminders.delete(rid);
+    expect(await repos.payments.forReminder(rid)).toHaveLength(1);
+  });
+
+  it('rolls back a reminder and its rows together', async () => {
+    const { repos } = await setup();
+    await expect(
+      repos.transaction(async () => {
+        const rid = await repos.reminders.save(reminder({ id: 0 }));
+        await repos.payments.save(payment({ id: 0, reminderId: rid }));
+        throw new Error('boom');
+      }),
+    ).rejects.toThrow('boom');
+    expect(await repos.reminders.all()).toEqual([]);
+    expect(await repos.payments.all()).toEqual([]);
+  });
+
+  it('skips reminder rows with an unknown frequency', async () => {
+    const { db, repos } = await setup();
+    await repos.reminders.save(reminder({ id: 0 }));
+    db.raw.exec("UPDATE reminders SET frequency = 'YEARLY'");
+    expect(await repos.reminders.all()).toEqual([]);
   });
 });

@@ -49,7 +49,7 @@ Commits: `Phase iOS-NN — <title>`. Every phase ≤ 200 production lines and en
 | — | **Gate IA — Foundation** | | | `/clear` | done |
 | iOS-05 | Domain model & NextOccurrence | IB | Opus | `/clear` | done |
 | iOS-06a | SQLite schema, payments & attachments repositories | IB | Opus | `/clear` | done |
-| iOS-06b | Reminders repository & settings | IB | Opus | `/clear` | todo |
+| iOS-06b | Reminders repository & settings | IB | Opus | `/clear` | done |
 | iOS-07 | Reminder use cases & catch-up | IB | Opus | `/compact` | todo |
 | iOS-08 | Ledger & finished loans | IB | Opus | `/clear` | todo |
 | iOS-09 | Month summary, notices, payability | IB | Opus | `/clear` | todo |

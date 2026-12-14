@@ -1,6 +1,7 @@
 /** SQLite implementations of the domain repository ports (TECHNICAL-iOS §6.1). */
 import type { Repositories, Table } from '../domain/repositories';
 import * as map from './mappers';
+import { reminderOf, reminderRow } from './reminderMapper';
 import type { Row, Sql, Value } from './migrations';
 
 type Mapper<T> = { toRow(item: T): Row; of(row: Row): T | null };
@@ -34,9 +35,11 @@ function table<T extends { readonly id: number }>(db: Sql, name: string, m: Mapp
 }
 
 export function createRepositories(db: Sql): Repositories {
+  const reminders = table(db, 'reminders', { toRow: reminderRow, of: reminderOf }, 'id');
   const payments = table(db, 'payments', { toRow: map.paymentRow, of: map.paymentOf }, 'dueEpochDay, id');
   const photos = table(db, 'attachments', { toRow: map.attachmentRow, of: map.attachmentOf }, 'position, id');
   return {
+    reminders: reminders.base,
     payments: { ...payments.base, forReminder: (id) => payments.select('WHERE reminderId = ?', [id]) },
     attachments: {
       ...photos.base,
