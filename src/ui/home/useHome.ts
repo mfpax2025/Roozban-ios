@@ -2,6 +2,7 @@
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { AppState } from 'react-native';
+import { type MonthSummary, summaryPages } from '../../domain/finance/monthSummary';
 import { buildSections, type HomeSection } from '../../domain/home/sections';
 import type { Payment } from '../../domain/model/finance';
 import type { Attachment } from '../../domain/model/attachment';
@@ -19,6 +20,8 @@ export interface Snack { message: string; action?: { label: string; run: () => P
 export interface HomeData {
   d: UseCaseDeps; now: number; zone: string; sections: HomeSection[];
   payments: Payment[]; attachments: Attachment[]; empty: boolean;
+  /** Month pager pages; null without financial reminders (v1.1 V4). */
+  pages: readonly [MonthSummary, MonthSummary] | null;
 }
 
 export function useHome() {
@@ -30,7 +33,7 @@ export function useHome() {
     const d = await appDeps();
     const [reminders, payments, attachments] = await Promise.all([d.repos.reminders.all(), d.repos.payments.all(), d.repos.attachments.all()]);
     const [now, zone] = [d.clock.now(), d.clock.zone];
-    setData({ d, now, zone, payments, attachments, empty: reminders.length === 0, sections: buildSections(reminders, payments, now, zone) });
+    setData({ d, now, zone, payments, attachments, empty: reminders.length === 0, pages: reminders.some((r) => r.finance) ? summaryPages(reminders, payments, now, zone) : null, sections: buildSections(reminders, payments, now, zone) });
   }, []);
   useFocusEffect(useCallback(() => void refresh().catch((e: unknown) => console.warn('home refresh failed', e)), [refresh]));
   useEffect(() => {

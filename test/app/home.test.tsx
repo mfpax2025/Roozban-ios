@@ -1,10 +1,12 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { setLanguage } from '../../src/i18n/t';
 import { appDeps } from '../../src/notify/runtime';
 import { ThemeProvider } from '../../src/ui/theme';
 import Home from '../../app/index';
 import { NOW_F, seedFixtureF } from '../fixtures/fixtureF';
+import { reminder } from '../helpers/builders';
+import { saveReminder } from '../../src/domain/usecase/reminders';
 import { at, useCaseDeps as makeDeps } from '../helpers/useCaseDeps';
 
 jest.mock('expo-router', () => {
@@ -45,6 +47,26 @@ describe('Home screen (boards 10, 50–55)', () => {
     await waitFor(() => expect(screen.queryByText('۲ روز تأخیر')).toBeNull());
     fireEvent.press(screen.getByText('بازگردانی'));
     expect(await screen.findByText('۲ روز تأخیر')).toBeTruthy();
+  });
+
+  it('HP03: the pager shows this month, and tapping the forecast page opens summary/1405-08', async () => {
+    const { d } = await makeDeps(NOW_F);
+    await seedFixtureF(d);
+    (appDeps as jest.Mock).mockResolvedValue(d);
+    await show();
+    expect(await screen.findByText('مانده این ماه، مهر ۱۴۰۵')).toBeTruthy();
+    fireEvent.press(screen.getByLabelText(/پیش‌بینی آبان ۱۴۰۵/));
+    expect(router.push).toHaveBeenCalledWith('/summary/1405-08');
+  });
+
+  it('HP04: no financial reminders → no pager card, no dots', async () => {
+    const { d } = await makeDeps(NOW_F);
+    await saveReminder(d, reminder({ id: 0, finance: null, recurrence: { kind: 'DAILY', startDate: 0 } }));
+    (appDeps as jest.Mock).mockResolvedValue(d);
+    await show();
+    expect(await screen.findByText('اجاره')).toBeTruthy();
+    expect(screen.queryByTestId('summary-pager')).toBeNull();
+    expect(screen.queryByTestId('dot-0')).toBeNull();
   });
 
   it('empty state when there are no reminders', async () => {

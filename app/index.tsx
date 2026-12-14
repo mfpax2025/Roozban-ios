@@ -9,6 +9,7 @@ import { addDebugReminder } from '../src/notify/debug';
 import { when } from '../src/notify/texts';
 import { Icon } from '../src/ui/icons/Icon';
 import { HomeCard } from '../src/ui/home/HomeCard';
+import { SummaryPager } from '../src/ui/home/SummaryPager';
 import { Snackbar } from '../src/ui/home/Snackbar';
 import { snoozedText } from '../src/ui/home/cardText';
 import { useHome } from '../src/ui/home/useHome';
@@ -81,6 +82,11 @@ export default function Home() {
             </Text>
           )}
           renderItem={({ item }) => <HomeCard item={item} data={data!} on={h} />}
+          ListHeaderComponent={data?.pages ? (
+            <View style={{ paddingVertical: 8 }}>
+              <SummaryPager pages={data.pages} overdue={data.sections.find((s) => s.id === 'overdue')?.items.length ?? 0} onOpen={(ym) => router.push(`/summary/${ym}` as never)} />
+            </View>
+          ) : undefined}
           ListFooterComponent={data ? footer : undefined}
         />
       )}
