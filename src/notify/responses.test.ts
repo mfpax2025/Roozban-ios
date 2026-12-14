@@ -43,7 +43,7 @@ describe('response table (§7.5)', () => {
     ['tap snooze', TAP, { kind: 'snooze', reminderId: 7 }, { pathname: '/alarm/[id]', params: { id: '7' } }],
     ['tap notice', TAP, { kind: 'notice', reminderId: 7 }, '/'],
     ['tap keep-alive', TAP, { kind: 'keepalive', reminderId: null }, '/'],
-    ['SNOOZE_MORE', 'SNOOZE_MORE', { kind: 'due', reminderId: 7 }, { pathname: '/', params: { snooze: '7' } }],
+    ['SNOOZE_MORE', 'SNOOZE_MORE', { kind: 'due', reminderId: 7 }, { pathname: '/alarm/[id]', params: { id: '7', snooze: '1' } }],
     ['PAID', 'PAID', { kind: 'due', reminderId: 7 }, '/'],
   ])('%s', async (_, action, data, expected) => {
     expect(await routeResponse(deps, action, data)).toEqual(expected);

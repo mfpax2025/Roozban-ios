@@ -9,12 +9,14 @@ import { isRowPayable } from '../../src/domain/finance/payability';
 import type { Reminder } from '../../src/domain/model/reminder';
 import { payLatestDue } from '../../src/domain/usecase/ledger';
 import type { UseCaseDeps } from '../../src/domain/usecase/ports';
-import { dismiss } from '../../src/domain/usecase/reminders';
+import { dismiss, snooze } from '../../src/domain/usecase/reminders';
 import { getLanguage, t } from '../../src/i18n/t';
 import { appDeps } from '../../src/notify/runtime';
 import { when } from '../../src/notify/texts';
 import { useAlarmLoop } from '../../src/ui/alarm/useAlarmLoop';
 import { LongPressButton } from '../../src/ui/components/LongPressButton';
+import { SnoozeSheet } from '../../src/ui/snooze/SnoozeSheet';
+import { contextFor } from '../../src/ui/snooze/snoozeRows';
 import { shapes, spacing, typography, useTheme } from '../../src/ui/theme';
 
 type Loaded = { d: UseCaseDeps; r: Reminder; payable: boolean };
@@ -62,10 +64,11 @@ function Rings() {
 }
 
 export default function AlarmScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, snooze: openSheet } = useLocalSearchParams<{ id: string; snooze?: string }>();
   const { colors } = useTheme();
   const [l, setL] = useState<Loaded | null>(null);
   const [, tick] = useState(0);
+  const [sheet, setSheet] = useState(openSheet === '1'); // SNOOZE_MORE opens it at once
   const stop = useAlarmLoop(l ? l.r.soundEnabled : null);
   useEffect(() => {
     void (async () => {
@@ -88,7 +91,6 @@ export default function AlarmScreen() {
     leave(to);
   };
   const onDismiss = act(() => dismiss(d), '/');
-  const onSnooze = act(async () => undefined, { pathname: '/', params: { snooze: String(r.id) } });
   const [date, time] = when(d.clock.now(), d.clock.zone);
   const received = f?.category === 'CHECK' && f.checkDirection === 'RECEIVED';
   const muted = { color: colors.onSurfaceVariant, textAlign: 'center' } as const;
@@ -117,6 +119,12 @@ export default function AlarmScreen() {
           {!r.soundEnabled && <Chip label={t('alarm_silent_chip')} outlined />}
         </View>
       </View>
+      {sheet && (
+        <SnoozeSheet
+          ctx={contextFor(d, r)} title={r.title} defaultMinutes={d.settings.read().snoozeMinutes}
+          onCancel={() => setSheet(false)} onConfirm={(at) => void act(() => snooze(d, r.id, at), '/')()}
+        />
+      )}
       {f ? (
         <View style={{ gap: 12 }}>
           {l.payable && (
@@ -133,7 +141,7 @@ export default function AlarmScreen() {
           )}
           <View style={{ flexDirection: 'row', gap: 12 }}>
             <View style={{ flex: 1 }}>
-              <Tonal label={t('alarm_snooze')} onPress={onSnooze} />
+              <Tonal label={t('alarm_snooze')} onPress={() => setSheet(true)} />
             </View>
             <View style={{ flex: 1 }}>
               <LongPressButton label={t('long_press_action')} onConfirm={onDismiss} outlined tapHint={false} />
@@ -143,7 +151,7 @@ export default function AlarmScreen() {
         </View>
       ) : (
         <View style={{ gap: 12 }}>
-          <Tonal label={t('alarm_snooze')} onPress={onSnooze} />
+          <Tonal label={t('alarm_snooze')} onPress={() => setSheet(true)} />
           <LongPressButton label={t('long_press_action')} onConfirm={onDismiss} />
         </View>
       )}

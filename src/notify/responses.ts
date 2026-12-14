@@ -20,7 +20,7 @@ export async function routeResponse(d: UseCaseDeps, action: string, data: Data):
     const target = d.clock.now() + d.settings.read().snoozeMinutes * 60_000;
     return (await snooze(d, id, target)) ? { pathname: '/', params: { snoozedUntil: String(target) } } : HOME;
   }
-  if (action === 'SNOOZE_MORE') return { pathname: '/', params: { snooze: String(id) } };
+  if (action === 'SNOOZE_MORE') return { pathname: '/alarm/[id]', params: { id: String(id), snooze: '1' } };
   if (action === 'PAID') {
     await payLatestDue(d, id);
     return HOME;
