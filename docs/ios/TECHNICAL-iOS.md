@@ -519,6 +519,7 @@ Expo Go on the test iPhone: **SDK 58**. All Expo/RN packages installed with `npx
 | expo-audio | 58.0.12 | Phase iOS-12b (alarm loop; its config plugin is not added — microphone only) |
 | react-native-svg | 15.16.0 | Phase iOS-12b (bell icon) |
 | expo-asset | 58.0.21 | Phase iOS-12b — required peer of expo-audio (expo-doctor; in Expo Go; BACKLOG) |
+| expo-media-library | 58.0.15 | Phase iOS-14 (add-only photo permission; no config plugin added — works in Expo Go) |
 
 Later phases add the other §17 packages with `npx expo install` and append them here.
 
