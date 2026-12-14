@@ -6,6 +6,7 @@ import type { ArchiveReport } from '../../domain/finance/archiveReport';
 import { getLanguage, t } from '../../i18n/t';
 import { Icon, type IconName } from '../icons/Icon';
 import { shapes, spacing, typography, useTheme } from '../theme';
+import { CategoryBar } from './CategoryBar';
 import { CATEGORIES, CATEGORY_ICON, categoryName, monthLabel } from './archiveText';
 
 export function ReportTab({ report }: { report: ArchiveReport }) {
@@ -13,24 +14,7 @@ export function ReportTab({ report }: { report: ArchiveReport }) {
   const fa = getLanguage() === 'fa';
   const num = (n: number) => localize(String(n), fa);
   const heading = (text: string) => <Text accessibilityRole="header" style={[typography.titleSmall, { color: colors.onSurface, marginTop: 8 }]}>{text}</Text>;
-  const bar = (key: string, label: string, value: number, max: number, icon?: IconName) => (
-    <View key={key} style={{ flexDirection: 'row', alignItems: 'center', columnGap: 12 }}>
-      <View style={{ flex: 1, gap: 6 }}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-          <Text style={[typography.bodyMedium, { color: colors.onSurface }]}>{label}</Text>
-          <Text style={[typography.labelMedium, { color: colors.onSurface }]}>{group(value, fa)}</Text>
-        </View>
-        <View style={{ height: 4, borderRadius: shapes.pill, backgroundColor: colors.surfaceVariant }}>
-          <View style={{ height: 4, borderRadius: shapes.pill, backgroundColor: colors.primary, width: `${max > 0 ? Math.round((value / max) * 100) : 0}%` }} />
-        </View>
-      </View>
-      {icon && (
-        <View style={{ width: 36, height: 36, borderRadius: shapes.pill, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.secondaryContainer }}>
-          <Icon name={icon} size={18} color={colors.onSecondaryContainer} />
-        </View>
-      )}
-    </View>
-  );
+  const bar = (key: string, label: string, value: number, max: number, icon?: IconName) => <CategoryBar key={key} label={label} value={value} max={max} icon={icon} />;
   const maxMonth = Math.max(...report.months.map((m) => m.total));
   const maxCategory = Math.max(...CATEGORIES.map((c) => report.byCategory[c]));
   return (

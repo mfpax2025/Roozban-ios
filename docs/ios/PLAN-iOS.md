@@ -1,6 +1,6 @@
 # روزبان for iPhone — Implementation Plan, Track A (iOS 1.0.0 debug in Expo Go)
 
-41 phases in 6 groups (IA–IF). Every phase runs in a **new session**. A gate closes every group;
+42 phases in 6 groups (IA–IF). Every phase runs in a **new session**. A gate closes every group;
 gates are checked **on your iPhone in Expo Go**.
 
 `docs/ios/TECHNICAL-iOS.md` = what to build · `.claude/skills/roozban-ios/SKILL.md` = how to work ·
@@ -82,7 +82,8 @@ Commits: `Phase iOS-NN — <title>`. Every phase ≤ 200 production lines and en
 | iOS-23c | Archive: payments tab, rows, menu & unmark | IE | Sonnet | `/compact` | done |
 | iOS-23d | Archive: receipts & share | IE | Sonnet | `/compact` | done |
 | iOS-24 | Payment detail | IE | Sonnet | `/clear` | done |
-| iOS-25 | Monthly summary screen | IE | Sonnet | `/clear` | todo |
+| iOS-25a | Monthly summary: route, month switch, categories, payments list, empty | IE | Sonnet | `/compact` | done |
+| iOS-25b | Monthly summary: totals & received-checks cards | IE | Sonnet | `/clear` | todo |
 | — | **Gate IE — Archive and photos** | | | `/clear` | todo |
 | iOS-26 | Settings | IF | Sonnet | `/clear` | todo |
 | iOS-27 | Confirmation feedback & finished-loan flows | IF | Sonnet | `/clear` | todo |
@@ -681,16 +682,27 @@ Facts only from the payment snapshot; nothing at the bottom of the screen. Match
 End with the Done block and "Next session: /clear".
 ```
 
-## iOS-25 — Monthly summary screen · Sonnet · After: `/clear`
+## iOS-25a — Monthly summary: route, month switch, categories, payments list, empty · Sonnet · After: `/compact`
 
-**Read:** Android v1.1 §11 (Summary). **Design:** `docs/android/v1.1/design/80`–`87`.
-**Build:** `app/summary/[ym].tsx`: month switch (this / next), totals card, received-checks card,
-category bars, payments list with statuses, empty state.
+**Read:** Android v1.1 §6, §11 (Summary). **Design:** `docs/android/v1.1/design/80`–`87`.
+**Build:** `app/summary/[ym].tsx` (route, this / next switch, empty state), `useSummary`, category bars
+(`CategoryBar`, shared with the archive report), payments list with statuses.
+**Tests:** list, switch, empty, English on fixture F.
+
+**Prompt**
+```
+Use the roozban-ios skill. Run Phase iOS-25a from docs/ios/PLAN-iOS.md.
+```
+
+## iOS-25b — Monthly summary: totals & received-checks cards · Sonnet · After: `/clear`
+
+**Read:** Android v1.1 §6.2 (table), §11. **Design:** `docs/android/v1.1/design/80`, `81`, `84`, `85`.
+**Build:** `TotalsCard` (total, progress, paid / remaining / overdue / carried tiles), `ReceivedCard`.
 **Tests:** presentation on fixture F (Mehr, Aban).
 
 **Prompt**
 ```
-Use the roozban-ios skill. Run Phase iOS-25 — Monthly summary screen from docs/ios/PLAN-iOS.md.
+Use the roozban-ios skill. Run Phase iOS-25b from docs/ios/PLAN-iOS.md.
 Numbers only from monthSummary. Match 80–87. End with the Done block and "Next session: /clear".
 ```
 
