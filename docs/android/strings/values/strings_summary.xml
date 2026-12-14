@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v1.1 month summary screen (TECHNICAL-v1.1.md §6, §11 Summary, boards 80-87) -->
+<resources>
+    <string name="summary_title">خلاصهٔ ماه</string>
+    <string name="summary_tab_this">این ماه · %1$s</string>
+    <string name="summary_tab_next">ماه بعد · %1$s</string>
+    <string name="summary_total_title_this">کل هزینه‌های %1$s</string>
+    <string name="summary_total_title_next">کل هزینه‌های %1$s — پیش‌بینی</string>
+    <string name="summary_tile_paid">پرداخت‌شده</string>
+    <string name="summary_tile_remaining">مانده</string>
+    <string name="summary_tile_overdue_this">معوق این ماه</string>
+    <string name="summary_tile_overdue_this_note">جزو مانده</string>
+    <string name="summary_tile_carried">معوق ماه‌های قبل</string>
+    <string name="summary_tile_carried_note">جزو کل %1$s نیست</string>
+    <string name="summary_tile_carried_unknown">پس از پایان %1$s معلوم می‌شود</string>
+    <string name="summary_dash">—</string>
+    <string name="summary_received_title">چک‌های دریافتی</string>
+    <string name="summary_received_empty">در %1$s چک دریافتی ندارید</string>
+    <string name="summary_received_item">%1$s · %2$s</string>
+    <string name="summary_received_unit">تومان · ورودی</string>
+    <string name="summary_category_title">بر اساس دسته</string>
+    <string name="summary_list_title">پرداخت‌های %1$s</string>
+    <string name="summary_row_installment_title">%1$s، %2$s از %3$s</string>
+    <string name="summary_row_paid_status">پرداخت شد، %1$s</string>
+    <string name="summary_row_overdue_status">%1$s · سررسید %2$s</string>
+    <string name="summary_row_due_today_status">سررسید امروز، %1$s</string>
+    <string name="summary_empty_title">در %1$s پرداختی ندارید</string>
+    <string name="summary_empty_body">قسط، چک، اجاره و هزینه‌هایی که یادآور مالی دارند، اینجا با جمع ماه نشان داده می‌شوند.</string>
+    <string name="summary_empty_cta">افزودن یادآور مالی</string>
+    <string name="summary_forecast_title">پیش‌بینی %1$s</string>
+    <string name="summary_page_cd">%1$s: %2$s تومان مانده</string>
+    <string name="summary_pager_dots_cd">صفحهٔ %1$s از %2$s</string>
+</resources>

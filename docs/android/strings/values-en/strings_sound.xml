@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v1.4 silent reminders — editor row, Home card icon, alarm chip (TECHNICAL-v1.4.md §4.1) -->
+<resources>
+    <string name="editor_field_sound_label">Alarm sound</string>
+    <string name="editor_sound_help_on">Vibration is always on</string>
+    <string name="editor_sound_help_off">Silent — vibration only</string>
+    <string name="home_card_silent_cd">Silent, vibrate only</string>
+    <string name="alarm_silent_chip">Silent · vibrate only</string>
+    <!-- Reminder sound picker (TECHNICAL-v1.4.md §4.3, §13, boards 244–247, component SoundPicker) -->
+    <string name="sound_picker_title">Reminder sound</string>
+    <string name="sound_default">System default</string>
+    <string name="sound_pick_file">Choose a file from the phone…</string>
+    <string name="sound_file_sub">File chosen from the phone</string>
+    <string name="sound_file_note">If the file is deleted, the default sound plays</string>
+    <string name="sound_unplayable">This file can’t be played</string>
+    <string name="sound_file_missing">File not available — default sound</string>
+    <string name="sound_preview_play_cd">Play preview of %1$s</string>
+    <string name="sound_preview_stop_cd">Stop preview of %1$s</string>
+</resources>

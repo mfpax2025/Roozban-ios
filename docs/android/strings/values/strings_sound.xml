@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v1.4 silent reminders — editor row, Home card icon, alarm chip (TECHNICAL-v1.4.md §4.1) -->
+<resources>
+    <string name="editor_field_sound_label">صدای زنگ</string>
+    <string name="editor_sound_help_on">لرزش همیشه فعال است</string>
+    <string name="editor_sound_help_off">بی‌صدا — فقط لرزش</string>
+    <string name="home_card_silent_cd">بی‌صدا، فقط لرزش</string>
+    <string name="alarm_silent_chip">بی‌صدا · فقط لرزش</string>
+    <!-- Reminder sound picker (TECHNICAL-v1.4.md §4.3, §13, boards 244–247, component SoundPicker) -->
+    <string name="sound_picker_title">صدای یادآور</string>
+    <string name="sound_default">صدای پیش‌فرض سیستم</string>
+    <string name="sound_pick_file">انتخاب فایل از گوشی…</string>
+    <string name="sound_file_sub">فایل انتخاب‌شده از گوشی</string>
+    <string name="sound_file_note">اگر فایل حذف شود، صدای پیش‌فرض پخش می‌شود</string>
+    <string name="sound_unplayable">این فایل پخش نمی‌شود</string>
+    <string name="sound_file_missing">فایل در دسترس نیست — صدای پیش‌فرض</string>
+    <string name="sound_preview_play_cd">پخش پیش‌نمایش %1$s</string>
+    <string name="sound_preview_stop_cd">توقف پیش‌نمایش %1$s</string>
+</resources>

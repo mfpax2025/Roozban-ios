@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings v1.4 section layout (TECHNICAL-v1.4.md §7.2, §11, boards 240-243/250/251).
+     Copied from roozban-design-v1.4.html "Settings14". -->
+<resources>
+    <string name="settings_section_appearance">ظاهر</string>
+    <string name="settings_section_sound">زنگ</string>
+    <string name="settings_section_finance">یادآوری مالی</string>
+    <string name="settings_section_about">درباره</string>
+    <string name="settings_section_permissions">دسترسی‌ها</string>
+    <string name="settings_permission_overlay">نمایش روی برنامه‌های دیگر</string>
+    <string name="settings_permission_off_optional">خاموش · اختیاری</string>
+    <string name="settings_recheck_button">بررسی دوباره دسترسی‌ها</string>
+    <string name="settings_recheck_dialog_title">همه دسترسی‌ها فعال است</string>
+    <string name="settings_recheck_dialog_body">اعلان‌ها، زنگ دقیق، زنگ تمام‌صفحه و نمایش روی برنامه‌های دیگر روشن‌اند.</string>
+    <string name="settings_recheck_dialog_confirm">باشه</string>
+    <string name="settings_confirm_sound">صدای تأیید</string>
+    <string name="settings_confirm_sound_sub">صدای کوتاه هنگام «پرداخت شد»</string>
+</resources>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v1.2 flexible snooze sheet (TECHNICAL-v1.2.md §5, §10, §11; split from strings.xml) -->
+<resources>
+    <string name="snooze_preset_120">2 hours</string>
+    <string name="snooze_preset_180">3 hours</string>
+    <string name="snooze_preset_360">6 hours</string>
+    <string name="snooze_preset_720">12 hours</string>
+    <string name="snooze_preset_1440">24 hours</string>
+    <string name="snooze_preset_tomorrow">Tomorrow, same time</string>
+    <string name="snooze_until">until %s</string>
+    <string name="snooze_duration_title">Custom duration…</string>
+    <string name="snooze_duration_subtitle">Up to 24 hours, in 5-minute steps</string>
+    <string name="snooze_time_title">Custom time…</string>
+    <string name="snooze_time_subtitle">Today or tomorrow, up to 24 hours ahead</string>
+    <string name="snooze_confirm_today">Snooze until %s</string>
+    <string name="snooze_confirm_tomorrow">Snooze until tomorrow, %s</string>
+    <string name="snooze_note_equal">The next regular ring is also %s</string>
+    <string name="snooze_note_earlier">The next regular ring comes first: %s</string>
+    <string name="snooze_max">Maximum 24 hours</string>
+    <string name="snooze_missed_chip">Missed reminder, at %s</string>
+    <string name="duration_dialog_title">Custom duration</string>
+    <string name="duration_dialog_subtitle">%1$s, ringing at %2$s</string>
+    <string name="duration_hour_label">Hours</string>
+    <string name="duration_minute_label">Minutes</string>
+    <string name="duration_hour_range">0 to 24</string>
+    <string name="duration_minute_range">5-minute steps</string>
+    <string name="duration_hour_inc_cd">Add one hour</string>
+    <string name="duration_hour_dec_cd">Subtract one hour</string>
+    <string name="duration_minute_inc_cd">Add 5 minutes</string>
+    <string name="duration_minute_dec_cd">Subtract 5 minutes</string>
+    <string name="duration_result">Rings again: %1$s, %2$s</string>
+</resources>

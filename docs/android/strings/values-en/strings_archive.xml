@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v1.1 Archive (TECHNICAL-v1.1.md §11 Archive, boards 90-95). English mirror of strings_archive.xml. -->
+<resources>
+    <string name="archive_range_label">Date range</string>
+    <string name="archive_range_from">From</string>
+    <string name="archive_range_to">To</string>
+    <string name="archive_title">Payment archive</string>
+    <string name="archive_share_action">Share</string>
+    <string name="archive_range_pick_cd">Choose month range</string>
+    <string name="archive_range_value">From %1$s to %2$s</string>
+    <string name="archive_chip_all">All</string>
+    <string name="archive_total_label">Total paid in range</string>
+    <string name="archive_count_summary">%1$s payments\n%2$s late</string>
+    <string name="archive_by_month_label">By month</string>
+    <string name="archive_by_category_label">By category</string>
+    <string name="archive_month_empty">No payments recorded</string>
+    <string name="archive_installment_sub">Installment %1$s of %2$s</string>
+    <string name="archive_row_dates">Due %1$s · paid %2$s</string>
+    <!-- Collected check row dates (TECHNICAL-v1.4.md §10 L1, boards 204/205). -->
+    <string name="archive_row_dates_received">Due %1$s · collected %2$s</string>
+    <string name="archive_unmark_action">Mark as unpaid</string>
+    <string name="archive_empty_title">No payments in this range</string>
+    <string name="archive_empty_body">Every reminder marked “Paid” appears here, with its due date and payment.</string>
+    <!-- Collected checks (v1.3 ALIGNMENT #21): archive_received from TECHNICAL-v1.1 §12; label/value
+         from the share text's received line (TECHNICAL-v1.1 §7.2). -->
+    <string name="archive_received">Collected</string>
+    <string name="archive_received_label">Checks received</string>
+    <string name="archive_received_value">%1$s Toman (%2$s checks)</string>
+    <string name="archive_empty_button">Show all categories</string>
+    <!-- «گزارش»/«پرداخت‌ها» tabs (TECHNICAL-v1.4.md §8, boards 200-207). -->
+    <string name="archive_tab_report">Report</string>
+    <string name="archive_tab_payments">Payments</string>
+    <string name="archive_report_count">%1$s payments</string>
+    <string name="archive_report_late">%1$s late</string>
+    <string name="archive_report_empty_title">No report for this range</string>
+    <string name="archive_report_empty_body_all">No payments recorded from %1$s to %2$s.</string>
+    <string name="archive_report_empty_body_category">No payments recorded in “%1$s” from %2$s to %3$s.</string>
+    <!-- Payment detail (TECHNICAL-v1.2.md §10; boards 134-137, component PaymentDetail). -->
+    <string name="payment_detail_title">Payment details</string>
+    <string name="payment_detail_fact_due">Due</string>
+    <string name="payment_detail_fact_paid">Paid</string>
+    <string name="payment_detail_fact_status">Status</string>
+    <string name="payment_detail_fact_installment_no">Installment no.</string>
+    <string name="payment_detail_paid_value">%1$s, %2$s</string>
+    <string name="payment_detail_category_value">%1$s, %2$s</string>
+    <string name="payment_detail_on_time">On time</string>
+    <string name="payment_detail_photos_label">Receipts and photos</string>
+    <!-- Row ⋮ menu and receipts (TECHNICAL-v1.4.md §9 RC03-RC05, Y3; boards 208-215). -->
+    <string name="archive_menu_add_receipt">Add receipt</string>
+    <string name="archive_row_note_deleted">This payment\'s reminder has been deleted</string>
+    <string name="receipt_sheet_header">Receipt for: %1$s · %2$s</string>
+    <string name="receipt_added_snackbar">Receipt added</string>
+    <!-- Safer "Mark as unpaid" (TECHNICAL-v1.6.2.md §3, §5). -->
+    <string name="unmark_confirm_title">Mark this payment as unpaid?</string>
+    <string name="unmark_confirm_text">It leaves the archive and shows on Home again.</string>
+    <string name="unmark_confirm_ok">Mark unpaid</string>
+    <string name="unmark_done">Payment marked as unpaid</string>
+    <string name="payment_detail_more_cd">More options</string>
+</resources>

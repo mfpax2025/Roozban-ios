@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v1.1 Archive (TECHNICAL-v1.1.md §11 Archive, boards 90-95). The month-range dialog has no
+     board of its own (design-corrections-v1.1 V4: "standard M3 dialog"); archive_range_label is
+     copied from board 90/91's field label and doubles as the dialog title. -->
+<resources>
+    <string name="archive_range_label">بازهٔ زمانی</string>
+    <string name="archive_range_from">از</string>
+    <string name="archive_range_to">تا</string>
+    <string name="archive_title">بایگانی پرداخت‌ها</string>
+    <string name="archive_share_action">اشتراک‌گذاری</string>
+    <string name="archive_range_pick_cd">انتخاب بازهٔ ماه‌ها</string>
+    <string name="archive_range_value">از %1$s تا %2$s</string>
+    <string name="archive_chip_all">همه</string>
+    <string name="archive_total_label">جمع پرداخت‌شده در بازه</string>
+    <string name="archive_count_summary">%1$s پرداخت\n%2$s با تأخیر</string>
+    <string name="archive_by_month_label">بر اساس ماه</string>
+    <string name="archive_by_category_label">بر اساس دسته</string>
+    <string name="archive_month_empty">پرداختی ثبت نشده</string>
+    <string name="archive_installment_sub">قسط %1$s از %2$s</string>
+    <string name="archive_row_dates">سررسید %1$s · پرداخت %2$s</string>
+    <!-- Collected check row dates (TECHNICAL-v1.4.md §10 L1, boards 204/205). -->
+    <string name="archive_row_dates_received">سررسید %1$s · وصول %2$s</string>
+    <string name="archive_unmark_action">علامت پرداخت‌نشده</string>
+    <string name="archive_empty_title">پرداختی در این بازه نیست</string>
+    <string name="archive_empty_body">هر یادآوری که «پرداخت شد» بخورد، با تاریخ سررسید و پرداخت اینجا می‌آید.</string>
+    <!-- Collected checks (v1.3 ALIGNMENT #21): archive_received from TECHNICAL-v1.1 §12; label/value
+         from the share text's received line (TECHNICAL-v1.1 §7.2). -->
+    <string name="archive_received">وصول‌شده</string>
+    <string name="archive_received_label">چک‌های وصول‌شده</string>
+    <string name="archive_received_value">%1$s تومان (%2$s چک)</string>
+    <string name="archive_empty_button">نمایش همهٔ دسته‌ها</string>
+    <!-- «گزارش»/«پرداخت‌ها» tabs (TECHNICAL-v1.4.md §8, boards 200-207). -->
+    <string name="archive_tab_report">گزارش</string>
+    <string name="archive_tab_payments">پرداخت‌ها</string>
+    <string name="archive_report_count">%1$s پرداخت</string>
+    <string name="archive_report_late">%1$s با تأخیر</string>
+    <string name="archive_report_empty_title">گزارشی برای این بازه نیست</string>
+    <string name="archive_report_empty_body_all">از %1$s تا %2$s پرداختی ثبت نشده است.</string>
+    <string name="archive_report_empty_body_category">در «%1$s» از %2$s تا %3$s پرداختی ثبت نشده است.</string>
+    <!-- Payment detail (TECHNICAL-v1.2.md §10; boards 134-137, component PaymentDetail). -->
+    <string name="payment_detail_title">جزئیات پرداخت</string>
+    <string name="payment_detail_fact_due">سررسید</string>
+    <string name="payment_detail_fact_paid">پرداخت</string>
+    <string name="payment_detail_fact_status">وضعیت</string>
+    <string name="payment_detail_fact_installment_no">شمارهٔ قسط</string>
+    <string name="payment_detail_paid_value">%1$s، %2$s</string>
+    <string name="payment_detail_category_value">%1$s، %2$s</string>
+    <string name="payment_detail_on_time">به‌موقع</string>
+    <string name="payment_detail_photos_label">رسیدها و تصاویر</string>
+    <!-- Row ⋮ menu and receipts (TECHNICAL-v1.4.md §9 RC03-RC05, Y3; boards 208-215). -->
+    <string name="archive_menu_add_receipt">افزودن رسید</string>
+    <string name="archive_row_note_deleted">یادآورِ این پرداخت حذف شده است</string>
+    <string name="receipt_sheet_header">رسید برای: %1$s · %2$s</string>
+    <string name="receipt_added_snackbar">رسید اضافه شد</string>
+    <!-- Safer «علامت پرداخت‌نشده» (TECHNICAL-v1.6.2.md §3, §5). -->
+    <string name="unmark_confirm_title">این پرداخت به پرداخت‌نشده برگردد؟</string>
+    <string name="unmark_confirm_text">پرداخت از بایگانی خارج می‌شود و دوباره در صفحهٔ اصلی نمایش داده می‌شود.</string>
+    <string name="unmark_confirm_ok">برگرداندن</string>
+    <string name="unmark_done">پرداخت به پرداخت‌نشده برگشت</string>
+    <string name="payment_detail_more_cd">گزینه‌ها</string>
+</resources>

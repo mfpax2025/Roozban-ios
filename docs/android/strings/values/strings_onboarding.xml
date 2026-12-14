@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onboarding v1.4 (TECHNICAL-v1.4.md §7.1, board 248 PermStep, Y2). Copied from roozban-design-v1.4.html. -->
+<resources>
+    <string name="onboarding_optional">اختیاری</string>
+    <string name="onboarding_overlay_title">نمایش زنگ روی برنامه‌های دیگر</string>
+    <string name="onboarding_overlay_reason">تا وقتی با گوشی کار می‌کنید هم صفحهٔ زنگ خودکار باز شود.</string>
+    <string name="onboarding_overlay_vendor_note">در برخی گوشی‌ها مثل شیائومی، «نمایش پنجره‌های بازشو در پس‌زمینه» را هم روشن کنید.</string>
+    <string name="onboarding_progress">پیشرفت</string>
+</resources>

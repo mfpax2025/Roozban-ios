@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onboarding v1.4 (TECHNICAL-v1.4.md §7.1, board 248 PermStep, Y2). -->
+<resources>
+    <string name="onboarding_optional">Optional</string>
+    <string name="onboarding_overlay_title">Show the alarm over other apps</string>
+    <string name="onboarding_overlay_reason">So the alarm screen opens by itself even while you\'re using the phone.</string>
+    <string name="onboarding_overlay_vendor_note">On some phones, such as Xiaomi, also turn on “Display pop-up windows while running in the background”.</string>
+    <string name="onboarding_progress">Progress</string>
+</resources>

@@ -1,0 +1,193 @@
+<resources>
+    <string name="today">Today</string>
+    <string name="tomorrow">Tomorrow</string>
+
+    <string name="long_press_hint">Hold to dismiss</string>
+    <string name="long_press_action">Dismiss alarm</string>
+
+    <string name="alarm_header">⁨روزبان⁩ · Reminder</string>
+    <string name="alarm_time_cd">Time %s</string>
+    <string name="alarm_snooze">Snooze…</string>
+    <string name="frequency_once">Once</string>
+    <string name="frequency_daily">Daily</string>
+    <string name="frequency_weekly">Weekly</string>
+    <string name="frequency_monthly">Monthly</string>
+
+    <string name="snooze_sheet_cd">Snooze reminder</string>
+    <string name="snooze_sheet_title">Snooze for…</string>
+    <string name="snooze_preset_5">5 minutes</string>
+    <string name="snooze_preset_10">10 minutes</string>
+    <string name="snooze_preset_15">15 minutes</string>
+    <string name="snooze_preset_30">30 minutes</string>
+    <string name="snooze_preset_60">1 hour</string>
+    <string name="snooze_custom_row">Custom time…</string>
+
+    <string name="custom_snooze_heading">Snooze until</string>
+    <string name="custom_snooze_confirm">Snooze</string>
+    <string name="custom_snooze_note">Rings again: %1$s, %2$s, at %3$s</string>
+
+    <string name="time_picker_heading">Select time</string>
+    <string name="time_picker_confirm">OK</string>
+    <string name="time_picker_cancel">Cancel</string>
+    <string name="time_picker_hour_grid_label">Hour (24-hour)</string>
+    <string name="time_picker_minute_grid_label">Minute (5-minute steps)</string>
+    <string name="time_picker_hour_label">Hour</string>
+    <string name="time_picker_minute_label">Minute</string>
+    <string name="time_picker_keyboard_toggle">Switch to keyboard input</string>
+    <string name="time_picker_grid_toggle">Switch to grid selection</string>
+    <string name="time_picker_hour_cd">Hour %s</string>
+    <string name="time_picker_minute_cd">%s minutes</string>
+
+    <string name="channel_alarm_name">Alarm ringing</string>
+    <string name="channel_alarm_description">Full-screen alert while a reminder is ringing</string>
+    <string name="channel_missed_name">Missed reminder</string>
+    <string name="channel_missed_description">Notification for reminders that were not answered</string>
+    <string name="notification_action_snooze">Snooze…</string>
+    <string name="notification_action_dismiss">Dismiss</string>
+    <string name="notification_missed_text">Missed reminder · %s</string>
+
+    <string name="reminder_card_switch_cd">Enable %s</string>
+    <string name="reminder_card_snoozed_note">Snoozed — original time %s</string>
+
+    <string name="permission_banner_message">Exact alarms are off; reminders may ring late.</string>
+    <string name="permission_banner_action">Fix</string>
+
+    <string name="home_settings_cd">Settings</string>
+    <string name="home_section_today">Today</string>
+    <string name="home_section_upcoming">Upcoming</string>
+    <string name="home_section_disabled">Disabled</string>
+    <string name="home_empty_title">You haven\'t made a reminder yet</string>
+    <string name="home_empty_body">Set a reminder once for rent, a bill or a daily pill; ⁨روزبان⁩ will remind you right on time.</string>
+    <string name="home_empty_cta">Create your first reminder</string>
+    <string name="home_fab">New reminder</string>
+    <string name="home_undo_message">Reminder deleted</string>
+    <string name="home_undo_action">Undo</string>
+    <string name="home_when_format">%1$s, %2$s</string>
+    <string name="home_once_in_past_message">This reminder\'s time has passed</string>
+
+    <string name="date_picker_heading">Select date</string>
+    <string name="date_picker_month_year">%1$s %2$s</string>
+    <string name="date_picker_prev_month_cd">Previous month</string>
+    <string name="date_picker_next_month_cd">Next month</string>
+
+    <string name="day_of_month_sheet_title">Day of month</string>
+    <string name="day_of_month_cd">Day %s</string>
+    <string name="day_of_month_helper">Each month rings on its last day: 31, 30 or 29 days</string>
+    <string name="day_last_option">Last day of the month</string>
+    <string name="day_last_label">Last day of each month</string>
+
+    <string name="next_ring_prefix">Next ring: </string>
+    <string name="next_ring_none">No time set yet</string>
+
+    <string name="editor_title_new">New reminder</string>
+    <string name="editor_title_edit">Edit reminder</string>
+    <string name="editor_close_cd">Close</string>
+    <string name="editor_delete_cd">Delete reminder</string>
+    <string name="editor_field_title_label">Title</string>
+    <string name="editor_field_title_placeholder">e.g. Rent</string>
+    <string name="editor_error_title_required">Enter a title for the reminder</string>
+    <string name="editor_error_title_too_long">The reminder title is too long</string>
+    <string name="editor_field_description_label">Description</string>
+    <string name="editor_field_description_placeholder">Description (optional)</string>
+    <string name="editor_error_description_too_long">The description is too long</string>
+    <string name="editor_frequency_legend">Repeat</string>
+    <string name="editor_weekday_legend">Days of the week</string>
+    <string name="editor_error_weekly_no_day">Select at least one day of the week</string>
+    <string name="editor_field_day_label">Day of month</string>
+    <string name="editor_error_monthly_day_invalid">Choose a valid day of month</string>
+    <string name="editor_day_of_month_value">Day %s of every month</string>
+    <string name="editor_pick_day_cd">Choose day of month</string>
+    <string name="editor_monthly_short_note">In shorter months, the last day of the month</string>
+    <string name="editor_day_last_note">31, 30 or 29 days, depending on the month</string>
+    <string name="editor_field_date_label">Date</string>
+    <string name="editor_field_start_date_label">Start date</string>
+    <string name="editor_open_calendar_cd">Open calendar</string>
+    <string name="editor_field_time_label">Time</string>
+    <string name="editor_pick_time_cd">Choose time</string>
+    <string name="editor_next_ring_value">%1$s, at %2$s</string>
+    <string name="editor_error_once_in_past">This time has already passed; choose another date or time</string>
+    <string name="editor_save">Save</string>
+    <string name="editor_delete_dialog_title">Delete reminder?</string>
+    <string name="editor_delete_dialog_message">This reminder will be permanently deleted.</string>
+    <string name="editor_delete_dialog_confirm">Delete</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="settings_back_cd">Back</string>
+    <string name="settings_theme_label">Theme</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_snooze_label">Default snooze</string>
+    <string name="settings_language_label">Language</string>
+    <string name="settings_language_fa">فارسی</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_permission_notifications">Notifications</string>
+    <string name="settings_permission_exact_alarms">Exact alarms</string>
+    <string name="settings_permission_full_screen">Full-screen alerts</string>
+    <string name="settings_permission_granted">Granted</string>
+    <string name="settings_permission_denied">Off</string>
+    <string name="settings_permission_not_needed">Not needed</string>
+    <string name="settings_version_label">Version %s</string>
+    <string name="settings_license_label">Vazirmatn font license</string>
+    <string name="settings_license_close">Close</string>
+
+    <string name="onboarding_allow">Allow</string>
+    <string name="onboarding_later">Later</string>
+    <string name="onboarding_step_counter">Step %1$s of %2$s</string>
+    <string name="onboarding_open_settings">Open settings</string>
+    <string name="onboarding_notifications_reason">⁨روزبان⁩ can\'t show reminders without notifications. Allow them so you never miss one.</string>
+    <string name="onboarding_exact_alarms_reason">For reminders to ring exactly on time, ⁨روزبان⁩ needs exact alarms turned on in system settings.</string>
+    <string name="onboarding_full_screen_reason">To show the alarm screen even on a locked phone, ⁨روزبان⁩ needs the full-screen alert permission.</string>
+
+    <string name="whats_new_title">What\'s new in version %s</string>
+    <string name="whats_new_item_1">Adding a receipt from the archive menu works</string>
+    <string name="whats_new_item_2">\"Mark unpaid\" moved to the top menu</string>
+    <string name="whats_new_item_3">Small improvements and more stability</string>
+    <string name="whats_new_dismiss">Got it</string>
+
+    <!-- v1.1 — Finance (TECHNICAL-v1.1.md §12). -->
+
+    <!-- v1.1 — Editor FinanceSection (TECHNICAL-v1.1.md §11-§12, boards 60-69). -->
+
+    <string-array name="jalali_months">
+        <item>Farvardin</item>
+        <item>Ordibehesht</item>
+        <item>Khordad</item>
+        <item>Tir</item>
+        <item>Mordad</item>
+        <item>Shahrivar</item>
+        <item>Mehr</item>
+        <item>Aban</item>
+        <item>Azar</item>
+        <item>Dey</item>
+        <item>Bahman</item>
+        <item>Esfand</item>
+    </string-array>
+
+    <string-array name="weekdays_long">
+        <item>Sat</item>
+        <item>Sun</item>
+        <item>Mon</item>
+        <item>Tue</item>
+        <item>Wed</item>
+        <item>Thu</item>
+        <item>Fri</item>
+    </string-array>
+
+    <string-array name="weekdays_short">
+        <item>Sa</item>
+        <item>Su</item>
+        <item>Mo</item>
+        <item>Tu</item>
+        <item>We</item>
+        <item>Th</item>
+        <item>Fr</item>
+    </string-array>
+    <string name="loan_done_title">All installments paid 🎉</string>
+    <string name="loan_done_text">%1$s: %2$s of %3$s installments paid. Turn off this reminder? Payments stay in the archive.</string>
+    <string name="loan_done_confirm">End reminder</string>
+    <string name="section_finished">Finished installments</string>
+    <string name="finished_card_line">All %1$s installments paid</string>
+    <string name="finished_card_button">End</string>
+    <string name="loan_ended">Reminder ended</string>
+</resources>

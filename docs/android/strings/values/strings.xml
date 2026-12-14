@@ -1,0 +1,195 @@
+<resources>
+    <string name="app_name" translatable="false">روزبان</string>
+
+    <string name="today">امروز</string>
+    <string name="tomorrow">فردا</string>
+
+    <string name="long_press_hint">برای بستن، نگه دارید</string>
+    <string name="long_press_action">بستن زنگ</string>
+
+    <string name="alarm_header">روزبان · یادآور</string>
+    <string name="alarm_time_cd">ساعت %s</string>
+    <string name="alarm_snooze">تعویق…</string>
+    <string name="frequency_once">یک‌بار</string>
+    <string name="frequency_daily">روزانه</string>
+    <string name="frequency_weekly">هفتگی</string>
+    <string name="frequency_monthly">ماهانه</string>
+
+    <string name="snooze_sheet_cd">تعویق یادآور</string>
+    <string name="snooze_sheet_title">تعویق تا…</string>
+    <string name="snooze_preset_5">۵ دقیقه</string>
+    <string name="snooze_preset_10">۱۰ دقیقه</string>
+    <string name="snooze_preset_15">۱۵ دقیقه</string>
+    <string name="snooze_preset_30">۳۰ دقیقه</string>
+    <string name="snooze_preset_60">۱ ساعت</string>
+    <string name="snooze_custom_row">زمان دلخواه…</string>
+
+    <string name="custom_snooze_heading">تعویق تا ساعت</string>
+    <string name="custom_snooze_confirm">تعویق</string>
+    <string name="custom_snooze_note">زنگ دوباره: %1$s، %2$s، ساعت %3$s</string>
+
+    <string name="time_picker_heading">انتخاب ساعت</string>
+    <string name="time_picker_confirm">تأیید</string>
+    <string name="time_picker_cancel">انصراف</string>
+    <string name="time_picker_hour_grid_label">ساعت (۲۴ساعته)</string>
+    <string name="time_picker_minute_grid_label">دقیقه (گام ۵ دقیقه‌ای)</string>
+    <string name="time_picker_hour_label">ساعت</string>
+    <string name="time_picker_minute_label">دقیقه</string>
+    <string name="time_picker_keyboard_toggle">ورود ساعت با صفحه‌کلید</string>
+    <string name="time_picker_grid_toggle">انتخاب ساعت از جدول</string>
+    <string name="time_picker_hour_cd">ساعت %s</string>
+    <string name="time_picker_minute_cd">%s دقیقه</string>
+
+    <string name="channel_alarm_name">زنگ یادآور</string>
+    <string name="channel_alarm_description">اعلان تمام‌صفحه هنگام به‌صدادرآمدن یادآور</string>
+    <string name="channel_missed_name">یادآور از دست رفته</string>
+    <string name="channel_missed_description">اعلان یادآورهایی که پاسخ داده نشدند</string>
+    <string name="notification_action_snooze">تعویق…</string>
+    <string name="notification_action_dismiss">بستن</string>
+    <string name="notification_missed_text">یادآور از دست رفته · %s</string>
+
+    <string name="reminder_card_switch_cd">فعال بودن %s</string>
+    <string name="reminder_card_snoozed_note">به تعویق افتاد — زمان اصلی %s</string>
+
+    <string name="permission_banner_message">زنگ دقیق خاموش است؛ یادآورها ممکن است دیر به صدا درآیند.</string>
+    <string name="permission_banner_action">تنظیم</string>
+
+    <string name="home_settings_cd">تنظیمات</string>
+    <string name="home_section_today">امروز</string>
+    <string name="home_section_upcoming">پیش‌رو</string>
+    <string name="home_section_disabled">غیرفعال</string>
+    <string name="home_empty_title">هنوز یادآوری نساخته‌اید</string>
+    <string name="home_empty_body">اجاره، قسط یا داروی روزانه را یک بار ثبت کنید؛ روزبان سرِ وقت خبرتان می‌کند.</string>
+    <string name="home_empty_cta">ساخت اولین یادآور</string>
+    <string name="home_fab">یادآور جدید</string>
+    <string name="home_undo_message">یادآور حذف شد</string>
+    <string name="home_undo_action">بازگردانی</string>
+    <string name="home_when_format">%1$s، %2$s</string>
+    <string name="home_once_in_past_message">زمان این یادآور گذشته است</string>
+
+    <string name="date_picker_heading">انتخاب تاریخ</string>
+    <string name="date_picker_month_year">%1$s %2$s</string>
+    <string name="date_picker_prev_month_cd">ماه قبل</string>
+    <string name="date_picker_next_month_cd">ماه بعد</string>
+
+    <string name="day_of_month_sheet_title">روز ماه</string>
+    <string name="day_of_month_cd">روز %s</string>
+    <string name="day_of_month_helper">هر ماه در روز آخرش زنگ می‌زند: ۳۱ یا ۳۰ یا ۲۹ روز</string>
+    <string name="day_last_option">آخرین روز ماه</string>
+    <string name="day_last_label">آخرین روز هر ماه</string>
+
+    <string name="next_ring_prefix">زنگ بعدی: </string>
+    <string name="next_ring_none">هنوز زمانی مشخص نشده</string>
+
+    <string name="editor_title_new">یادآور جدید</string>
+    <string name="editor_title_edit">ویرایش یادآور</string>
+    <string name="editor_close_cd">بستن</string>
+    <string name="editor_delete_cd">حذف یادآور</string>
+    <string name="editor_field_title_label">عنوان</string>
+    <string name="editor_field_title_placeholder">مثلاً اجاره خانه</string>
+    <string name="editor_error_title_required">عنوان یادآور را وارد کنید</string>
+    <string name="editor_error_title_too_long">عنوان یادآور خیلی طولانی است</string>
+    <string name="editor_field_description_label">توضیحات</string>
+    <string name="editor_field_description_placeholder">توضیحات (اختیاری)</string>
+    <string name="editor_error_description_too_long">توضیحات خیلی طولانی است</string>
+    <string name="editor_frequency_legend">تکرار</string>
+    <string name="editor_weekday_legend">روزهای هفته</string>
+    <string name="editor_error_weekly_no_day">دست‌کم یک روز هفته را انتخاب کنید</string>
+    <string name="editor_field_day_label">روز ماه</string>
+    <string name="editor_error_monthly_day_invalid">روز ماه را به‌درستی انتخاب کنید</string>
+    <string name="editor_day_of_month_value">روز %s هر ماه</string>
+    <string name="editor_pick_day_cd">انتخاب روز ماه</string>
+    <string name="editor_monthly_short_note">در ماه‌های کوتاه‌تر، روز آخر ماه</string>
+    <string name="editor_day_last_note">۳۱ یا ۳۰ یا ۲۹ روز، بسته به ماه</string>
+    <string name="editor_field_date_label">تاریخ</string>
+    <string name="editor_field_start_date_label">تاریخ شروع</string>
+    <string name="editor_open_calendar_cd">باز کردن تقویم</string>
+    <string name="editor_field_time_label">ساعت</string>
+    <string name="editor_pick_time_cd">انتخاب ساعت</string>
+    <string name="editor_next_ring_value">%1$s، ساعت %2$s</string>
+    <string name="editor_error_once_in_past">این زمان گذشته است؛ تاریخ یا ساعت دیگری انتخاب کنید</string>
+    <string name="editor_save">ذخیره</string>
+    <string name="editor_delete_dialog_title">حذف یادآور؟</string>
+    <string name="editor_delete_dialog_message">این یادآور برای همیشه حذف می‌شود.</string>
+    <string name="editor_delete_dialog_confirm">حذف</string>
+
+    <string name="settings_title">تنظیمات</string>
+    <string name="settings_back_cd">بازگشت</string>
+    <string name="settings_theme_label">پوسته</string>
+    <string name="settings_theme_system">سیستم</string>
+    <string name="settings_theme_light">روشن</string>
+    <string name="settings_theme_dark">تاریک</string>
+    <string name="settings_snooze_label">تعویق پیش‌فرض</string>
+    <string name="settings_language_label">زبان</string>
+    <string name="settings_language_fa">فارسی</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_permission_notifications">اعلان‌ها</string>
+    <string name="settings_permission_exact_alarms">زنگ دقیق</string>
+    <string name="settings_permission_full_screen">زنگ تمام‌صفحه</string>
+    <string name="settings_permission_granted">فعال</string>
+    <string name="settings_permission_denied">خاموش</string>
+    <string name="settings_permission_not_needed">لازم نیست</string>
+    <string name="settings_version_label">نسخه %s</string>
+    <string name="settings_license_label">مجوز فونت Vazirmatn</string>
+    <string name="settings_license_close">بستن</string>
+
+    <string name="onboarding_allow">اجازه دادن</string>
+    <string name="onboarding_later">بعداً</string>
+    <string name="onboarding_step_counter">مرحلهٔ %1$s از %2$s</string>
+    <string name="onboarding_open_settings">باز کردن تنظیمات</string>
+    <string name="onboarding_notifications_reason">روزبان بدون اعلان نمی‌تواند یادآورها را نشان دهد. اجازه اعلان را بدهید تا هیچ یادآوری را از دست ندهید.</string>
+    <string name="onboarding_exact_alarms_reason">برای اینکه یادآورها دقیقاً سر وقت به صدا درآیند، روزبان باید زنگ دقیق را در تنظیمات سیستم فعال کند.</string>
+    <string name="onboarding_full_screen_reason">برای نمایش صفحه زنگ حتی روی گوشی قفل‌شده، روزبان به مجوز نمایش تمام‌صفحه نیاز دارد.</string>
+
+    <string name="whats_new_title">تازه‌های نسخه %s</string>
+    <string name="whats_new_item_1">افزودن رسید از منوی بایگانی درست شد</string>
+    <string name="whats_new_item_2">«علامت پرداخت‌نشده» به منوی بالای صفحه رفت</string>
+    <string name="whats_new_item_3">بهبودهای کوچک و پایداری بیشتر</string>
+    <string name="whats_new_dismiss">متوجه شدم</string>
+
+    <!-- v1.1 — Finance (TECHNICAL-v1.1.md §12). -->
+
+    <!-- v1.1 — Editor FinanceSection (TECHNICAL-v1.1.md §11-§12, boards 60-69). -->
+
+    <string-array name="jalali_months">
+        <item>فروردین</item>
+        <item>اردیبهشت</item>
+        <item>خرداد</item>
+        <item>تیر</item>
+        <item>مرداد</item>
+        <item>شهریور</item>
+        <item>مهر</item>
+        <item>آبان</item>
+        <item>آذر</item>
+        <item>دی</item>
+        <item>بهمن</item>
+        <item>اسفند</item>
+    </string-array>
+
+    <string-array name="weekdays_long">
+        <item>شنبه</item>
+        <item>یکشنبه</item>
+        <item>دوشنبه</item>
+        <item>سه‌شنبه</item>
+        <item>چهارشنبه</item>
+        <item>پنج‌شنبه</item>
+        <item>جمعه</item>
+    </string-array>
+
+    <string-array name="weekdays_short">
+        <item>ش</item>
+        <item>ی</item>
+        <item>د</item>
+        <item>س</item>
+        <item>چ</item>
+        <item>پ</item>
+        <item>ج</item>
+    </string-array>
+    <string name="loan_done_title">همهٔ اقساط پرداخت شد 🎉</string>
+    <string name="loan_done_text">%1$s: %2$s از %3$s قسط پرداخت شد. یادآور غیرفعال شود؟ پرداخت‌ها در بایگانی می‌مانند.</string>
+    <string name="loan_done_confirm">پایان یادآور</string>
+    <string name="section_finished">اقساط تمام‌شده</string>
+    <string name="finished_card_line">همهٔ %1$s قسط پرداخت شد</string>
+    <string name="finished_card_button">پایان</string>
+    <string name="loan_ended">یادآور به پایان رسید</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v1.1 month summary screen (TECHNICAL-v1.1.md §6, §11 Summary, boards 80-87) -->
+<resources>
+    <string name="summary_title">Month summary</string>
+    <string name="summary_tab_this">This month · %1$s</string>
+    <string name="summary_tab_next">Next month · %1$s</string>
+    <string name="summary_total_title_this">Total expenses of %1$s</string>
+    <string name="summary_total_title_next">Total expenses of %1$s — forecast</string>
+    <string name="summary_tile_paid">Paid</string>
+    <string name="summary_tile_remaining">Remaining</string>
+    <string name="summary_tile_overdue_this">Overdue this month</string>
+    <string name="summary_tile_overdue_this_note">Part of remaining</string>
+    <string name="summary_tile_carried">Overdue from earlier months</string>
+    <string name="summary_tile_carried_note">Not part of %1$s\'s total</string>
+    <string name="summary_tile_carried_unknown">Known after %1$s ends</string>
+    <string name="summary_dash">—</string>
+    <string name="summary_received_title">Received checks</string>
+    <string name="summary_received_empty">No received checks in %1$s</string>
+    <string name="summary_received_item">%1$s · %2$s</string>
+    <string name="summary_received_unit">Toman · incoming</string>
+    <string name="summary_category_title">By category</string>
+    <string name="summary_list_title">Payments of %1$s</string>
+    <string name="summary_row_installment_title">%1$s, %2$s of %3$s</string>
+    <string name="summary_row_paid_status">Paid, %1$s</string>
+    <string name="summary_row_overdue_status">%1$s · Due %2$s</string>
+    <string name="summary_row_due_today_status">Due today, %1$s</string>
+    <string name="summary_empty_title">No payments in %1$s</string>
+    <string name="summary_empty_body">Installments, checks, rent and expenses with a financial reminder show up here with the month\'s totals.</string>
+    <string name="summary_empty_cta">Add a financial reminder</string>
+    <string name="summary_forecast_title">Forecast, %1$s</string>
+    <string name="summary_page_cd">%1$s: %2$s Toman remaining</string>
+    <string name="summary_pager_dots_cd">Page %1$s of %2$s</string>
+</resources>

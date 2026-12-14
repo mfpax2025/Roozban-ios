@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings v1.4 section layout (TECHNICAL-v1.4.md §7.2, §11, boards 240-243/250/251). -->
+<resources>
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_section_sound">Alarm</string>
+    <string name="settings_section_finance">Financial reminders</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_section_permissions">Permissions</string>
+    <string name="settings_permission_overlay">Display over other apps</string>
+    <string name="settings_permission_off_optional">Off · Optional</string>
+    <string name="settings_recheck_button">Recheck permissions</string>
+    <string name="settings_recheck_dialog_title">All permissions are on</string>
+    <string name="settings_recheck_dialog_body">Notifications, exact alarms, full-screen alerts and display over other apps are all on.</string>
+    <string name="settings_recheck_dialog_confirm">OK</string>
+    <string name="settings_confirm_sound">Confirmation sound</string>
+    <string name="settings_confirm_sound_sub">A short sound when you mark something paid</string>
+</resources>

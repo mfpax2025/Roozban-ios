@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v1.2 photo attachments — editor row (TECHNICAL-v1.2.md §6, §10, §11; boards 120-125). -->
+<resources>
+    <string name="photos_section_title">تصاویر</string>
+    <string name="photos_count">%1$s از %2$s</string>
+    <string name="photos_count_cd">%1$s تصویر از حداکثر %2$s</string>
+    <string name="photos_add">افزودن\nتصویر</string>
+    <string name="photos_add_cd">افزودن تصویر</string>
+    <string name="photos_remove_cd">حذف تصویر %1$s</string>
+    <string name="photos_hint_empty">حداکثر %1$s تصویر — رسید، چک یا قرارداد</string>
+    <string name="photos_max">حداکثر %s تصویر</string>
+    <string name="photo_unavailable">تصویر در دسترس نیست</string>
+    <!-- Add-photo sheet (boards 126/127, component AddPhotoSheet) and storage (TECHNICAL-v1.2.md §6.4, §11). -->
+    <string name="add_photo_title">افزودن تصویر</string>
+    <string name="add_photo_free">%1$s جای خالی از %2$s</string>
+    <string name="add_photo_camera">دوربین</string>
+    <string name="add_photo_gallery">انتخاب از گالری</string>
+    <string name="add_photo_saved_in">ذخیره در:</string>
+    <string name="add_photo_change">تغییر</string>
+    <string name="photo_saved_internal">در داخل برنامه ذخیره شد</string>
+    <string name="photo_gallery_rationale">برای ذخیرهٔ تصویر در گالری گوشی، اجازهٔ دسترسی به حافظه لازم است.</string>
+    <string name="settings_photo_storage">محل ذخیرهٔ تصاویر</string>
+    <string name="settings_photo_internal">داخل برنامه</string>
+    <string name="settings_photo_gallery">گالری گوشی</string>
+    <string name="settings_photo_note">با حذف برنامه، تصاویر داخل برنامه هم حذف می‌شوند.</string>
+    <!-- Photo viewer (TECHNICAL-v1.2.md §6.5, §10, §11; boards 130-133, component PhotoViewer). -->
+    <string name="photo_viewer_close_cd">بستن</string>
+    <string name="photo_viewer_share_cd">اشتراک‌گذاری تصویر</string>
+    <string name="photo_viewer_delete_cd">حذف تصویر</string>
+    <string name="photo_viewer_position">%1$s از %2$s</string>
+    <string name="photo_viewer_position_cd">تصویر %1$s از %2$s</string>
+    <string name="photo_source_gallery">از گالری گوشی</string>
+    <string name="photo_delete_reminder">این تصویر از یادآور حذف شود؟</string>
+    <string name="photo_delete_payment">این تصویر از پرداخت حذف شود؟</string>
+    <string name="photo_delete_gallery_note">نسخهٔ گالری گوشی پاک نمی‌شود.</string>
+    <!-- 📎 attachment badges on Home cards and archive rows (TECHNICAL-v1.2.md §10, boards 138/139). -->
+    <string name="attachment_count_cd">%1$s تصویر پیوست</string>
+</resources>

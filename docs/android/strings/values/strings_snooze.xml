@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v1.2 flexible snooze sheet (TECHNICAL-v1.2.md §5, §10, §11; split from strings.xml) -->
+<resources>
+    <string name="snooze_preset_120">۲ ساعت</string>
+    <string name="snooze_preset_180">۳ ساعت</string>
+    <string name="snooze_preset_360">۶ ساعت</string>
+    <string name="snooze_preset_720">۱۲ ساعت</string>
+    <string name="snooze_preset_1440">۲۴ ساعت</string>
+    <string name="snooze_preset_tomorrow">فردا همین ساعت</string>
+    <string name="snooze_until">تا %s</string>
+    <string name="snooze_duration_title">مدت دلخواه…</string>
+    <string name="snooze_duration_subtitle">تا ۲۴ ساعت، با گام ۵ دقیقه</string>
+    <string name="snooze_time_title">ساعت دلخواه…</string>
+    <string name="snooze_time_subtitle">امروز یا فردا، تا ۲۴ ساعت بعد</string>
+    <string name="snooze_confirm_today">تعویق تا ساعت %s</string>
+    <string name="snooze_confirm_tomorrow">تعویق تا فردا، %s</string>
+    <string name="snooze_note_equal">زنگ عادیِ بعدی هم %s است</string>
+    <string name="snooze_note_earlier">زنگ عادیِ بعدی زودتر است: %s</string>
+    <string name="snooze_max">حداکثر ۲۴ ساعت</string>
+    <string name="snooze_missed_chip">یادآور از دست رفته، ساعت %s</string>
+    <string name="duration_dialog_title">مدت دلخواه</string>
+    <string name="duration_dialog_subtitle">%1$s، زنگِ ساعت %2$s</string>
+    <string name="duration_hour_label">ساعت</string>
+    <string name="duration_minute_label">دقیقه</string>
+    <string name="duration_hour_range">۰ تا ۲۴</string>
+    <string name="duration_minute_range">گام ۵ دقیقه</string>
+    <string name="duration_hour_inc_cd">افزودن یک ساعت</string>
+    <string name="duration_hour_dec_cd">کم کردن یک ساعت</string>
+    <string name="duration_minute_inc_cd">افزودن ۵ دقیقه</string>
+    <string name="duration_minute_dec_cd">کم کردن ۵ دقیقه</string>
+    <string name="duration_result">زنگ دوباره: %1$s، %2$s</string>
+</resources>
