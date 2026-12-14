@@ -1,6 +1,6 @@
 # روزبان for iPhone — Implementation Plan, Track A (iOS 1.0.0 debug in Expo Go)
 
-34 phases in 6 groups (IA–IF). Every phase runs in a **new session**. A gate closes every group;
+36 phases in 6 groups (IA–IF). Every phase runs in a **new session**. A gate closes every group;
 gates are checked **on your iPhone in Expo Go**.
 
 `docs/ios/TECHNICAL-iOS.md` = what to build · `.claude/skills/roozban-ios/SKILL.md` = how to work ·
@@ -68,7 +68,9 @@ Commits: `Phase iOS-NN — <title>`. Every phase ≤ 200 production lines and en
 | iOS-16b | Home screen, cards wiring & snackbars | ID | Sonnet | `/clear` | done |
 | iOS-17 | Month pager | ID | Sonnet | `/clear` | done |
 | iOS-18 | Jalali date picker & 24-hour time picker | ID | Sonnet | `/clear` | done |
-| iOS-19 | Editor: base, frequencies, last day, sound | ID | Sonnet | `/compact` | todo |
+| iOS-19a | Editor form logic: validation, preview, useEditor | ID | Sonnet | `/clear` | done |
+| iOS-19b | Editor parts: fields, frequency, last-day sheet, sound | ID | Sonnet | `/clear` | todo |
+| iOS-19c | Editor screen, routes & Home entry points, delete undo | ID | Sonnet | `/compact` | todo |
 | iOS-20 | Editor: financial section & validation | ID | Opus | `/clear` | todo |
 | — | **Gate ID — Home and editor** | | | `/clear` | todo |
 | iOS-21 | Photo pipeline | IE | Opus | `/compact` | todo |
@@ -508,20 +510,30 @@ Grid from the Jalali engine; Saturday first. Match 34–37. End with the Done bl
 "Next session: /clear".
 ```
 
-## iOS-19 — Editor: base, frequencies, last day, sound · Sonnet · After: `/compact`
+## iOS-19a — Editor form logic: validation, preview, useEditor · Sonnet · After: `/clear`
 
-**Read:** TECHNICAL-iOS §12 (Editor); Android v1.0 §10.2, corrections C2, C4, v1.4 §4.1, §5,
-v1.5 R9 (checkbox under the grid). **Design:** `docs/android/design/20`–`33`;
-`docs/android/v1.4/design/220`–`227` (with R9 layout).
-**Build:** `app/editor/new.tsx`, `[id].tsx`, `useEditor()`: title, description, frequency segmented,
-weekday chips, day-of-month sheet with «آخرین روز ماه» checkbox, date/time fields, «صدای زنگ» switch,
-next-ring line, validation (title, weekly day, Once in the past), save, delete with confirmation +
-undo on Home.
-**Tests:** validation rules; preview text for each frequency; LD01–LD06 labels/next ring.
+**Read:** TECHNICAL-iOS §12 (Editor); Android v1.0 §10.2, C2, C4, v1.4 §4.1, §5.
+**Build:** `domain/editor/draft.ts` (form state, validation, next ring, form ↔ Reminder), `ui/editor/editorText.ts`
+(day label, «زنگ بعدی» value, errors), `useEditor()` (load, save, delete through the use cases), the Home hand-off
+`pendingDelete.ts`.
+**Tests:** validation rules; preview for each frequency; LD01–LD06 labels / next ring; `useEditor` save and delete.
+
+## iOS-19b — Editor parts: fields, frequency, last-day sheet, sound · Sonnet · After: `/clear`
+
+**Design:** `docs/android/design/20`–`27`, `32`, `33`; `docs/android/v1.4/design/220`–`227` (with v1.5 R9 layout).
+**Build:** `BoxField` (label on the border, error, note), `FrequencyTabs`, `WeekdayChips`, `DayOfMonthSheet`
+(«آخرین روز ماه» checkbox under the 1–31 grid, stored as 31), `SoundRow`, `NextRingLine`, editor icons, the new i18n key `editor_monthly_helper` (C2).
+**Tests:** each part (board order, checkbox ↔ day 31, helper texts, switch).
+
+## iOS-19c — Editor screen, routes & Home entry points, delete undo · Sonnet · After: `/compact`
+
+**Build:** `EditorScreen` + `app/editor/new.tsx`, `[id].tsx` (date/time pickers, save, delete with confirmation),
+Home: FAB «یادآور جدید», empty-state button, card tap → editor, «یادآور حذف شد» + undo. The financial section is iOS-20.
+**Tests:** editor screen flows (error board 32, Once, Weekly, Monthly last day, edit + delete, English); Home entry points and delete undo.
 
 **Prompt**
 ```
-Use the roozban-ios skill. Run Phase iOS-19 from docs/ios/PLAN-iOS.md.
+Use the roozban-ios skill. Run Phase iOS-19c from docs/ios/PLAN-iOS.md.
 «آخرین روز ماه» is a checkbox under the 1–31 grid (stored as 31). Match the editor boards.
 End with the Done block and "Next session: /compact".
 ```

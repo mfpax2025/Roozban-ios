@@ -51,3 +51,4 @@ spec unless the difference blocks the phase (then ERROR). Reviewed before Track 
 | iOS-17 | Overdue chip «۳ معوق» from MonthSummary | MonthSummary has amounts only, no count; the chip number is the length of Home's overdue section (3 in fixture F = same rows) | app/index.tsx, src/ui/home/summaryText.ts | open — confirm |
 | iOS-17 | Boards 50/51 card | no PNG comparison tool: built from the board's layout by eye/spec (primaryContainer card, headlineMedium amount ≈ board's larger size, 8 pt progress track, chevron flipped in Persian); pager sits in the list header | src/ui/home/SummaryPager.tsx | open — confirm on device |
 | iOS-17 | §17 pager-view row | `react-native-pager-view` 9.0.7 installed (no config plugin) and added to §17; Jest maps it to `test/helpers/pagerViewMock.tsx` | package.json, jest.config.js | done |
+| iOS-19 | one phase | split into 19a/19b/19c (line cap; 19a form logic, 19b editor parts, 19c screen + Home) | PLAN-iOS.md | done |
