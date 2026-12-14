@@ -49,6 +49,7 @@ describe('Home screen (boards 10, 50–55)', () => {
     await waitFor(() => expect(screen.queryByText('۲ روز تأخیر')).toBeNull());
     await fireEvent.press(screen.getByText('بازگردانی'));
     expect(await screen.findByText('۲ روز تأخیر')).toBeTruthy();
+    expect(screen.getAllByText('پرداخت شد')).toHaveLength(4); // AN03: P6 is back in its section, payable again
   });
 
   it('HP03: the pager shows this month, and tapping the forecast page opens summary/1405-08', async () => {
