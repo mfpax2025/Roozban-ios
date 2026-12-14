@@ -11,6 +11,8 @@ import { CATEGORIES, CATEGORY_ICON, categoryName, monthLabel } from '../../src/u
 import { CategoryBar } from '../../src/ui/archive/CategoryBar';
 import { Icon } from '../../src/ui/icons/Icon';
 import { ItemRow } from '../../src/ui/summary/ItemRow';
+import { ReceivedCard } from '../../src/ui/summary/ReceivedCard';
+import { TotalsCard } from '../../src/ui/summary/TotalsCard';
 import { useSummary } from '../../src/ui/summary/useSummary';
 import { ymOf } from '../../src/ui/home/summaryText';
 import { shapes, spacing, typography, useTheme } from '../../src/ui/theme';
@@ -50,6 +52,8 @@ export default function Summary() {
         <ArchiveEmpty icon="wallet" title={t('summary_empty_title', name(page))} body={t('summary_empty_body')} action={t('summary_empty_cta')} onShowAll={() => router.push('/editor/new')} />
       ) : (
         <ScrollView contentContainerStyle={{ gap: 16, padding: spacing.screenPadding }}>
+          <TotalsCard s={s} forecast={page === 1} month={label(page)} name={name(page)} thisName={name(0)} />
+          <ReceivedCard s={s} name={name(page)} />
           <View style={{ gap: 16, padding: spacing.screenPadding, borderRadius: shapes.large, backgroundColor: colors.surfaceContainerLow }}>
             <Text accessibilityRole="header" style={[typography.titleSmall, { color: colors.onSurface }]}>{t('summary_category_title')}</Text>
             {CATEGORIES.map((c) => <CategoryBar key={c} label={categoryName(c)} value={s.byCategory[c]} max={max} icon={CATEGORY_ICON[c]} />)}
