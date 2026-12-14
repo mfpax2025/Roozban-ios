@@ -1,6 +1,6 @@
 # روزبان for iPhone — Implementation Plan, Track A (iOS 1.0.0 debug in Expo Go)
 
-37 phases in 6 groups (IA–IF). Every phase runs in a **new session**. A gate closes every group;
+38 phases in 6 groups (IA–IF). Every phase runs in a **new session**. A gate closes every group;
 gates are checked **on your iPhone in Expo Go**.
 
 `docs/ios/TECHNICAL-iOS.md` = what to build · `.claude/skills/roozban-ios/SKILL.md` = how to work ·
@@ -75,7 +75,8 @@ Commits: `Phase iOS-NN — <title>`. Every phase ≤ 200 production lines and en
 | iOS-20b | Editor financial section UI & L12 dialog | ID | Opus | `/clear` | done |
 | — | **Gate ID — Home and editor** | | | `/clear` | PC checks done; device check deferred |
 | iOS-21 | Photo pipeline | IE | Opus | `/compact` | done |
-| iOS-22 | Photos section & viewer | IE | Sonnet | `/clear` | todo |
+| iOS-22a | Photos section, add sheet & editor wiring | IE | Sonnet | `/compact` | done |
+| iOS-22b | Photo viewer: pager, zoom, share, delete | IE | Sonnet | `/clear` | todo |
 | iOS-23 | Archive: tabs, rows, menu, receipts | IE | Sonnet | `/compact` | todo |
 | iOS-24 | Payment detail | IE | Sonnet | `/clear` | todo |
 | iOS-25 | Monthly summary screen | IE | Sonnet | `/clear` | todo |
@@ -599,19 +600,34 @@ Every photo is re-encoded; launchers live at screen level (TECHNICAL-iOS §11, I
 End with the Done block and "Next session: /compact".
 ```
 
-## iOS-22 — Photos section & viewer · Sonnet · After: `/clear`
+## iOS-22a — Photos section, add sheet & editor wiring · Sonnet · After: `/compact`
 
-**Read:** TECHNICAL-iOS §11 (Viewer); Android W3. **Design:** `docs/android/v1.2/design/120`–`133`.
-**Build:** `PhotosSection` («تصاویر», «n از ۱۰», thumbnails with ✕, add tile, add sheet with
-camera/library and «ذخیره در: …»), `PhotoViewer` (pager in RTL order, pinch-zoom, share, delete with
-owner wording); editor uses it (Existing and Pending owners).
-**Tests:** section presentation (counter, disabled at 10); pending owner attaches after save.
+**Read:** TECHNICAL-iOS §11; Android W3. **Design:** `docs/android/v1.2/design/120`–`127`.
+**Build:** `PhotosSection` («تصاویر», «n از ۱۰», thumbnails with ✕, add tile disabled at 10, hint), `AddPhotoSheet`
+(camera/library requests, «ذخیره در: …»; only requests a launch — the screen launches), `useEditorPhotos`
+(Existing owner for saved reminders, Pending owner attached after Save), editor wiring, «در داخل برنامه ذخیره شد»
+snackbar, `restorePhotos` on delete-undo.
+**Tests:** section presentation (counter, disabled at 10); pending owner attaches after save; undo restores photos.
 
 **Prompt**
 ```
-Use the roozban-ios skill. Run Phase iOS-22 — Photos section & viewer from docs/ios/PLAN-iOS.md.
-The sheet only requests a launch; the screen launches the picker. Match 120–133.
-End with the Done block and "Next session: /clear".
+Use the roozban-ios skill. Run Phase iOS-22a from docs/ios/PLAN-iOS.md.
+The sheet only requests a launch; the screen launches the picker. Match 120–127.
+End with the Done block and "Next session: /compact".
+```
+
+## iOS-22b — Photo viewer: pager, zoom, share, delete · Sonnet · After: `/clear`
+
+**Read:** TECHNICAL-iOS §11 (Viewer); Android W3. **Design:** `docs/android/v1.2/design/130`–`133`.
+**Build:** `PhotoViewer` (full screen, `viewerBackground`, pager in RTL order, pinch-zoom, share via
+`expo-sharing`, delete with the owner wording), opened from the editor thumbnails; packages
+`expo-sharing`, `react-native-gesture-handler`, `react-native-reanimated` (+ `react-native-worklets`) in §17.
+**Tests:** viewer position/wording per owner; delete; share.
+
+**Prompt**
+```
+Use the roozban-ios skill. Run Phase iOS-22b from docs/ios/PLAN-iOS.md.
+Match 130–133. End with the Done block and "Next session: /clear".
 ```
 
 ## iOS-23 — Archive: tabs, rows, menu, receipts · Sonnet · After: `/compact`

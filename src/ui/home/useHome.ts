@@ -9,6 +9,8 @@ import type { Attachment } from '../../domain/model/attachment';
 import type { Reminder } from '../../domain/model/reminder';
 import { completeInstallments, markPaid, payDueToday, undoCompleteInstallments, undoPaid, type PayResult } from '../../domain/usecase/ledger';
 import type { UseCaseDeps } from '../../domain/usecase/ports';
+import { restorePhotos } from '../../domain/photos/ownership';
+import { photoFiles } from '../../photos/store';
 import { restoreReminder, setEnabled, snooze } from '../../domain/usecase/reminders';
 import type { SnoozeContext } from '../../domain/schedule/snoozeOptions';
 import { t } from '../../i18n/t';
@@ -40,7 +42,7 @@ export function useHome() {
   const refresh = useCallback(async () => {
     await load();
     const gone = takeDeleted(); // the editor just deleted a reminder: «یادآور حذف شد» with undo (L10)
-    if (gone) setSnack(undoable(t('home_undo_message'), () => restoreReminder(gone.d, gone.deleted)));
+    if (gone) setSnack(undoable(t('home_undo_message'), async () => { await restoreReminder(gone.d, gone.deleted); await restorePhotos(gone.d.repos.attachments, photoFiles, gone.deleted.photos); }));
   }, [load, undoable]);
   useFocusEffect(useCallback(() => void refresh().catch((e: unknown) => console.warn('home refresh failed', e)), [refresh]));
   useEffect(() => {

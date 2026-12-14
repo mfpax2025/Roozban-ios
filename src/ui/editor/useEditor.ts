@@ -11,8 +11,8 @@ import { stashDeleted } from './pendingDelete';
 
 interface Loaded { d: UseCaseDeps; base: Reminder | null; draft: EditorDraft; missing: boolean; rows: number; unpaid: number }
 
-/** `id` null = new reminder. `errors` stay empty until the first save attempt. */
-export function useEditor(id: number | null) {
+/** `id` null = new reminder; `onSaved` runs after a successful Save (pending photos). `errors` stay empty until the first save attempt. */
+export function useEditor(id: number | null, onSaved?: (savedId: number) => Promise<void>) {
   const [s, setS] = useState<Loaded | null>(null);
   const [tried, setTried] = useState(false);
   const [late, setLate] = useState(false); // SaveReminder refused a Once that passed while editing
@@ -45,7 +45,7 @@ export function useEditor(id: number | null) {
       setTried(true);
       if (validate(draft, d.clock.now(), zone).length > 0) return false;
       const r = await saveReminder(d, toReminder(draft, base));
-      if (!r.ok) setLate(true);
+      if (!r.ok) setLate(true); else await onSaved?.(r.id);
       return r.ok;
     },
     async remove(): Promise<void> {

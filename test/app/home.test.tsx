@@ -20,6 +20,7 @@ jest.mock('expo-router', () => {
 jest.mock('react-native-svg', () => ({ __esModule: true, default: () => null, Path: () => null }));
 jest.mock('react-native-safe-area-context', () => ({ SafeAreaView: jest.requireActual('react-native').View }));
 jest.mock('../../src/notify/runtime', () => ({ appDeps: jest.fn(), activate: jest.fn(async () => {}) }));
+jest.mock('../../src/photos/store', () => ({ photoFiles: { exists: async (name: string) => name === 'keep.jpg' } }));
 jest.mock('../../src/notify/debug', () => ({ addDebugReminder: jest.fn() }));
 jest.mock('../../src/data/settings', () => ({ readSettings: () => ({ onboardingDone: true }) }));
 
@@ -101,6 +102,20 @@ describe('Home screen (boards 10, 50–55)', () => {
     expect(await screen.findByText('یادآور حذف شد')).toBeTruthy();
     await fireEvent.press(screen.getByText('بازگردانی'));
     expect(await screen.findByText('اجاره')).toBeTruthy();
+  });
+
+  it('undo of a delete restores only the photo rows whose file still exists (AT08)', async () => {
+    const { d } = await makeDeps(NOW_F);
+    const saved = await saveReminder(d, reminder({ id: 0, recurrence: { kind: 'DAILY', startDate: 0 } }));
+    const id = saved.ok ? saved.id : 0;
+    for (const [position, location] of ['keep.jpg', 'lost.jpg'].entries()) {
+      await d.repos.attachments.save({ id: 0, ownerType: 'REMINDER', ownerId: id, storage: 'INTERNAL', location, width: 1, height: 1, sizeBytes: 1, position, createdAt: 1 });
+    }
+    (appDeps as jest.Mock).mockResolvedValue(d);
+    stashDeleted(d, (await deleteReminder(d, id))!);
+    await show();
+    await fireEvent.press(await screen.findByText('بازگردانی'));
+    await waitFor(async () => expect((await d.repos.attachments.forOwner('REMINDER', id)).map((a) => a.location)).toEqual(['keep.jpg']));
   });
 
   it('?snoozedUntil shows the «تعویق تا» snackbar (BACKLOG iOS-12)', async () => {
