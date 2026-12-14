@@ -76,7 +76,7 @@ Commits: `Phase iOS-NN — <title>`. Every phase ≤ 200 production lines and en
 | — | **Gate ID — Home and editor** | | | `/clear` | PC checks done; device check deferred |
 | iOS-21 | Photo pipeline | IE | Opus | `/compact` | done |
 | iOS-22a | Photos section, add sheet & editor wiring | IE | Sonnet | `/compact` | done |
-| iOS-22b | Photo viewer: pager, zoom, share, delete | IE | Sonnet | `/clear` | todo |
+| iOS-22b | Photo viewer: pager, zoom, share, delete | IE | Sonnet | `/clear` | done |
 | iOS-23 | Archive: tabs, rows, menu, receipts | IE | Sonnet | `/compact` | todo |
 | iOS-24 | Payment detail | IE | Sonnet | `/clear` | todo |
 | iOS-25 | Monthly summary screen | IE | Sonnet | `/clear` | todo |

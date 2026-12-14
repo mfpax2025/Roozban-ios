@@ -54,6 +54,10 @@ describe('Editor photos (boards 120–127)', () => {
     (deletePhoto as jest.Mock).mockImplementation(async (_d, a) => d.repos.attachments.delete(a.id));
     await render(<ThemeProvider><EditorScreen id={id} /></ThemeProvider>);
     expect(await screen.findByText('۱ از ۱۰')).toBeTruthy();
+    await fireEvent.press(screen.getByLabelText('تصویر ۱ از ۱')); // thumbnail opens the viewer
+    expect(await screen.findByText('۱ از ۱')).toBeTruthy();
+    await fireEvent.press(screen.getByLabelText('بستن'));
+    expect(screen.queryByText('۱ از ۱')).toBeNull();
     await addFromLibrary();
     await waitFor(() => expect(addPhotos).toHaveBeenCalledWith(expect.anything(), { type: 'REMINDER', id }, ['file:///picked.jpg']));
     await fireEvent.press(screen.getByLabelText('حذف تصویر ۱'));

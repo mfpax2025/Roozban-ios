@@ -10,6 +10,7 @@ import { getLanguage, t } from '../../i18n/t';
 import { dateNames } from '../../notify/texts';
 import { Icon } from '../icons/Icon';
 import { AddPhotoSheet } from '../photos/AddPhotoSheet';
+import { PhotoViewer } from '../photos/PhotoViewer';
 import { PhotosSection } from '../photos/PhotosSection';
 import { useEditorPhotos } from '../photos/useEditorPhotos';
 import { Snackbar } from '../home/Snackbar';
@@ -31,6 +32,7 @@ export function EditorScreen({ id }: { id: number | null }) {
   const e = useEditor(id, photos.attachPending);
   const [picker, setPicker] = useState<'date' | 'time' | 'day' | null>(null);
   const [sheet, setSheet] = useState(false);
+  const [viewing, setViewing] = useState<number | null>(null);
   const missing = e?.missing;
   useEffect(() => { if (missing) router.back(); }, [missing]);
   if (!e || e.missing) return <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }} />;
@@ -72,7 +74,7 @@ export function EditorScreen({ id }: { id: number | null }) {
         <BoxField label={draft.description ? t('editor_field_description_label') : undefined} minHeight={88} error={err('DESCRIPTION_TOO_LONG')}>
           <TextInput multiline value={draft.description} onChangeText={(description) => e.set({ description })} placeholder={t('editor_field_description_placeholder')} placeholderTextColor={colors.onSurfaceVariant} style={input({ minHeight: 72, textAlignVertical: 'top' })} />
         </BoxField>
-        <PhotosSection photos={photos.photos} onAdd={() => setSheet(true)} onRemove={(i) => void photos.remove(i)} />
+        <PhotosSection photos={photos.photos} onAdd={() => setSheet(true)} onRemove={(i) => void photos.remove(i)} onOpen={setViewing} />
         <SwitchRow icon="wallet" title={t('fin_switch_label')} sub={t('fin_switch_sub')} on={draft.fin.on} onChange={toggleFin} />
         {draft.fin.on && <FinanceSection fin={draft.fin} setFin={e.setFin} err={err} next={e.nextInstallment} />}
         <View style={{ gap: 8 }}>
@@ -100,6 +102,7 @@ export function EditorScreen({ id }: { id: number | null }) {
         style={{ margin: spacing.screenPadding, height: spacing.primaryButtonHeight, borderRadius: shapes.pill, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primary }}>
         <Text style={[typography.labelLarge, { color: colors.onPrimary }]}>{t('editor_save')}</Text>
       </Pressable>
+      {viewing !== null && <PhotoViewer photos={photos.photos} initial={viewing} owner="REMINDER" title={draft.title} onDelete={(i) => void photos.remove(i)} onClose={() => setViewing(null)} />}
       {sheet && (
         <AddPhotoSheet count={photos.count} storage={photos.storage} onClose={() => setSheet(false)} onChangeStorage={photos.toggleStorage}
           onRequest={(kind) => { setSheet(false); void photos.launch(kind); }} />
