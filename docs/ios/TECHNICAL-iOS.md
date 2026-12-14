@@ -521,6 +521,10 @@ Expo Go on the test iPhone: **SDK 58**. All Expo/RN packages installed with `npx
 | expo-asset | 58.0.21 | Phase iOS-12b — required peer of expo-audio (expo-doctor; in Expo Go; BACKLOG) |
 | expo-media-library | 58.0.15 | Phase iOS-14 (add-only photo permission; no config plugin added — works in Expo Go) |
 | react-native-pager-view | 9.0.7 | Phase iOS-17 (month pager; no config plugin — works in Expo Go) |
+| expo-image-picker | 58.0.10 | Phase iOS-21 (library + camera; no config plugin — Expo Go provides the usage strings) |
+| expo-image-manipulator | 58.0.16 | Phase iOS-21 (re-encode: `ImageManipulator.manipulate` context API) |
+| expo-file-system | 58.0.18 | Phase iOS-21 (new `File` / `Directory` / `Paths` API, not `legacy`) |
+| expo-crypto | 58.0.9 | Phase iOS-21 (`randomUUID` for photo file names) |
 
 Later phases add the other §17 packages with `npx expo install` and append them here.
 

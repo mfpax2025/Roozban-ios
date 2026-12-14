@@ -74,7 +74,7 @@ Commits: `Phase iOS-NN — <title>`. Every phase ≤ 200 production lines and en
 | iOS-20a | Editor financial logic: validation, day-before states, L12 | ID | Opus | `/clear` | done |
 | iOS-20b | Editor financial section UI & L12 dialog | ID | Opus | `/clear` | done |
 | — | **Gate ID — Home and editor** | | | `/clear` | PC checks done; device check deferred |
-| iOS-21 | Photo pipeline | IE | Opus | `/compact` | todo |
+| iOS-21 | Photo pipeline | IE | Opus | `/compact` | done |
 | iOS-22 | Photos section & viewer | IE | Sonnet | `/clear` | todo |
 | iOS-23 | Archive: tabs, rows, menu, receipts | IE | Sonnet | `/compact` | todo |
 | iOS-24 | Payment detail | IE | Sonnet | `/clear` | todo |

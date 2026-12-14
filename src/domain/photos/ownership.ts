@@ -22,6 +22,18 @@ export function pickerLimit(count: number): { readonly multiple: boolean; readon
   return max <= 0 ? null : { multiple: max > 1, max };
 }
 
+/** A photo already in the app folder, ready to become a row (`location`, size, storage used). */
+export type NewPhoto = Pick<Attachment, 'storage' | 'location' | 'width' | 'height' | 'sizeBytes'>;
+
+/** AT01b/AT02b: rows after the owner's last position, up to the limit; returns how many were added. */
+export async function attachPhotos(repo: AttachmentRepository, owner: Owner, photos: readonly NewPhoto[], now: number) {
+  const positions = addPositions((await repo.forOwner(owner.type, owner.id)).length, photos.length) ?? [];
+  for (const [i, position] of positions.entries()) {
+    await repo.save({ ...photos[i]!, id: 0, ownerType: owner.type, ownerId: owner.id, position, createdAt: now });
+  }
+  return positions.length;
+}
+
 /** AT03: row and app file deleted; the rest re-packed 0…n-1. */
 export async function removePhoto(repo: AttachmentRepository, files: PhotoFiles, a: Attachment): Promise<void> {
   await repo.delete(a.id);
