@@ -1,6 +1,6 @@
 # روزبان for iPhone — Implementation Plan, Track A (iOS 1.0.0 debug in Expo Go)
 
-36 phases in 6 groups (IA–IF). Every phase runs in a **new session**. A gate closes every group;
+37 phases in 6 groups (IA–IF). Every phase runs in a **new session**. A gate closes every group;
 gates are checked **on your iPhone in Expo Go**.
 
 `docs/ios/TECHNICAL-iOS.md` = what to build · `.claude/skills/roozban-ios/SKILL.md` = how to work ·
@@ -71,7 +71,8 @@ Commits: `Phase iOS-NN — <title>`. Every phase ≤ 200 production lines and en
 | iOS-19a | Editor form logic: validation, preview, useEditor | ID | Sonnet | `/clear` | done |
 | iOS-19b | Editor parts: fields, frequency, last-day sheet, sound | ID | Sonnet | `/clear` | done |
 | iOS-19c | Editor screen, routes & Home entry points, delete undo | ID | Sonnet | `/compact` | done |
-| iOS-20 | Editor: financial section & validation | ID | Opus | `/clear` | todo |
+| iOS-20a | Editor financial logic: validation, day-before states, L12 | ID | Opus | `/clear` | done |
+| iOS-20b | Editor financial section UI & L12 dialog | ID | Opus | `/clear` | todo |
 | — | **Gate ID — Home and editor** | | | `/clear` | todo |
 | iOS-21 | Photo pipeline | IE | Opus | `/compact` | todo |
 | iOS-22 | Photos section & viewer | IE | Sonnet | `/clear` | todo |
@@ -538,18 +539,27 @@ Use the roozban-ios skill. Run Phase iOS-19c from docs/ios/PLAN-iOS.md.
 End with the Done block and "Next session: /compact".
 ```
 
-## iOS-20 — Editor: financial section & validation · Opus · After: `/clear`
+## iOS-20a — Editor financial logic: validation, day-before states, L12 · Opus · After: `/clear`
 
-**Read:** Android v1.1 §8.2, §11 (Editor), V1, V2; v1.2 §7.2–§7.3, W6; v1.1 L11–L12.
+**Read:** Android v1.1 §8.2, V1, L11–L12; v1.2 §7.2–§7.3, W6.
+**Build:** `domain/editor/finance.ts` (pure: financial form state with raw text, §8.2 validation, form ↔ `Finance`,
+«قسط بعدی» number, the five day-before line states, L12 "confirm only with unpaid rows"), the financial part of
+`EditorDraft`/`validate`/`toReminder`, `useEditor` (`setFin`, `notice`, `nextInstallment`, `offNeedsConfirm`),
+`editorText` (day-before line, financial errors).
+**Tests:** every v1.1 §8.2 rule; hints never values; five day-before states; L12 only with unpaid rows; `useEditor` financial save.
+
+## iOS-20b — Editor financial section UI & L12 dialog · Opus · After: `/clear`
+
+**Read:** Android v1.1 §11 (Editor), V1, V2; v1.2 §7.2–§7.3, W6.
 **Design:** `docs/android/v1.1/design/60`–`69`; `docs/android/v1.2/design/160`–`167`.
 **Build:** «یادآور مالی» switch, categories, amount field (live grouping + words), installment
 fields (empty with hints, select-all on focus), check fields (direction, number, bank, Sayad ID
 grouped, payee/payer), day-before line with switch states, L12 confirm dialog.
-**Tests:** every v1.1 §8.2 rule; five day-before states; L12 only with unpaid rows.
+**Tests:** editor screen flows per board (installment, check, error board 68, day-before switch, L12 dialog, English).
 
 **Prompt**
 ```
-Use the roozban-ios skill. Run Phase iOS-20 from docs/ios/PLAN-iOS.md.
+Use the roozban-ios skill. Run Phase iOS-20b from docs/ios/PLAN-iOS.md.
 Validation exactly Android v1.1 §8.2; hints never pre-filled. End with the Done block and
 "Next session: /clear".
 ```

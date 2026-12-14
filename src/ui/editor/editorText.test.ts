@@ -1,6 +1,6 @@
 import { at, TEHRAN } from '../../../test/helpers/useCaseDeps';
 import { setLanguage } from '../../i18n/t';
-import { dayOfMonthLabel, errorText, nextRingValue } from './editorText';
+import { dayOfMonthLabel, errorText, nextRingValue, noticeText } from './editorText';
 
 describe('editor texts', () => {
   afterEach(() => setLanguage('fa'));
@@ -20,5 +20,18 @@ describe('editor texts', () => {
   });
   it('error messages', () => {
     expect(errorText('TITLE_REQUIRED')).toBe('عنوان یادآور را وارد کنید');
+    expect(errorText('AMOUNT_REQUIRED')).toBe('مبلغ را وارد کنید');
+    expect(errorText('SAYAD_LENGTH')).toBe('شناسهٔ صیادی باید ۱۶ رقم باشد');
+    expect(errorText('PAID_BEFORE_INVALID')).toBe('تعداد پرداخت‌شده باید کمتر از تعداد کل باشد');
+  });
+  it('day-before line texts (board 162)', () => {
+    const on = { kind: 'ON', at: at('1405-07-30 09:00') } as const;
+    expect(noticeText(on, TEHRAN)).toBe('پنج‌شنبه ۳۰ مهر، ۰۹:۰۰');
+    expect(noticeText({ ...on, kind: 'OFF' }, TEHRAN)).toBe('خاموش — پنج‌شنبه ۳۰ مهر، ۰۹:۰۰');
+    expect(noticeText({ kind: 'DAILY' }, TEHRAN)).toBe('ندارد — یادآور روزانه');
+    expect(noticeText({ kind: 'LESS_THAN_DAY' }, TEHRAN)).toBe('ندارد — کمتر از یک روز تا سررسید');
+    expect(noticeText({ kind: 'MASTER_OFF' }, TEHRAN)).toBe('در تنظیمات خاموش است');
+    setLanguage('en');
+    expect(noticeText({ ...on, kind: 'OFF' }, TEHRAN)).toBe('Off — Thu 30 Mehr, 09:00');
   });
 });
