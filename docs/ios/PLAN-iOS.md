@@ -61,7 +61,7 @@ Commits: `Phase iOS-NN — <title>`. Every phase ≤ 200 production lines and en
 | iOS-12b | In-app alarm screen & alarm loop | IC | Opus | `/clear` | done |
 | iOS-13 | Snooze sheet, duration & time pickers | IC | Sonnet | `/clear` | done |
 | iOS-14 | Onboarding & re-check | IC | Sonnet | `/clear` | done |
-| — | **Gate IC — Notifications and alarm** | | | `/clear` | todo |
+| — | **Gate IC — Notifications and alarm** | | | `/clear` | PC checks done; device check deferred |
 | iOS-15 | Cards & Paid button | ID | Sonnet | `/compact` | todo |
 | iOS-16 | Home screen & sections | ID | Sonnet | `/clear` | todo |
 | iOS-17 | Month pager | ID | Sonnet | `/clear` | todo |

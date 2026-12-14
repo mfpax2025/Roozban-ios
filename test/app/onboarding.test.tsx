@@ -1,16 +1,16 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { router, useLocalSearchParams } from 'expo-router';
-import { writeSetting } from '../src/data/settings';
-import { setLanguage } from '../src/i18n/t';
-import { readStatus, request } from '../src/notify/permissions';
-import { ThemeProvider } from '../src/ui/theme';
-import Onboarding from './onboarding';
+import { writeSetting } from '../../src/data/settings';
+import { setLanguage } from '../../src/i18n/t';
+import { readStatus, request } from '../../src/notify/permissions';
+import { ThemeProvider } from '../../src/ui/theme';
+import Onboarding from '../../app/onboarding';
 
 jest.mock('expo-router', () => ({ router: { replace: jest.fn(), back: jest.fn() }, useLocalSearchParams: jest.fn() }));
 jest.mock('react-native-svg', () => ({ __esModule: true, default: () => null, Path: () => null }));
 jest.mock('react-native-safe-area-context', () => ({ SafeAreaView: jest.requireActual('react-native').View }));
-jest.mock('../src/notify/permissions', () => ({ readStatus: jest.fn(), request: jest.fn(), openSettings: jest.fn() }));
-jest.mock('../src/data/settings', () => ({ readSettings: () => ({ photoStorage: 'GALLERY' }), writeSetting: jest.fn() }));
+jest.mock('../../src/notify/permissions', () => ({ readStatus: jest.fn(), request: jest.fn(), openSettings: jest.fn() }));
+jest.mock('../../src/data/settings', () => ({ readSettings: () => ({ photoStorage: 'GALLERY' }), writeSetting: jest.fn() }));
 
 const status = (n: boolean, p: boolean, blocked = false) => ({ notifications: n, photosSave: p, notificationsBlocked: blocked });
 const show = async (mode?: string) => {
