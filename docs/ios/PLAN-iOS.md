@@ -1,6 +1,6 @@
 # روزبان for iPhone — Implementation Plan, Track A (iOS 1.0.0 debug in Expo Go)
 
-32 phases in 6 groups (IA–IF). Every phase runs in a **new session**. A gate closes every group;
+33 phases in 6 groups (IA–IF). Every phase runs in a **new session**. A gate closes every group;
 gates are checked **on your iPhone in Expo Go**.
 
 `docs/ios/TECHNICAL-iOS.md` = what to build · `.claude/skills/roozban-ios/SKILL.md` = how to work ·
@@ -62,7 +62,8 @@ Commits: `Phase iOS-NN — <title>`. Every phase ≤ 200 production lines and en
 | iOS-13 | Snooze sheet, duration & time pickers | IC | Sonnet | `/clear` | done |
 | iOS-14 | Onboarding & re-check | IC | Sonnet | `/clear` | done |
 | — | **Gate IC — Notifications and alarm** | | | `/clear` | PC checks done; device check deferred |
-| iOS-15 | Cards & Paid button | ID | Sonnet | `/compact` | todo |
+| iOS-15a | Reminder card, chips & icons | ID | Sonnet | `/clear` | done |
+| iOS-15b | Financial card & Paid button | ID | Sonnet | `/compact` | todo |
 | iOS-16 | Home screen & sections | ID | Sonnet | `/clear` | todo |
 | iOS-17 | Month pager | ID | Sonnet | `/clear` | todo |
 | iOS-18 | Jalali date picker & 24-hour time picker | ID | Sonnet | `/clear` | todo |
@@ -419,21 +420,32 @@ Then: /clear
 
 # Group ID — Home and editor
 
-## iOS-15 — Cards & Paid button · Sonnet · After: `/compact`
+## iOS-15a — Reminder card, chips & icons · Sonnet · After: `/clear`
+
+**Read:** TECHNICAL-iOS §12 (Home), Android v1.2 §7.1, v1.6 §8.
+**Design:** `docs/android/design/10`, `11`, `16`, `17`; `docs/android/v1.2/design/138`; `docs/android/v1.4/design/228`.
+**Build:** `ReminderCard` (switch, frequency chip, silent and last-day chips, snoozed note, attachment badge),
+shared card parts, icons as `react-native-svg` from the design paths.
+**Tests:** card presentation (texts, chips, snoozed note, real id on toggle/open).
+
+**Prompt**
+```
+Use the roozban-ios skill. Run Phase iOS-15a — Reminder card, chips & icons from docs/ios/PLAN-iOS.md.
+Match the listed boards. End with the Done block and "Next session: /clear".
+```
+
+## iOS-15b — Financial card & Paid button · Sonnet · After: `/compact`
 
 **Read:** TECHNICAL-iOS §12 (Home), Android v1.1 §11, v1.2 §7.1, v1.5 §6.2, v1.6 §8 (B2).
-**Design:** `docs/android/design/10`, `11`, `16`, `17`; `docs/android/v1.1/design/56`, `57`;
-`docs/android/v1.2/design/138`, `168`; `docs/android/v1.4/design/228`.
-**Build:** `ReminderCard`, `FinancialCard` (all states, overdue on `overdueContainer`, no Paid before
-the due day), `PaidButton` (fixed width, ✓, 350 ms commit, one tap = one payment, Reduce Motion → at
-once), attachment badge, silent and last-day chips; icons as `react-native-svg` from the design paths.
+**Design:** `docs/android/v1.1/design/56`, `57`; `docs/android/v1.2/design/168`.
+**Build:** `FinancialCard` (all states, overdue on `overdueContainer`, no Paid before the due day),
+`PaidButton` (fixed width, ✓, 350 ms commit, one tap = one payment, Reduce Motion → at once).
 **Tests:** AN01, AN02, AN04 (fake timers), PB01 (width), card presentation for overdue/today/upcoming.
 
 **Prompt**
 ```
-Use the roozban-ios skill. Run Phase iOS-15 — Cards & Paid button from docs/ios/PLAN-iOS.md.
-Match the listed boards. Paid only when payable; one tap = one payment. End with the Done block and
-"Next session: /compact".
+Use the roozban-ios skill. Run Phase iOS-15b — Financial card & Paid button from docs/ios/PLAN-iOS.md.
+Paid only when payable; one tap = one payment. End with the Done block and "Next session: /compact".
 ```
 
 ## iOS-16 — Home screen & sections · Sonnet · After: `/clear`
