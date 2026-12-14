@@ -1,5 +1,6 @@
 import { Pressable, Text, View } from 'react-native';
 import { t } from '../src/i18n/t';
+import { addDebugReminder } from '../src/notify/debug';
 import { shapes, spacing, typography, useTheme } from '../src/ui/theme';
 
 /** Home — temporary placeholder (theme, fonts, RTL check) until the real Home phase. */
@@ -19,6 +20,17 @@ export default function Home() {
       >
         <Text style={[typography.labelLarge, { color: colors.onPrimary }]}>{mode}</Text>
       </Pressable>
+      {__DEV__ && (
+        <Pressable
+          onPress={() => void addDebugReminder()}
+          style={{
+            marginTop: 12, height: spacing.primaryButtonHeight, borderRadius: shapes.pill, borderWidth: 1,
+            borderColor: colors.outline, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24,
+          }}
+        >
+          <Text style={[typography.labelLarge, { color: colors.primary }]}>{t('debug_test_reminder')}</Text>
+        </Pressable>
+      )}
     </View>
   );
 }

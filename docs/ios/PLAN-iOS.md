@@ -56,7 +56,7 @@ Commits: `Phase iOS-NN — <title>`. Every phase ≤ 200 production lines and en
 | iOS-10 | Archive report, share text, snooze options, photo ownership rules | IB | Opus | `/clear` | done |
 | — | **Gate IB — Domain and data** | | | `/clear` | PC checks done; device check deferred |
 | iOS-11a | Notification plan (pure) & notice catch-up | IC | Opus | `/clear` | done |
-| iOS-11b | Scheduler, categories & wiring | IC | Opus | `/compact` | todo |
+| iOS-11b | Scheduler, categories & wiring | IC | Opus | `/compact` | done |
 | iOS-12 | Notification responses & in-app alarm screen | IC | Opus | `/clear` | todo |
 | iOS-13 | Snooze sheet, duration & time pickers | IC | Sonnet | `/clear` | todo |
 | iOS-14 | Onboarding & re-check | IC | Sonnet | `/clear` | todo |
