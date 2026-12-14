@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adaptive icon foreground — روزبان icon v1.5, concept 3, gradient option B. Generated; do not edit by hand. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M73 55.7 L79 55.7 L79 52.3 L73 52.3Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M68.64 41.77 L72.88 37.52 L70.48 35.12 L66.23 39.36Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M55.7 35 L55.7 29 L52.3 29 L52.3 35Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M41.77 39.36 L37.52 35.12 L35.12 37.52 L39.36 41.77Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M35 52.3 L29 52.3 L29 55.7 L35 55.7Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M39.36 66.23 L35.12 70.48 L37.52 72.88 L41.77 68.64Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M52.3 73 L52.3 79 L55.7 79 L55.7 73Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M66.23 68.64 L70.48 72.88 L72.88 70.48 L68.64 66.23Z" />
+    <path android:pathData="M39 54A15 15 0 1 0 69 54A15 15 0 1 0 39 54Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="48" android:centerY="47"
+                android:gradientRadius="22">
+                <item android:offset="0" android:color="#FFFFFFFF" />
+                <item android:offset="1" android:color="#FF90C9D3" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#FF13636F" android:pathData="M52.3 43.5L55.7 43.5L55.7 53.16L63.83 58.14L62.17 60.87L53.71 55.7L52.3 55.7Z" />
+</vector>

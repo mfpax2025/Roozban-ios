@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notification small icon (white silhouette) — generated from roozban-design-v1.2.html (IconBoard, concept c3). Do not edit by hand. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M19.98 12.71L22.5 12.71L22.5 11.29L19.98 11.29Z M18.15 6.86L19.93 5.08L18.92 4.07L17.14 5.85Z M12.71 4.02L12.71 1.5L11.29 1.5L11.29 4.02Z M6.86 5.85L5.08 4.07L4.07 5.08L5.85 6.86Z M4.02 11.29L1.5 11.29L1.5 12.71L4.02 12.71Z M5.85 17.14L4.07 18.92L5.08 19.93L6.86 18.15Z M11.29 19.98L11.29 22.5L12.71 22.5L12.71 19.98Z M17.14 18.15L18.92 19.93L19.93 18.92L18.15 17.14Z M5.7 12A6.3 6.3 0 1 0 18.3 12A6.3 6.3 0 1 0 5.7 12Z M11.29 7.59L12.71 7.59L12.71 11.65L16.13 13.74L15.43 14.89L11.88 12.71L11.29 12.71Z" />
+</vector>
