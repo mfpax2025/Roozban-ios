@@ -27,6 +27,11 @@ function table<T extends { readonly id: number }>(db: Sql, name: string, m: Mapp
       await db.runAsync(`UPDATE ${name} SET ${sets} WHERE id = ?`, [...values, item.id]);
       return item.id;
     },
+    async restore(item) {
+      const row: Row = { id: item.id, ...m.toRow(item) };
+      const marks = Object.keys(row).map(() => '?').join(', ');
+      await db.runAsync(`INSERT INTO ${name} (${Object.keys(row).join(', ')}) VALUES (${marks})`, Object.values(row));
+    },
     async delete(id) {
       await db.runAsync(`DELETE FROM ${name} WHERE id = ?`, [id]);
     },

@@ -8,6 +8,8 @@ export interface Table<T extends { readonly id: number }> {
   all(): Promise<T[]>;
   get(id: number): Promise<T | null>;
   save(item: T): Promise<number>;
+  /** Inserts the row with its own id (undo of a delete). */
+  restore(item: T): Promise<void>;
   delete(id: number): Promise<void>;
 }
 
