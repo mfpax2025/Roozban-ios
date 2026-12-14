@@ -52,7 +52,7 @@ Commits: `Phase iOS-NN — <title>`. Every phase ≤ 200 production lines and en
 | iOS-06b | Reminders repository & settings | IB | Opus | `/clear` | done |
 | iOS-07 | Reminder use cases & catch-up | IB | Opus | `/compact` | done |
 | iOS-08 | Ledger & finished loans | IB | Opus | `/clear` | done |
-| iOS-09 | Month summary, notices, payability | IB | Opus | `/clear` | todo |
+| iOS-09 | Month summary, notices, payability | IB | Opus | `/clear` | done |
 | iOS-10 | Archive report, share text, snooze options, photo ownership rules | IB | Opus | `/clear` | todo |
 | — | **Gate IB — Domain and data** | | | `/clear` | todo |
 | iOS-11 | Notification plan & scheduler | IC | Opus | `/compact` | todo |

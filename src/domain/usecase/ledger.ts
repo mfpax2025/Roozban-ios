@@ -1,7 +1,7 @@
 /** Ledger use cases: Android v1.1 L05, L07, L09, L14 as amended by v1.2 §7.1 (no paying early,
  *  ALIGNMENT #15), v1.3 §8 (OR02), v1.4 §10 L2 (UN01) and v1.6 §5 (finished loans). */
-import { toLocal } from '../../core/zone';
 import { completionState } from '../finance/installmentCompletion';
+import { isReminderPayable } from '../finance/payability';
 import type { Payment } from '../model/finance';
 import type { Reminder } from '../model/reminder';
 import { nextOccurrence } from '../schedule/nextOccurrence';
@@ -65,9 +65,8 @@ export function payDueToday(d: UseCaseDeps, reminderId: number): Promise<PayResu
   const now = d.clock.now();
   const zone = d.clock.zone;
   return pay(d, reminderId, 'DUE_TODAY', async (r) => {
-    const dueAt = r?.nextTriggerAt ?? null;
-    if (!r?.finance || !r.enabled || dueAt === null) return null;
-    if (toLocal(dueAt, zone).epochDay !== toLocal(now, zone).epochDay) return null;
+    if (!r || r.nextTriggerAt === null || !isReminderPayable(r, now, zone)) return null;
+    const dueAt = r.nextTriggerAt;
     const { id, last } = await materializeDue(d.repos, r, dueAt, zone, now);
     if (id === null) return null;
     const next = last ? null : nextOccurrence(r.recurrence, r.time, dueAt, zone);
