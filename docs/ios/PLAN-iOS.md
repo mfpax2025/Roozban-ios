@@ -78,7 +78,7 @@ Commits: `Phase iOS-NN — <title>`. Every phase ≤ 200 production lines and en
 | iOS-22a | Photos section, add sheet & editor wiring | IE | Sonnet | `/compact` | done |
 | iOS-22b | Photo viewer: pager, zoom, share, delete | IE | Sonnet | `/clear` | done |
 | iOS-23a | Archive: state, range & category filters, tabs | IE | Sonnet | `/compact` | done |
-| iOS-23b | Archive: report tab & empty states | IE | Sonnet | `/compact` | todo |
+| iOS-23b | Archive: report tab & empty states | IE | Sonnet | `/compact` | done |
 | iOS-23c | Archive: payments tab, rows, menu & unmark | IE | Sonnet | `/compact` | todo |
 | iOS-23d | Archive: receipts & share | IE | Sonnet | `/compact` | todo |
 | iOS-24 | Payment detail | IE | Sonnet | `/clear` | todo |
