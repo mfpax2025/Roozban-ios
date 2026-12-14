@@ -16,7 +16,7 @@ jest.mock('react-native-svg', () => ({ __esModule: true, default: () => null, Pa
 jest.mock('react-native-safe-area-context', () => ({ SafeAreaView: jest.requireActual('react-native').View }));
 jest.mock('../../src/notify/runtime', () => ({ appDeps: jest.fn() }));
 
-/** Fixture G; G1 (id 1) has one receipt; `gone` reminders are not restored. */
+/** Fixture G; G1 (id 1) has one receipt, G2 (id 2, «اجاره خانه») two (RX01–RX03); `gone` reminders are not restored. */
 const open = async (id: string, gone: number[] = [], extra: Parameters<typeof payment>[0] = {}) => {
   mockId = id;
   const { d } = await makeDeps(NOW_G);
@@ -25,6 +25,8 @@ const open = async (id: string, gone: number[] = [], extra: Parameters<typeof pa
     if (!gone.includes(p.reminderId)) await d.repos.reminders.restore(reminder({ id: p.reminderId, title: p.title, finance: null }));
   }
   await attachPhotos(d.repos.attachments, { type: 'PAYMENT', id: 1 }, [{ storage: 'INTERNAL', location: 'r0.jpg', width: 1, height: 1, sizeBytes: 1 }], 1);
+  const rx = (location: string) => ({ storage: 'INTERNAL' as const, location, width: 1, height: 1, sizeBytes: 1 });
+  await attachPhotos(d.repos.attachments, { type: 'PAYMENT', id: 2 }, [rx('g2a.jpg'), rx('g2b.jpg')], 1);
   (appDeps as jest.Mock).mockResolvedValue(d);
   await render(<ThemeProvider><PaymentDetail /></ThemeProvider>);
   await screen.findByText(t('payment_detail_fact_due'));
@@ -51,6 +53,14 @@ describe('Payment detail (boards 134-137)', () => {
     await open('1');
     expect(screen.getByText(t('photos_count', '۱', '۱۰'))).toBeTruthy();
     expect(screen.getAllByRole('imagebutton')).toHaveLength(1);
+  });
+
+  it('RX02/RX03: two receipts; tapping the first opens the viewer at «۱ از ۲»', async () => {
+    await open('2');
+    const thumbs = screen.getAllByRole('imagebutton');
+    expect(thumbs).toHaveLength(2);
+    await fireEvent.press(thumbs[0]!);
+    expect(await screen.findByText(t('photo_viewer_position', '۱', '۲'))).toBeTruthy();
   });
 
   it('UM01: nothing at the bottom; the top-bar ⋮ holds the unmark item', async () => {
