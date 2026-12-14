@@ -1,42 +1,96 @@
-import { Redirect, router } from 'expo-router';
-import { Pressable, Text, View } from 'react-native';
+/** Home (Android boards 10–17, 50–55): header, sections finished → overdue → today → upcoming → disabled, snackbars. */
+import { Redirect, router, useLocalSearchParams } from 'expo-router';
+import { useEffect } from 'react';
+import { Pressable, SectionList, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { readSettings } from '../src/data/settings';
 import { t } from '../src/i18n/t';
 import { addDebugReminder } from '../src/notify/debug';
+import { when } from '../src/notify/texts';
+import { Icon } from '../src/ui/icons/Icon';
+import { HomeCard } from '../src/ui/home/HomeCard';
+import { Snackbar } from '../src/ui/home/Snackbar';
+import { snoozedText } from '../src/ui/home/cardText';
+import { useHome } from '../src/ui/home/useHome';
+import { SnoozeSheet } from '../src/ui/snooze/SnoozeSheet';
 import { shapes, spacing, typography, useTheme } from '../src/ui/theme';
 
-/** Home — temporary placeholder (theme, fonts, RTL check) until the real Home phase. */
 export default function Home() {
-  const { colors, mode, setMode } = useTheme();
+  const { colors } = useTheme();
+  const h = useHome();
+  const { snoozedUntil, snooze } = useLocalSearchParams<{ snoozedUntil?: string; snooze?: string }>();
+  const { data } = h;
+  useEffect(() => { // «تعویق تا …» after a notification's default snooze; ?snooze=<id> opens the sheet
+    if (data && snoozedUntil) {
+      h.say(snoozedText(Number(snoozedUntil), data.now, data.zone));
+      router.setParams({ snoozedUntil: undefined });
+    }
+    if (data && snooze) {
+      void h.openSnooze(Number(snooze));
+      router.setParams({ snooze: undefined });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [!!data, snoozedUntil, snooze]);
   if (!readSettings().onboardingDone) return <Redirect href="/onboarding" />;
-  const next = mode === 'SYSTEM' ? 'LIGHT' : mode === 'LIGHT' ? 'DARK' : 'SYSTEM';
-  return (
-    <View style={{ flex: 1, backgroundColor: colors.background, padding: spacing.screenPadding, justifyContent: 'center' }}>
-      <Text style={[typography.titleLarge, { color: colors.onBackground }]}>{t('app_name')}</Text>
-      <Text style={[typography.bodyLarge, { color: colors.onSurfaceVariant, marginTop: 8 }]}>{t('long_press_hint')}</Text>
-      <Pressable
-        onPress={() => setMode(next)}
-        style={{
-          marginTop: 24, height: spacing.primaryButtonHeight, borderRadius: shapes.pill,
-          backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24,
-        }}
-      >
-        <Text style={[typography.labelLarge, { color: colors.onPrimary }]}>{mode}</Text>
-      </Pressable>
-      <Pressable onPress={() => router.push('/onboarding?mode=recheck')} style={{ marginTop: 12, minHeight: spacing.minTouchTarget, justifyContent: 'center' }}>
-        <Text style={[typography.labelLarge, { color: colors.primary }]}>{t('settings_recheck_button')}</Text>
-      </Pressable>
-      {__DEV__ && (
-        <Pressable
-          onPress={() => void addDebugReminder()}
-          style={{
-            marginTop: 12, height: spacing.primaryButtonHeight, borderRadius: shapes.pill, borderWidth: 1,
-            borderColor: colors.outline, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24,
-          }}
-        >
-          <Text style={[typography.labelLarge, { color: colors.primary }]}>{t('debug_test_reminder')}</Text>
-        </Pressable>
-      )}
+
+  const link = (label: string, onPress: () => void, outlined = false) => (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      style={{
+        marginTop: 12, minHeight: spacing.minTouchTarget, justifyContent: 'center', alignItems: 'center',
+        ...(outlined && { height: spacing.primaryButtonHeight, borderRadius: shapes.pill, borderWidth: 1, borderColor: colors.outline }),
+      }}
+    >
+      <Text style={[typography.labelLarge, { color: colors.primary }]}>{label}</Text>
+    </Pressable>
+  );
+  const footer = ( // temporary until Settings and the debug tools move (BACKLOG)
+    <View style={{ paddingBottom: spacing.listBottomPadding }}>
+      {link(t('settings_recheck_button'), () => router.push('/onboarding?mode=recheck'))}
+      {__DEV__ && link(t('debug_test_reminder'), () => void addDebugReminder(), true)}
     </View>
+  );
+  const today = data ? when(data.now, data.zone)[0] : '';
+  return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
+      <View style={{ paddingHorizontal: spacing.screenPadding, paddingVertical: 12 }}>
+        <Text accessibilityRole="header" style={[typography.headlineSmall, { color: colors.onBackground }]}>{t('app_name')}</Text>
+        <Text style={[typography.bodyMedium, { color: colors.onSurfaceVariant }]}>{today}</Text>
+      </View>
+      {data?.empty ? (
+        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: spacing.screenPadding * 2, rowGap: 12 }}>
+          <View style={{ width: 168, height: 168, borderRadius: shapes.pill, backgroundColor: colors.surfaceContainer, alignItems: 'center', justifyContent: 'center' }}>
+            <View style={{ width: 112, height: 112, borderRadius: shapes.pill, backgroundColor: colors.primaryContainer, alignItems: 'center', justifyContent: 'center' }}>
+              <Icon name="calendarCheck" color={colors.onPrimaryContainer} size={48} />
+            </View>
+          </View>
+          <Text style={[typography.titleMedium, { color: colors.onBackground, textAlign: 'center' }]}>{t('home_empty_title')}</Text>
+          <Text style={[typography.bodyMedium, { color: colors.onSurfaceVariant, textAlign: 'center' }]}>{t('home_empty_body')}</Text>
+          {footer}
+        </View>
+      ) : (
+        <SectionList
+          sections={(data?.sections ?? []).map((s) => ({ id: s.id, data: s.items }))}
+          keyExtractor={(item) => item.key}
+          contentContainerStyle={{ paddingHorizontal: spacing.screenPadding }}
+          ItemSeparatorComponent={() => <View style={{ height: 8 }} />}
+          renderSectionHeader={({ section }) => (
+            <Text accessibilityRole="header" style={[typography.titleSmall, { color: section.id === 'overdue' ? colors.error : colors.primary, height: spacing.sectionHeaderHeight, paddingTop: 12, backgroundColor: colors.background }]}>
+              {t(section.id === 'finished' ? 'section_finished' : `home_section_${section.id}`)}
+            </Text>
+          )}
+          renderItem={({ item }) => <HomeCard item={item} data={data!} on={h} />}
+          ListFooterComponent={data ? footer : undefined}
+        />
+      )}
+      <Snackbar snack={h.snack} onDismiss={h.dismissSnack} />
+      {h.sheet && data && (
+        <SnoozeSheet
+          ctx={h.sheet.ctx} title={h.sheet.r.title} defaultMinutes={data.d.settings.read().snoozeMinutes}
+          onCancel={h.closeSnooze} onConfirm={(at) => void h.confirmSnooze(at)}
+        />
+      )}
+    </SafeAreaView>
   );
 }

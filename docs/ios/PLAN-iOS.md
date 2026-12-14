@@ -65,7 +65,7 @@ Commits: `Phase iOS-NN — <title>`. Every phase ≤ 200 production lines and en
 | iOS-15a | Reminder card, chips & icons | ID | Sonnet | `/clear` | done |
 | iOS-15b | Financial card & Paid button | ID | Sonnet | `/compact` | done |
 | iOS-16a | Home sections, texts & state | ID | Sonnet | `/compact` | done |
-| iOS-16b | Home screen, cards wiring & snackbars | ID | Sonnet | `/clear` | todo |
+| iOS-16b | Home screen, cards wiring & snackbars | ID | Sonnet | `/clear` | done |
 | iOS-17 | Month pager | ID | Sonnet | `/clear` | todo |
 | iOS-18 | Jalali date picker & 24-hour time picker | ID | Sonnet | `/clear` | todo |
 | iOS-19 | Editor: base, frequencies, last day, sound | ID | Sonnet | `/compact` | todo |

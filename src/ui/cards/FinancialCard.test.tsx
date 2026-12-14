@@ -30,6 +30,14 @@ describe('FinancialCard presentation', () => {
     jest.useRealTimers();
   });
 
+  it('overdue row of a switched-off reminder still shows Paid (LV2: P6 of R4); a due-today one does not', async () => {
+    await showFin({ overdueDays: 2, payable: true, enabled: false });
+    expect(hasPaid()).toBe(true);
+    await screen.unmount();
+    await showFin({ dueToday: true, payable: true, enabled: false });
+    expect(hasPaid()).toBe(false);
+  });
+
   it('overdue: overdueContainer surface, days-late badge, Paid shown', async () => {
     await showFin({ overdueDays: 5, payable: true });
     expect(screen.getByText('۵ روز تأخیر')).toBeTruthy();

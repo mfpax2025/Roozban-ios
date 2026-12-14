@@ -30,9 +30,10 @@ export function FinancialCard(p: FinancialCardProps) {
   const { colors } = useTheme();
   const overdue = p.overdueDays > 0;
   const accent = overdue ? colors.error : colors.onSurface;
-  const showPaid = p.payable && p.enabled;
+  const live = p.enabled || overdue; // an overdue row can always be paid, even when its reminder is off
+  const showPaid = p.payable && live;
   return (
-    <CardSurface tone={overdue ? 'overdue' : p.enabled ? 'normal' : 'disabled'} label={p.title} onPress={() => p.onOpen(p.id)}>
+    <CardSurface tone={overdue ? 'overdue' : live ? 'normal' : 'disabled'} label={p.title} onPress={() => p.onOpen(p.id)}>
       <View style={{ flexDirection: 'row', alignItems: 'flex-start', columnGap: 12 }}>
         <View
           style={{
@@ -42,7 +43,7 @@ export function FinancialCard(p: FinancialCardProps) {
         >
           <Icon name={p.icon} color={overdue ? colors.error : colors.onPrimaryContainer} size={22} />
         </View>
-        <View style={{ flex: 1, rowGap: 4, opacity: p.enabled ? 1 : 0.6 }}>
+        <View style={{ flex: 1, rowGap: 4, opacity: live ? 1 : 0.6 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', columnGap: 6 }}>
             <Text style={[typography.titleMedium, { color: colors.onSurface }]}>{p.title}</Text>
             <AttachmentBadge count={p.attachmentCount} />
