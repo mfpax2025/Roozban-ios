@@ -1,6 +1,6 @@
 # روزبان for iPhone — Implementation Plan, Track A (iOS 1.0.0 debug in Expo Go)
 
-29 phases in 6 groups (IA–IF). Every phase runs in a **new session**. A gate closes every group;
+30 phases in 6 groups (IA–IF). Every phase runs in a **new session**. A gate closes every group;
 gates are checked **on your iPhone in Expo Go**.
 
 `docs/ios/TECHNICAL-iOS.md` = what to build · `.claude/skills/roozban-ios/SKILL.md` = how to work ·
@@ -48,7 +48,8 @@ Commits: `Phase iOS-NN — <title>`. Every phase ≤ 200 production lines and en
 | iOS-04 | Digits, Jalali text, amounts | IA | Sonnet | `/clear` | done |
 | — | **Gate IA — Foundation** | | | `/clear` | done |
 | iOS-05 | Domain model & NextOccurrence | IB | Opus | `/clear` | done |
-| iOS-06 | SQLite, repositories & settings | IB | Opus | `/clear` | todo |
+| iOS-06a | SQLite schema, payments & attachments repositories | IB | Opus | `/clear` | done |
+| iOS-06b | Reminders repository & settings | IB | Opus | `/clear` | todo |
 | iOS-07 | Reminder use cases & catch-up | IB | Opus | `/compact` | todo |
 | iOS-08 | Ledger & finished loans | IB | Opus | `/clear` | todo |
 | iOS-09 | Month summary, notices, payability | IB | Opus | `/clear` | todo |
@@ -182,20 +183,39 @@ N01–N20 (Android v1.0 §6.3) are fixed truth; result strictly after `after`; m
 candidate month. Pure TS only. End with the Done block and "Next session: /clear".
 ```
 
-## iOS-06 — SQLite, repositories & settings · Opus · After: `/clear`
+## iOS-06a — SQLite schema, payments & attachments repositories · Opus · After: `/clear`
 
-**Read:** TECHNICAL-iOS §6.
-**Build:** `src/data/db.ts` (open, `user_version`, migrations list), `schema.ts` (§6.1 exactly),
-mappers (blank → NULL, enums as strings), repositories (reminders, payments, attachments) with a
-transaction helper, `settings.ts` (§6.2 keys and defaults). Repository interfaces in `src/domain`.
-**Tests:** mapper round trips (every category, check fields, masks); settings defaults; repository
-tests against an in-memory fake implementing the same interface.
+**Read:** TECHNICAL-iOS §6.1.
+**Build:** `src/data/schema.ts` (§6.1 exactly), `migrations.ts` (`user_version`, ordered list, one
+transaction each), `db.ts` (open `roozban.db`), payment and attachment mappers (blank → NULL, enums as
+strings), payments and attachments repositories with the one transaction helper. Repository
+interfaces in `src/domain`.
+**Tests:** schema column names and indexes; migrations (idempotent, rollback); payment and attachment
+mapper round trips (check fields, unknown enums); repository tests against an in-memory SQLite
+implementing the same `Sql` interface (unique due day, transaction commit and rollback).
 
 **Prompt**
 ```
-Use the roozban-ios skill. Run Phase iOS-06 — SQLite, repositories & settings from docs/ios/PLAN-iOS.md.
-Schema exactly as TECHNICAL-iOS §6.1 (same names as Android DB v6). Ledger writes need one
-transaction helper. End with the Done block and "Next session: /clear".
+Use the roozban-ios skill. Run Phase iOS-06a — SQLite schema, payments & attachments repositories from
+docs/ios/PLAN-iOS.md. Schema exactly as TECHNICAL-iOS §6.1 (same names as Android DB v6). Ledger writes
+need one transaction helper. End with the Done block and "Next session: /clear".
+```
+
+## iOS-06b — Reminders repository & settings · Opus · After: `/clear`
+
+**Read:** TECHNICAL-iOS §6, §13; Android v1.0 §7.1 (weekday mask).
+**Build:** reminder mapper (every frequency, weekday mask bit0 = SAT, finance fields, blank → NULL)
+and reminders repository; `Settings` record and defaults in `src/domain/model/settings.ts`;
+`src/data/settings.ts` (§6.2 keys and defaults, synchronous); `src/i18n/bootstrap.ts` reads and writes
+`language` / `locale_initialized` through it.
+**Tests:** reminder mapper round trips (every frequency, every category, check fields, masks, bad
+rows); reminders repository; settings defaults, round trip, invalid values.
+
+**Prompt**
+```
+Use the roozban-ios skill. Run Phase iOS-06b — Reminders repository & settings from docs/ios/PLAN-iOS.md.
+Same names as Android DB v6; settings keys and defaults exactly as TECHNICAL-iOS §6.2. End with the
+Done block and "Next session: /clear".
 ```
 
 ## iOS-07 — Reminder use cases & catch-up · Opus · After: `/compact`
