@@ -9,3 +9,6 @@ spec unless the difference blocks the phase (then ERROR). Reviewed before Track 
 | iOS-01 | §17 lists expo-router but not its required peers | installs `expo-constants` and `expo-linking` (expo-doctor requires them; both are in Expo Go) | package.json | open — add to §17 |
 | iOS-01 | §17 has no react-dom | pins `react-dom` 19.3.0 (web peer of expo-router; npm auto-installed 19.3.1, which needs react ^19.3.1 and breaks installs) | package.json | open — add to §17 |
 | iOS-01 | §17 dev list has no type packages | adds `@types/jest` (dev); `@types/node` is used transitively for the lint test | package.json, tsconfig.json | open — add to §17 |
+| iOS-02 | §13: language and `locale_initialized` live in settings | `src/i18n/bootstrap.ts` reads/writes the two keys directly via `expo-sqlite/kv-store` (sync) until the settings repository exists | src/i18n/bootstrap.ts | open — iOS-06 moves them to data/settings.ts |
+| iOS-02 | Phase cap 200 production lines | 237 non-blank lines, of which ~95 are token tables (colors, type scale, shapes) copied from Android §11; logic is ~140 | src/ui/theme/ | accepted |
+| iOS-02 | §13: Persian strings as keyed dictionary | Android names kept; string-arrays become `<name>_<index>` keys (jalali_months_0 …); `app_name` only in fa (en falls back); generated per XML file into src/i18n/strings/{fa,en}/ | src/i18n/ | accepted |

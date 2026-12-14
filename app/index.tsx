@@ -1,6 +1,24 @@
-import { View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
+import { t } from '../src/i18n/t';
+import { shapes, spacing, typography, useTheme } from '../src/ui/theme';
 
-/** Home — placeholder until Phase iOS-02 adds theme and texts. */
+/** Home — temporary placeholder (theme, fonts, RTL check) until the real Home phase. */
 export default function Home() {
-  return <View style={{ flex: 1 }} />;
+  const { colors, mode, setMode } = useTheme();
+  const next = mode === 'SYSTEM' ? 'LIGHT' : mode === 'LIGHT' ? 'DARK' : 'SYSTEM';
+  return (
+    <View style={{ flex: 1, backgroundColor: colors.background, padding: spacing.screenPadding, justifyContent: 'center' }}>
+      <Text style={[typography.titleLarge, { color: colors.onBackground }]}>{t('app_name')}</Text>
+      <Text style={[typography.bodyLarge, { color: colors.onSurfaceVariant, marginTop: 8 }]}>{t('long_press_hint')}</Text>
+      <Pressable
+        onPress={() => setMode(next)}
+        style={{
+          marginTop: 24, height: spacing.primaryButtonHeight, borderRadius: shapes.pill,
+          backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24,
+        }}
+      >
+        <Text style={[typography.labelLarge, { color: colors.onPrimary }]}>{mode}</Text>
+      </Pressable>
+    </View>
+  );
 }

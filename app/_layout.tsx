@@ -1,5 +1,20 @@
 import { Stack } from 'expo-router';
+import { useFonts } from 'expo-font';
+import { useEffect, useState } from 'react';
+import { bootstrapLanguage } from '../src/i18n/bootstrap';
+import { reloadApp } from '../src/i18n/rtl';
+import { ThemeProvider, fontFiles } from '../src/ui/theme';
 
 export default function RootLayout() {
-  return <Stack screenOptions={{ headerShown: false }} />;
+  const [reloading] = useState(bootstrapLanguage);
+  const [fontsLoaded, fontError] = useFonts(fontFiles);
+  useEffect(() => {
+    if (reloading) void reloadApp();
+  }, [reloading]);
+  if (reloading || (!fontsLoaded && !fontError)) return null;
+  return (
+    <ThemeProvider>
+      <Stack screenOptions={{ headerShown: false }} />
+    </ThemeProvider>
+  );
 }

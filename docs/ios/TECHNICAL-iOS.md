@@ -508,6 +508,9 @@ Expo Go on the test iPhone: **SDK 58**. All Expo/RN packages installed with `npx
 | typescript (dev) | 6.0.3 | strict |
 | jest (dev) | 30.5.2 | |
 | jest-expo (dev) | 58.0.16 | |
+| expo-font | 58.0.12 | Phase iOS-02 |
+| expo-sqlite | 58.0.19 | Phase iOS-02 (kv-store for language keys) |
+| expo-updates | 58.0.23 | Phase iOS-02 (reloadAsync only) |
 | @testing-library/react-native (dev) | 14.1.1 | |
 | eslint (dev) | 9.39.5 | flat config |
 | eslint-config-expo (dev) | 58.0.4 | |
