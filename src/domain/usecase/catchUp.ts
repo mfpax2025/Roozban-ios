@@ -25,7 +25,7 @@ async function fireMissed(repos: Repositories, r: Reminder, now: number, zone: s
       next = nextOccurrence(r.recurrence, r.time, now, zone);
       break;
     }
-    const last = await materializeDue(repos, r, next, zone);
+    const { last } = await materializeDue(repos, r, next, zone);
     next = last ? null : nextOccurrence(r.recurrence, r.time, next, zone);
   }
   return onceRule({ ...r, nextTriggerAt: next, snoozedUntil });
