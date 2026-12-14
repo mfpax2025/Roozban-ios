@@ -84,7 +84,7 @@ Commits: `Phase iOS-NN — <title>`. Every phase ≤ 200 production lines and en
 | iOS-24 | Payment detail | IE | Sonnet | `/clear` | done |
 | iOS-25a | Monthly summary: route, month switch, categories, payments list, empty | IE | Sonnet | `/compact` | done |
 | iOS-25b | Monthly summary: totals & received-checks cards | IE | Sonnet | `/clear` | done |
-| — | **Gate IE — Archive and photos** | | | `/clear` | todo |
+| — | **Gate IE — Archive and photos** | | | `/clear` | PC checks done; device check deferred |
 | iOS-26 | Settings | IF | Sonnet | `/clear` | todo |
 | iOS-27 | Confirmation feedback & finished-loan flows | IF | Sonnet | `/clear` | todo |
 | iOS-28 | Motion & Reduce Motion | IF | Sonnet | `/clear` | todo |
