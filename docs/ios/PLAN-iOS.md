@@ -1,6 +1,6 @@
 # روزبان for iPhone — Implementation Plan, Track A (iOS 1.0.0 debug in Expo Go)
 
-33 phases in 6 groups (IA–IF). Every phase runs in a **new session**. A gate closes every group;
+34 phases in 6 groups (IA–IF). Every phase runs in a **new session**. A gate closes every group;
 gates are checked **on your iPhone in Expo Go**.
 
 `docs/ios/TECHNICAL-iOS.md` = what to build · `.claude/skills/roozban-ios/SKILL.md` = how to work ·
@@ -64,7 +64,8 @@ Commits: `Phase iOS-NN — <title>`. Every phase ≤ 200 production lines and en
 | — | **Gate IC — Notifications and alarm** | | | `/clear` | PC checks done; device check deferred |
 | iOS-15a | Reminder card, chips & icons | ID | Sonnet | `/clear` | done |
 | iOS-15b | Financial card & Paid button | ID | Sonnet | `/compact` | done |
-| iOS-16 | Home screen & sections | ID | Sonnet | `/clear` | todo |
+| iOS-16a | Home sections, texts & state | ID | Sonnet | `/compact` | done |
+| iOS-16b | Home screen, cards wiring & snackbars | ID | Sonnet | `/clear` | todo |
 | iOS-17 | Month pager | ID | Sonnet | `/clear` | todo |
 | iOS-18 | Jalali date picker & 24-hour time picker | ID | Sonnet | `/clear` | todo |
 | iOS-19 | Editor: base, frequencies, last day, sound | ID | Sonnet | `/compact` | todo |
@@ -448,20 +449,34 @@ Use the roozban-ios skill. Run Phase iOS-15b — Financial card & Paid button fr
 Paid only when payable; one tap = one payment. End with the Done block and "Next session: /compact".
 ```
 
-## iOS-16 — Home screen & sections · Sonnet · After: `/clear`
+## iOS-16a — Home sections, texts & state · Sonnet · After: `/compact`
 
-**Read:** TECHNICAL-iOS §12; Android v1.1 §4.2, v1.6 §6.3. **Design:** `docs/android/design/10`–`17`,
-`docs/android/v1.1/design/50`–`55`.
-**Build:** `app/index.tsx` with `useHome()`: header («روزبان», today's Jalali date, archive and
-settings icons), sections in v1.6 order, empty state, FAB «یادآور جدید», undo snackbars, keys
-`"<kind>:<id>"`, `SNOOZE_MORE` sheet entry.
-**Tests:** LV1 sections on fixture F; keys unique for a payment and a reminder with the same id.
+**Read:** TECHNICAL-iOS §12; Android v1.1 §4.2, v1.6 §6.3.
+**Build:** `domain/home/sections.ts` (pure: «اقساط تمام‌شده» → «معوق» → «امروز» → «پیش‌رو» → «غیرفعال»,
+keys `"<kind>:<id>"`), `ui/home/cardText.ts` (when, subtitle, weekdays, snooze text), `useHome()` (load after
+catch-up, Paid/toggle/finish with undo, snooze sheet state), `Snackbar`.
+**Tests:** LV1 sections on fixture F; keys unique for a payment and a reminder with the same id; texts; `useHome` LV2 + undo.
 
 **Prompt**
 ```
-Use the roozban-ios skill. Run Phase iOS-16 — Home screen & sections from docs/ios/PLAN-iOS.md.
+Use the roozban-ios skill. Run Phase iOS-16a — Home sections, texts & state from docs/ios/PLAN-iOS.md.
 Sections exactly as Android v1.6 §6.3 order; LV1 is fixed truth; keys "<kind>:<id>".
-End with the Done block and "Next session: /clear".
+End with the Done block and "Next session: /compact".
+```
+
+## iOS-16b — Home screen, cards wiring & snackbars · Sonnet · After: `/clear`
+
+**Read:** TECHNICAL-iOS §12; Android v1.1 §4.2, v1.6 §6.3. **Design:** `docs/android/design/10`–`17`,
+`docs/android/v1.1/design/50`–`55`.
+**Build:** `app/index.tsx` (header «روزبان» + today's Jalali date, SectionList, empty state, snackbars,
+`?snoozedUntil` and `?snooze=<id>`), `HomeCard` (item → card, real ids), `FinishedCard`. Archive/settings
+icons, FAB and card open arrive with their screens (BACKLOG).
+**Tests:** Home screen on fixture F (order, badges, Paid → snackbar → undo), empty state, snooze snackbar, English.
+
+**Prompt**
+```
+Use the roozban-ios skill. Run Phase iOS-16b — Home screen, cards wiring & snackbars from docs/ios/PLAN-iOS.md.
+Match boards 10–17 and 50–55. End with the Done block and "Next session: /clear".
 ```
 
 ## iOS-17 — Month pager · Sonnet · After: `/clear`

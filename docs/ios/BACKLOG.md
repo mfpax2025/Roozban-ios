@@ -40,3 +40,4 @@ spec unless the difference blocks the phase (then ERROR). Reviewed before Track 
 | iOS-14 | Board 250 body: «اعلان‌ها، زنگ دقیق، زنگ تمام‌صفحه و نمایش روی برنامه‌های دیگر روشن‌اند.» | reused as is for the re-check dialog; it names Android-only permissions. iOS wording needs a new string (Settings phase) | app/onboarding.tsx | open — iOS-24 |
 | iOS-14 | §17 has no expo-media-library row | installed 58.0.15 with `npx expo install`; it added no config plugin to app.json; row added to §17 | package.json, TECHNICAL-iOS.md | done |
 | iOS-14 | Settings → «بررسی دوباره دسترسی‌ها» | Settings screen does not exist yet; the re-check opens from a link on the placeholder Home (`/onboarding?mode=recheck`) and returns with `router.back()` | app/index.tsx | open — Settings phase |
+| iOS-16 | one phase | split into 16a/16b (line cap) | PLAN-iOS.md | done |

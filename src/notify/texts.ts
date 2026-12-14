@@ -9,9 +9,11 @@ const list = (prefix: string, n: number) => Array.from({ length: n }, (_, i) => 
 const persian = () => getLanguage() === 'fa';
 const amount = (r: Reminder) => group(r.finance!.amount, persian());
 
+export const dateNames = () => ({ months: list('jalali_months', 12), weekdays: list('weekdays_long', 7), today: t('today'), tomorrow: t('tomorrow') });
+
 /** [«شنبه ۲۵ مهر ۱۴۰۵», «۰۸:۳۰»] */
 export function when(at: number, zone: string): [string, string] {
-  const names = { months: list('jalali_months', 12), weekdays: list('weekdays_long', 7), today: '', tomorrow: '' };
+  const names = dateNames();
   const l = toLocal(at, zone);
   return [longDate(jalaliOf(l.epochDay), names, persian()), timeText(l.hour, l.minute, persian())];
 }
