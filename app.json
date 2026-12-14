@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "روزبان",
+    "slug": "roozban",
+    "version": "1.0.0",
+    "scheme": "roozban",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon-1024.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "com.partertebat.dayguardian",
+      "supportsTablet": false
+    },
+    "plugins": ["expo-router"]
+  }
+}

@@ -42,7 +42,7 @@ Commits: `Phase iOS-NN — <title>`. Every phase ≤ 200 production lines and en
 
 | # | Phase | Group | Model | After | Status |
 |---|---|---|---|---|---|
-| iOS-01 | Project setup | IA | Opus | `/clear` | todo |
+| iOS-01 | Project setup | IA | Opus | `/clear` | done |
 | iOS-02 | Theme, fonts, i18n & RTL | IA | Sonnet | `/clear` | todo |
 | iOS-03 | Jalali engine | IA | Opus | `/clear` | todo |
 | iOS-04 | Digits, Jalali text, amounts | IA | Sonnet | `/clear` | todo |

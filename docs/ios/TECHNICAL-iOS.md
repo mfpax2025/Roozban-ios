@@ -490,6 +490,31 @@ Only packages **included in Expo Go** for the pinned SDK, installed with `npx ex
 `@testing-library/react-native`, `eslint` (+ `eslint-config-expo`).
 Anything else → ask first. Never a network, analytics or date library.
 
+### Pinned versions (Phase iOS-01, 2026-12-14)
+
+Expo Go on the test iPhone: **SDK 58**. All Expo/RN packages installed with `npx expo install`.
+
+| Package | Version | Note |
+|---|---|---|
+| expo | 58.1.3 | SDK 58 |
+| react-native | 0.88.2 | |
+| react | 19.3.0 | |
+| expo-router | 58.1.0 | |
+| expo-constants | 58.0.16 | required peer of expo-router (BACKLOG) |
+| expo-linking | 58.0.17 | required peer of expo-router (BACKLOG) |
+| react-dom | 19.3.0 | web peer of expo-router, pinned to react's version (BACKLOG) |
+| react-native-safe-area-context | 5.11.1 | |
+| react-native-screens | 4.31.0 | |
+| typescript (dev) | 6.0.3 | strict |
+| jest (dev) | 30.5.2 | |
+| jest-expo (dev) | 58.0.16 | |
+| @testing-library/react-native (dev) | 14.1.1 | |
+| eslint (dev) | 9.39.5 | flat config |
+| eslint-config-expo (dev) | 58.0.4 | |
+| @types/jest, @types/react (dev) | 30.0.0, 19.3.x | |
+
+Later phases add the other §17 packages with `npx expo install` and append them here.
+
 ---
 
 ## 18. Track B and C outline (planned later)
