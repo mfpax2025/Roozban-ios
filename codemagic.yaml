@@ -1,0 +1,46 @@
+# Codemagic: unsigned iOS test build of روزبان (TECHNICAL-iOS §18, Track B free path).
+# Output: Roozban-unsigned.ipa — sign and install it on the iPhone with Sideloadly (free Apple ID).
+# The Release configuration is used because it bundles the JavaScript inside the app;
+# a Debug build would need the PC's Metro server running to start.
+workflows:
+  ios-unsigned:
+    name: iOS unsigned test build
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      node: 24.15.0
+      xcode: latest
+      cocoapods: default
+      vars:
+        CI: "1"
+    scripts:
+      - name: Install dependencies
+        script: npm ci
+      - name: Type check, lint, tests
+        script: |
+          npx tsc --noEmit
+          npx eslint .
+          npx jest --ci
+      - name: Generate the iOS project (prebuild + CocoaPods)
+        script: npx expo prebuild --platform ios --clean
+      - name: Build the app (unsigned, Release)
+        script: |
+          xcodebuild \
+            -workspace ios/Roozban.xcworkspace \
+            -scheme Roozban \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build > xcodebuild.log 2>&1 || (tail -200 xcodebuild.log; exit 1)
+          tail -5 xcodebuild.log
+      - name: Package the .ipa
+        script: |
+          rm -rf Payload Roozban-unsigned.ipa
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/Roozban.app Payload/
+          zip -qry Roozban-unsigned.ipa Payload
+    artifacts:
+      - Roozban-unsigned.ipa
+      - xcodebuild.log

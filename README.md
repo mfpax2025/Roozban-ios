@@ -31,6 +31,18 @@ npx expo-doctor
 npx expo export --platform ios --output-dir D:/npm-cache/tmp/export
 ```
 
+## Build an installable test app (Codemagic)
+
+1. Push this repository to GitHub, then add it in Codemagic (codemagic.io → Add application → GitHub).
+   Codemagic reads `codemagic.yaml`.
+2. Start the workflow **iOS unsigned test build**. It runs the checks, generates the iOS project,
+   builds it in the Release configuration (JavaScript bundled inside, so the PC is not needed) and
+   produces `Roozban-unsigned.ipa`.
+3. Download the .ipa and install it on the iPhone with Sideloadly on Windows, signing in with your
+   Apple ID. With a free Apple ID the app must be re-installed every 7 days.
+
+The `ios/` folder is generated on the build machine and is never committed.
+
 ## Docs
 
 Specification `docs/ios/TECHNICAL-iOS.md`, plan `docs/ios/PLAN-iOS.md`, differences `docs/ios/BACKLOG.md`.

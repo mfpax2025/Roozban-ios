@@ -1,16 +1,29 @@
 {
   "expo": {
-    "name": "روزبان",
+    "name": "Roozban",
     "slug": "roozban",
     "version": "1.0.0",
     "scheme": "roozban",
     "orientation": "portrait",
     "icon": "./assets/images/icon-1024.png",
     "userInterfaceStyle": "automatic",
+    "updates": {
+      "enabled": false
+    },
     "ios": {
       "bundleIdentifier": "com.partertebat.dayguardian",
-      "supportsTablet": false
+      "buildNumber": "1",
+      "supportsTablet": false,
+      "infoPlist": {
+        "CFBundleDisplayName": "روزبان",
+        "NSCameraUsageDescription": "Roozban uses the camera to photograph receipts and documents for your reminders.",
+        "NSPhotoLibraryUsageDescription": "Roozban attaches photos you choose to your reminders.",
+        "NSPhotoLibraryAddUsageDescription": "Roozban saves your attached photos to your photo library.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
-    "plugins": ["expo-router"]
+    "plugins": [
+      "expo-router"
+    ]
   }
 }
