@@ -43,6 +43,20 @@ npx expo export --platform ios --output-dir D:/npm-cache/tmp/export
 
 The `ios/` folder is generated on the build machine and is never committed.
 
+### Signed build (Ad Hoc)
+
+Needs a paid Apple Developer membership. In that account create an Apple Distribution certificate
+(export it as .p12 with a password) and an Ad Hoc provisioning profile for the App ID
+`com.partertebat.dayguardian` that lists your iPhone's UDID. Upload them in Codemagic:
+
+- Team settings → codemagic.yaml settings → Code signing identities → **iOS certificates**: upload
+  the .p12, enter its password, give it a reference name.
+- Same page → **iOS provisioning profiles**: upload the .mobileprovision.
+
+Or add an App Store Connect API key (Team settings → Integrations → Developer Portal) and Codemagic
+creates and renews both itself. Then start **iOS signed test build (Ad Hoc)** and install the .ipa.
+Never commit .p12 / .mobileprovision files (git ignores them).
+
 ## Docs
 
 Specification `docs/ios/TECHNICAL-iOS.md`, plan `docs/ios/PLAN-iOS.md`, differences `docs/ios/BACKLOG.md`.

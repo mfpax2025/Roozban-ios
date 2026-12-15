@@ -44,3 +44,43 @@ workflows:
     artifacts:
       - Roozban-unsigned.ipa
       - xcodebuild.log
+
+  # Signed Ad Hoc build. Needs, in Codemagic Team settings → codemagic.yaml settings →
+  # Code signing identities: a valid Apple Distribution certificate (.p12 + password) and an
+  # Ad Hoc profile for com.partertebat.dayguardian that lists the iPhone's UDID
+  # (or an App Store Connect API key so Codemagic fetches/creates them). See README.
+  ios-adhoc-signed:
+    name: iOS signed test build (Ad Hoc)
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      node: 24.15.0
+      xcode: latest
+      cocoapods: default
+      vars:
+        CI: "1"
+      ios_signing:
+        distribution_type: ad_hoc
+        bundle_identifier: com.partertebat.dayguardian
+    scripts:
+      - name: Install dependencies
+        script: npm ci
+      - name: Type check, lint, tests
+        script: |
+          npx tsc --noEmit
+          npx eslint .
+          npx jest --ci
+      - name: Generate the iOS project (prebuild + CocoaPods)
+        script: npx expo prebuild --platform ios --clean
+      - name: Drop the push entitlement (local notifications only)
+        script: |
+          for f in $(find ios -name '*.entitlements' -not -path '*/Pods/*'); do
+            /usr/libexec/PlistBuddy -c "Delete :aps-environment" "$f" || true
+          done
+      - name: Apply the signing profiles
+        script: xcode-project use-profiles
+      - name: Build the signed .ipa
+        script: xcode-project build-ipa --workspace ios/Roozban.xcworkspace --scheme Roozban
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
